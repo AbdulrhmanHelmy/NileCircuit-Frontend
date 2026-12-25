@@ -1,0 +1,532 @@
+import { Listing, Recent, Products, Gallery } from "../catalog/Discovery";
+import {
+  useLoaderData,
+  useLocation,
+  useNavigation,
+  Link,
+  isRouteErrorResponse,
+  useRouteError,
+} from "react-router";
+import { useState, useEffect } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  Globe,
+  Search,
+  Menu,
+  X,
+  ChevronDown,
+  Headphones,
+  Gamepad2,
+  Watch,
+  Monitor,
+  Smartphone,
+  Laptop,
+  BatteryCharging,
+  House,
+  Layers,
+  BookOpen,
+} from "lucide-react";
+import { catalog, demo } from "../catalog/source.server";
+import { dictionary, pages } from "../content";
+import { copy } from "../i18n";
+import { create } from "zustand";
+const useOverlay = create(() => ({ menu: false }));
+const icons = [
+  Smartphone,
+  Laptop,
+  Headphones,
+  Gamepad2,
+  Watch,
+  Monitor,
+  BatteryCharging,
+  House,
+];
+type Info = keyof typeof pages;
+export async function loader({
+  request,
+  params,
+}: {
+  request: Request;
+  params: Record<string, string | undefined>;
+}) {
+  const locale = params.locale;
+  const path = params["*"] || "";
+  const en = locale === "en";
+  const t = dictionary(en);
+  const info = Object.hasOwn(pages, path) ? pages[path as Info] : null;
+  if (
+    !["ar", "en"].includes(locale || "") ||
+    (!info &&
+      path &&
+      !/^(products|search|categories(\/[1-9]\d*)?|product\/[a-zA-Z0-9-]{1,120})$/.test(
+        path,
+      ))
+  )
+    throw new Response(null, { status: 404 });
+  const url = new URL(request.url);
+  const data = info
+    ? {
+        categories: [],
+        current: null,
+        detail: null,
+        items: [],
+        term: "",
+        sort: "id",
+        offset: 0,
+        available: false,
+        totalPages: 0,
+      }
+    : await catalog(en, path, url.searchParams);
+  const title =
+    info?.[+en] ||
+    data.detail?.name ||
+    data.current?.name ||
+    (path === "categories"
+      ? t[2]
+      : path === "search"
+        ? t[27] + " " + data.term
+        : path
+          ? t[1]
+          : t[39]);
+  return {
+    ...data,
+    path,
+    en,
+    title,
+    info,
+    demo,
+    origin: new URL(process.env.SITE_ORIGIN || url.origin).origin,
+    query: url.search,
+  };
+}
+export type Store = Awaited<ReturnType<typeof loader>>;
+export function meta({
+  data: d,
+  location,
+  error,
+}: {
+  data?: Store;
+  location: { pathname: string };
+  error?: unknown;
+}) {
+  const en = location.pathname.startsWith("/en");
+  const missing = isRouteErrorResponse(error) && error.status === 404;
+  if (!d)
+    return [
+      {
+        title:
+          dictionary(en)[missing ? 35 : 38] +
+          " | " +
+          copy[en ? "en" : "ar"].brand,
+      },
+      { name: "description", content: dictionary(en)[45] },
+      { name: "robots", content: "noindex" },
+    ];
+  const title = d.title + " | " + copy[d.en ? "en" : "ar"].brand;
+  const description =
+    d.info?.[2 + Number(d.en)] ||
+    d.detail?.description ||
+    d.title + " · " + dictionary(d.en)[45];
+  const prefix = d.origin + (d.en ? "/en" : "/ar");
+  const suffix = d.detail?.slug
+    ? "/product/" + d.detail.slug
+    : d.path
+      ? "/" + d.path
+      : "";
+  const canonical = prefix + suffix;
+  return [
+    { title },
+    { name: "description", content: description },
+    {
+      name: "robots",
+      content:
+        d.demo || d.query || d.path === "search" ? "noindex" : "index,follow",
+    },
+    { tagName: "link", rel: "canonical", href: canonical },
+    ...["ar", "en", "x-default"].map((lang) => ({
+      tagName: "link",
+      rel: "alternate",
+      hrefLang: lang,
+      href: d.origin + "/" + (lang === "en" ? "en" : "ar") + suffix,
+    })),
+    ...Object.entries({
+      title,
+      description,
+      url: canonical,
+      type: "website",
+      image: d.origin + "/social.png",
+    }).map(([key, content]) => ({ property: "og:" + key, content })),
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [...new Set([prefix, canonical])].map((item, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: item === canonical ? d.title : dictionary(d.en)[0],
+          item,
+        })),
+      },
+    },
+  ];
+}
+export function ErrorBoundary() {
+  const error = useRouteError();
+  const en = useLocation().pathname.startsWith("/en");
+  const t = dictionary(en);
+  return (
+    <main className="wrap py-24">
+      <img src="/symbol.svg" width="120" alt="" />
+      <h1>
+        {isRouteErrorResponse(error) && error.status === 404 ? t[35] : t[38]}
+      </h1>
+      <a href={en ? "/en" : "/ar"}>{t[0]}</a> ·{" "}
+      <button onClick={() => location.reload()}>
+        {copy[en ? "en" : "ar"].retry}
+      </button>
+    </main>
+  );
+}
+function Hero({ store: d }: { store: Store }) {
+  const [slide, set] = useState(0);
+  const t = dictionary(d.en);
+  const group =
+    d.categories.find((c) =>
+      slide ? /gaming|ألعاب/i.test(c.name) : /audio|صوت/i.test(c.name),
+    ) ?? (d.demo ? d.categories[slide ? 3 : 2] : undefined);
+  const Arrow = d.en ? ArrowRight : ChevronLeft;
+  return (
+    <section className="hero" aria-roledescription={d.en ? "carousel" : "عارض"}>
+      <img
+        key={slide}
+        alt=""
+        src={slide ? "/gaming.webp" : "/hero.webp"}
+        fetchPriority="high"
+      />
+      <div aria-live="polite">
+        <small>
+          <i /> NileCircuit {t[slide ? 11 : 12]}
+        </small>
+        <h1>{t[slide ? 40 : 7]}</h1>
+        <p>{t[slide ? 41 : 8]}</p>
+        <a
+          className="action"
+          href={
+            (d.en ? "/en/" : "/ar/") +
+            (group ? "categories/" + group.id : "products")
+          }
+        >
+          {t[6]} <Arrow size={19} />
+        </a>
+      </div>
+      <aside>
+        {[29, 28].map((n, i) => (
+          <button key={n} aria-label={t[n]} onClick={() => set(1 - slide)}>
+            {i ? <ChevronRight /> : <ChevronLeft />}
+          </button>
+        ))}
+      </aside>
+      <b>
+        {[0, 1].map((n) => (
+          <button
+            key={n}
+            aria-label={t[n ? 40 : 7]}
+            aria-pressed={slide === n}
+            onClick={() => set(n)}
+          />
+        ))}
+      </b>
+    </section>
+  );
+}
+export default function Browse() {
+  const d = useLoaderData<typeof loader>();
+  const { en, path, detail: p, categories, items } = d;
+  const t = dictionary(en);
+  const lang = en ? "en" : "ar";
+  const base = "/" + lang;
+  const c = copy[lang];
+  const open = useOverlay((s) => s.menu);
+  const [term, setTerm] = useState("");
+  useEffect(() => {
+    useOverlay.setState({ menu: false });
+  }, [path, d.query]);
+  const loading = useNavigation().state === "loading";
+  const categoryLinks = categories.map((group, i) => {
+    const Icon = icons[i % 8];
+    return (
+      <Link key={group.id} to={base + "/categories/" + group.id}>
+        {d.demo ? <img src={"/group" + i + ".webp"} alt="" /> : <Icon />}
+        {group.name}
+      </Link>
+    );
+  });
+  const infoLinks = Object.entries(pages).map(([key, value]) => (
+    <a key={key} href={base + "/" + key}>
+      {value[Number(en)]}
+    </a>
+  ));
+  const collections = ["gaming|ألعاب", "audio|صوت", "smart|ذكي"].map(
+    (pattern, i) => {
+      const group = categories.find(
+        (g) =>
+          new RegExp(pattern, "i").test(g.name) ||
+          (d.demo && g.id === [4, 3, 8][i]),
+      );
+      const Icon = [Gamepad2, Headphones, Watch][i];
+      return (
+        <a
+          key={pattern}
+          href={
+            base +
+            (group ? "/categories/" + group.id : "/search?term=" + t[i + 11])
+          }
+        >
+          <Icon />
+          {t[i + 11]} ↗
+        </a>
+      );
+    },
+  );
+  return (
+    <>
+      <a className="sr-only focus:not-sr-only" href="#main">
+        {c.skip}
+      </a>
+      <header
+        onKeyDown={(e) => {
+          if (e.key === "Escape") useOverlay.setState({ menu: false });
+        }}
+      >
+        <div className="strip">
+          <div className="wrap row">
+            <span>
+              {c.demo}
+              {d.demo ? " • " + t[32] : ""}
+            </span>
+            <a href={base + "/guides"}>
+              <BookOpen size={16} />
+              {t[45]}
+            </a>
+          </div>
+        </div>
+        <div className="wrap row mast">
+          <a href={base}>
+            <img width="182" src={"/" + lang + ".svg"} alt={c.brand} />
+          </a>
+          <form role="search" action={base + "/search"}>
+            <input
+              name="term"
+              maxLength={100}
+              list="suggest"
+              aria-label={t[3]}
+              placeholder={t[3]}
+              key={d.term}
+              defaultValue={d.term}
+              onChange={(e) => setTerm(e.target.value)}
+            />
+            <datalist id="suggest">
+              {term &&
+                items
+                  .filter((i) =>
+                    i.name.toLowerCase().includes(term.toLowerCase()),
+                  )
+                  .map((i) => <option key={i.id}>{i.name}</option>)}
+            </datalist>
+            <button aria-label={t[42]}>
+              <Search size={21} />
+            </button>
+          </form>
+          <a
+            lang={en ? "ar" : "en"}
+            href={"/" + (en ? "ar" : "en") + locationSuffix(path, d.query)}
+            onClick={() =>
+              (document.cookie =
+                "locale=" +
+                (en ? "ar" : "en") +
+                "; Path=/; SameSite=Lax; Max-Age=31536000")
+            }
+          >
+            <Globe size={18} />
+            {c.other}
+          </a>
+          <button
+            className="mobile"
+            aria-label={t[2]}
+            aria-expanded={open}
+            onClick={() => useOverlay.setState({ menu: !open })}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+        <nav className="wrap">
+          <button
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => useOverlay.setState({ menu: !open })}
+          >
+            <Layers size={19} />
+            {t[2]}
+            <ChevronDown size={16} />
+          </button>
+          <Link to={base + "/products"}>{t[1]}</Link>
+          {collections}
+          <a href={base + "/guides"}>{pages.guides[+en]}</a>
+          <a href={base + "/about"}>{pages.about[+en]}</a>
+        </nav>
+        <section hidden={!open} id="menu" className="wrap">
+          <Link to={base + "/products"}>{t[1]}</Link>
+          <div className="groups">
+            {categoryLinks.length ? categoryLinks : c.empty}
+          </div>
+        </section>
+      </header>
+      <main className="wrap" key={path} id="main">
+        {loading && (
+          <div
+            role="status"
+            className="h-32 motion-safe:animate-pulse bg-white"
+          />
+        )}
+        {!path ? (
+          <>
+            <Hero store={d} />
+            <div className="row">
+              <h2>{t[9]}</h2>
+              <a href={base + "/categories"}>{t[10]} ↗</a>
+            </div>
+            <div className="groups">
+              {categoryLinks.length ? categoryLinks : c.empty}
+            </div>
+            {[t[5], d.demo ? t[4] : t[48]].map((label, i) => (
+              <section key={label}>
+                <div className="row">
+                  <h2>{label}</h2>
+                  <a href={base + "/products"}>{t[10]} ↗</a>
+                </div>
+                {items.length ? (
+                  <Products
+                    d={d}
+                    rows={
+                      i
+                        ? items
+                            .filter((_, index) => index % 4 !== 0)
+                            .reverse()
+                            .slice(0, 4)
+                        : [
+                            ...items.filter((_, index) => index % 4 === 0),
+                            ...items.filter((_, index) => index % 4 !== 0),
+                          ].slice(0, 4)
+                    }
+                  />
+                ) : (
+                  t[25]
+                )}
+              </section>
+            ))}
+            <div className="collections">{collections}</div>
+            <a className="editor" href={base + "/guides"}>
+              <BookOpen />
+              {pages.guides[+en]} ↗
+            </a>
+            <div className="row benefits">
+              <span>{t[33]}</span>
+              <span>{t[34]}</span>
+              <span>{t[31]}</span>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="crumb">
+              <a href={base}>{t[0]}</a> /{" "}
+              <Link to={base + "/products"}>{t[1]}</Link>
+              {p && (
+                <>
+                  {" "}
+                  /{" "}
+                  <a href={base + "/categories/" + p.category.id}>
+                    {p.category.name}
+                  </a>
+                </>
+              )}
+            </div>
+            {p ? (
+              <>
+                <div className="detail">
+                  <Gallery key={p.id} item={p} t={t} />
+                  <section>
+                    <small>{p.category.name}</small>
+                    <h1>{p.name}</h1>
+                    <strong>
+                      {new Intl.NumberFormat(lang + "-EG", {
+                        style: "currency",
+                        currency: p.currency,
+                      }).format(p.price)}
+                    </strong>
+                    <p>{p.description}</p>
+                    <p>
+                      {t[37]} · {p.sku || p.id}
+                    </p>
+                    <p>{p.isAvailable ? t[36] + " · " + p.stock : t[21]}</p>
+                    {p.isAvailable && p.stock > 0 && (
+                      <label>
+                        {t[22]}{" "}
+                        <input
+                          type="number"
+                          min="1"
+                          max={p.stock}
+                          defaultValue="1"
+                        />
+                      </label>
+                    )}
+                  </section>
+                </div>
+                <h2>{t[23]}</h2>
+                <Products
+                  d={d}
+                  rows={items.filter((row) => row.id !== p.id).slice(0, 4)}
+                />
+                <Recent preview={d.demo} item={p} base={base} t={t} />
+              </>
+            ) : (
+              <>
+                <h1>{d.title}</h1>
+                {d.info ? (
+                  <article className="prose">
+                    {d.info[2 + Number(en)]}
+                    {path === "contact" && (
+                      <a
+                        className="block underline"
+                        href="https://github.com/AbdulrhmanHelmy/NileCircuit-Frontend/issues"
+                      >
+                        GitHub
+                      </a>
+                    )}
+                  </article>
+                ) : path === "categories" ? (
+                  <div className="groups">
+                    {categoryLinks.length ? categoryLinks : c.empty}
+                  </div>
+                ) : (
+                  <Listing d={d} />
+                )}
+              </>
+            )}
+          </>
+        )}
+      </main>
+      <footer>
+        <div className="wrap">
+          <img width="176" src={"/" + lang + "-light.svg"} alt={c.brand} />
+          <p>{c.demo} · © NileCircuit</p>
+          <div>{infoLinks}</div>
+        </div>
+      </footer>
+    </>
+  );
+}
+function locationSuffix(path: string, query: string) {
+  return (path ? "/" + path : "") + query;
+}

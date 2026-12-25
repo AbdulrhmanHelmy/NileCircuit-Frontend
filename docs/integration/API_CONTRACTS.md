@@ -66,3 +66,20 @@
 - `DELETE /v1/product/admin/img/{id}/{imgId}`
 - `DELETE /v1/admin/verification/tokens/expired`
 - `DELETE /v1/admin/sessions/expired`
+
+## Phase 2
+
+Base https://springbootecommerceapi.rimbra.live/api/v1. Read the data envelope. Category pages carry items and totalPages. Category products wrap the page under products. Product responses carry id, name, description, price, currency, stock, isAvailable, category, images, sku and slug. Image URLs can be null.
+
+| GET                                  | Usage                                            |
+| ------------------------------------ | ------------------------------------------------ |
+| categories?size=100                  | First category page and group resolution         |
+| categories/{id}                      | Category lookup outside the cached list          |
+| categories/{id}/products             | Unfiltered category page                         |
+| product                              | Default listing                                  |
+| product/search                       | Home, related, text search and filtered listings |
+| product/{id} and product/slug/{slug} | Numeric ID or business slug                      |
+
+The search operation accepts term up to 100 characters, positive category ID, available boolean and sort from id, price, price-desc, name. Page is zero-based up to 10000. Size is 1–100. UI pages use eight records. A missing record returns 404, bad parameters 400, and transport or malformed payload failures 503. Search by exact category name uses categories/search?name= and product/category?categoryName= in the API inventory. The UI uses IDs to avoid ambiguity.
+
+Live GET probes returned 200 for categories, product, filtered product/search and product/category. Missing category ID 1, its products, category name Audio, product ID 1 and sample slug returned 404. The live catalog could not validate populated responses.

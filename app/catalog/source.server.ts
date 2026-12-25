@@ -1,0 +1,168 @@
+import { z } from "zod";
+import { manifest } from "./demo.server";
+export const demo =
+  import.meta.env.DEV &&
+  process.env.NODE_ENV !== "production" &&
+  process.env.NC_DEMO === "1";
+const category = z.object({ id: z.number(), name: z.string() });
+const product = z.object({
+  id: z.number(),
+  name: z.string(),
+  description: z.string().nullish(),
+  price: z.number(),
+  currency: z.string().regex(/^[A-Z]{3}$/),
+  stock: z.number(),
+  isAvailable: z.boolean(),
+  category,
+  images: z.array(z.object({ url: z.string().nullable() })),
+  sku: z.string().nullish(),
+  slug: z
+    .string()
+    .regex(/^[a-z0-9-]{1,120}$/)
+    .nullish(),
+});
+export type Product = z.infer<typeof product>;
+const page = <T extends z.ZodType>(item: T) =>
+  z.object({ items: z.array(item), totalPages: z.number() });
+const cache = new Map<string, { until: number; value: Promise<unknown> }>();
+async function read<T>(path: string, schema: z.ZodType<T>): Promise<T> {
+  const existing = cache.get(path);
+  if (existing && existing.until > Date.now())
+    return existing.value as Promise<T>;
+  const task = (async () => {
+    try {
+      const response = await fetch(
+        (import.meta.env.VITE_API_BASE_URL ||
+          "https://springbootecommerceapi.rimbra.live/api") +
+          "/v1/" +
+          path,
+        { credentials: "omit", signal: AbortSignal.timeout(15000) },
+      );
+      if (response.status === 400) throw new Response(null, { status: 400 });
+      if (response.status === 404) throw new Response(null, { status: 404 });
+      if (!response.ok) throw Error();
+      return schema.parse((await response.json()).data);
+    } catch (error) {
+      cache.delete(path);
+      if (error instanceof Response) throw error;
+      throw new Response(null, { status: 503 });
+    }
+  })();
+  if (cache.size >= 100) cache.clear();
+  cache.set(path, { value: task, until: Date.now() + 45000 });
+  return task;
+}
+export async function catalog(
+  en: boolean,
+  path: string,
+  params: URLSearchParams,
+) {
+  const local = demo ? manifest(en) : null;
+  const categories =
+    local?.categories ??
+    (await read("categories?size=100", page(category))).items;
+  const [kind, key] = path.split("/");
+  const selected =
+    kind === "categories" && key ? Number(key) : Number(params.get("category"));
+  if (!Number.isSafeInteger(selected) || selected < 0)
+    throw new Response(null, { status: 400 });
+  const current =
+    categories.find((c) => c.id === selected) ??
+    (selected > 0 && !local
+      ? await read("categories/" + selected, category)
+      : null);
+  if (selected && !current) throw new Response(null, { status: 404 });
+  const term = params.get("term")?.trim() || "";
+  const sort = params.get("sort") || "id";
+  const offset = Number(params.get("page") || 0);
+  const available = params.get("available") === "true";
+  if (
+    !["id", "price", "price-desc", "name"].includes(sort) ||
+    !Number.isInteger(offset) ||
+    offset < 0 ||
+    offset > 10000 ||
+    term.length > 100
+  )
+    throw new Response(null, { status: 400 });
+  async function search(
+    group: number,
+    query = "",
+    size = 8,
+    index = 0,
+    order = "id",
+    stock = false,
+  ) {
+    const args = new URLSearchParams({
+      size: String(size),
+      page: String(index),
+      sort: order,
+    });
+    if (group) args.set("category", String(group));
+    if (query) args.set("term", query);
+    if (stock) args.set("available", "true");
+    if (!local) return read("product/search?" + args, page(product));
+    const rows = local.products.filter(
+      (p) =>
+        (!group || p.category.id === group) &&
+        (!stock || p.isAvailable) &&
+        [p.name, p.description].some((value) =>
+          value.toLowerCase().includes(query.toLowerCase()),
+        ),
+    );
+    rows.sort((a, b) =>
+      order === "name"
+        ? a.name.localeCompare(b.name)
+        : order === "price"
+          ? a.price - b.price
+          : order === "price-desc"
+            ? b.price - a.price
+            : a.id - b.id,
+    );
+    return {
+      items: rows.slice(index * size, index * size + size),
+      totalPages: Math.ceil(rows.length / size),
+    };
+  }
+  let detail: Product | null = null;
+  if (kind === "product") {
+    detail = local
+      ? (local.products.find((p) => p.slug === key || String(p.id) === key) ??
+        null)
+      : await read(
+          "product/" +
+            (/^\d+$/.test(key) ? key : "slug/" + encodeURIComponent(key)),
+          product,
+        );
+    if (!detail) throw new Response(null, { status: 404 });
+  }
+  async function loadListing() {
+    if (!local && !term && !available && sort === "id") {
+      const paging = "size=8&page=" + offset;
+      if (kind === "categories" && key)
+        return (
+          await read(
+            "categories/" + selected + "/products?" + paging,
+            z.object({ products: page(product) }),
+          )
+        ).products;
+      if (path === "products" && !selected)
+        return read("product?" + paging, page(product));
+    }
+    return detail
+      ? await search(detail.category.id, "", 5)
+      : await search(selected, term, path ? 8 : 32, offset, sort, available);
+  }
+  const listing = await loadListing();
+  if (offset > 0 && offset >= listing.totalPages)
+    throw new Response(null, { status: 404 });
+  return {
+    categories,
+    current,
+    detail,
+    ...listing,
+    term,
+    sort,
+    offset,
+    available,
+  };
+}

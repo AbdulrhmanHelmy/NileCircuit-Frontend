@@ -1,3 +1,3 @@
-# RENDERING STRATEGY
+# Rendering
 
-Prebuild both language shells to avoid API-dependent builds. Keep the root redirect dynamic for cookies. Product loaders require server rendering in Phase 2.
+All locale routes use request-time rendering. This avoids freezing an empty catalog or a transient outage into a static deploy. The Vercel preset emits an SSR function. The locale redirect varies by cookie. Discovery shares one route module. Category and product records are included in initial HTML.

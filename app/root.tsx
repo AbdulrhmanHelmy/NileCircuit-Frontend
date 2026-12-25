@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Links, Meta, Outlet, Scripts, useLocation } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "@fontsource/cairo/arabic-700.css";
@@ -7,7 +7,10 @@ import "@fontsource/manrope/latin-800.css";
 import "./style.css";
 export default function Root() {
   const [client] = useState(() => new QueryClient());
-  const en = useLocation().pathname === "/en";
+  useEffect(() => {
+    document.documentElement.dataset.ready = "yes";
+  }, []);
+  const en = useLocation().pathname.split("/")[1] === "en";
   return (
     <html lang={en ? "en" : "ar"} dir={en ? "ltr" : "rtl"}>
       <head>

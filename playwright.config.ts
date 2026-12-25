@@ -1,5 +1,9 @@
 export default {
   testDir: "tests/e2e",
-  use: { baseURL: "http://localhost:3000", channel: "chrome" },
-  webServer: { command: "pnpm start", url: "http://localhost:3000" },
+  use: { baseURL: "http://localhost:5198", channel: "chrome" },
+  webServer: {
+    env: { NC_DEMO: "1" },
+    command: "pnpm dev --port 5198",
+    url: "http://localhost:5198",
+  },
 };

@@ -11,3 +11,8 @@ Reviewed SpringBootEcommerceAPI 7cccc1092f5b2f5d67e7108ab899543e460b20c0 includi
 | Content  | No guides, reviews, related products or contact submission routes found                         | Editorial content requires frontend ownership                |
 
 Public reads returned HTTP 200 on 25 December 2026. Both actuator health subpaths readiness and liveness returned UP. Categories with size=1 returned zero total elements. Browser CORS from Vercel remains unverified.
+
+## Phase 2
+
+Read-only catalog operations are covered in API_CONTRACTS.md. No dedicated promotions, public merchandising order, arrival date, translated product record or review endpoint was identified. Names and descriptions remain verbatim. A future adapter can select language fields with fallback to the supplied original.
+Phase 2 added public product, category and search probes. See API_CONTRACTS.md for the responses.
