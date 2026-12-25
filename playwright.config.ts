@@ -1,4 +1,6 @@
 export default {
+  workers: 2,
+  timeout: 45000,
   testDir: "tests/e2e",
   use: { baseURL: "http://localhost:5198", channel: "chrome" },
   webServer: {

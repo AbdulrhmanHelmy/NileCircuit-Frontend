@@ -5,3 +5,7 @@ Push and pull request events run the read-only Foundation job. Browser checks de
 ## Phase 2
 
 Playwright starts a separate fixture server on a loopback port after the production build. The workflow uses installed stable Chrome. Only the browser step opts into demo data.
+
+## Phase 3
+
+Customer commerce uses a read-only job on Node 24 with immutable checkout, setup-node and pnpm setup revisions. The frozen install precedes formatting, lint, strict types, Vitest, SSR build and Chrome. Run the database lab separately on loopback.

@@ -604,3 +604,29 @@ main {
     }
   }
 }
+
+.products article .itemName {
+  font-weight: 800;
+  text-align: start;
+  margin: 4px 0;
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.45;
+}
+.products article {
+  display: flex;
+  flex-direction: column;
+}
+.products article .purchase {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.products article a {
+  display: block;
+}
+.purchase button[title]:disabled {
+  cursor: not-allowed;
+}
+.mast .customerTools a {
+  min-width: 28px;
+  justify-content: center;
+}

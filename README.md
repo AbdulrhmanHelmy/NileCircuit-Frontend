@@ -15,3 +15,7 @@ To explore an isolated catalog in PowerShell run `$env:NC_DEMO="1"` followed by 
 Run pnpm format, pnpm lint, pnpm check, pnpm test, pnpm build and pnpm e2e. Chrome must be installed. Playwright starts its own dev server. Use pnpm start after building to check production SSR. Set SITE_ORIGIN to the trusted public origin for absolute SEO links.
 
 [Phase report](docs/phases/PHASE_02.md) · [Route map](docs/design/ROUTE_MAP.md) · [Test evidence](docs/testing/TEST_REPORT.md) · [Demo manifest](docs/data/DEMO_DATASET.md) · [Backend](docs/integration/API_CONTRACTS.md)
+
+[Phase 3](docs/phases/PHASE_03.md) · [Customer screenshots](docs/design/commerce/README.md) · [Isolated setup](docs/deployment/ENVIRONMENT_VARIABLES.md) · [Security](docs/security/SECURITY_MODEL.md)
+
+Provision a separate session database for customer access. The fixture preview is browse-only. Checkout and simulated payment require the isolated Spring lab.

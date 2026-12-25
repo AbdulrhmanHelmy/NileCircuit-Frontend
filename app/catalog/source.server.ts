@@ -4,28 +4,49 @@ export const demo =
   import.meta.env.DEV &&
   process.env.NODE_ENV !== "production" &&
   process.env.NC_DEMO === "1";
-const category = z.object({ id: z.number(), name: z.string() });
-const product = z.object({
-  id: z.number(),
-  name: z.string(),
-  description: z.string().nullish(),
-  price: z.number(),
-  currency: z.string().regex(/^[A-Z]{3}$/),
-  stock: z.number(),
-  isAvailable: z.boolean(),
-  category,
-  images: z.array(z.object({ url: z.string().nullable() })),
-  sku: z.string().nullish(),
-  slug: z
-    .string()
-    .regex(/^[a-z0-9-]{1,120}$/)
-    .nullish(),
-});
+export const category = z.object({ id: z.number(), name: z.string() });
+export const product = z
+  .object({
+    id: z.number(),
+    name: z.string(),
+    description: z.string().nullish(),
+    price: z.number(),
+    currency: z.string().regex(/^[A-Z]{3}$/),
+    stock: z.number(),
+    isAvailable: z.boolean(),
+    category,
+    images: z.array(z.object({ url: z.string().nullable() })),
+    sku: z.string().nullish(),
+    slug: z
+      .string()
+      .regex(/^[a-z0-9-]{1,120}$/)
+      .nullish(),
+  })
+  .transform((p) =>
+    p.images.length ? p : { ...p, images: illustration(p.id, p.sku) },
+  );
 export type Product = z.infer<typeof product>;
-const page = <T extends z.ZodType>(item: T) =>
+export const page = <T extends z.ZodType>(item: T) =>
   z.object({ items: z.array(item), totalPages: z.number() });
+export function illustration(id: number, sku?: string | null) {
+  if (
+    import.meta.env.DEV &&
+    process.env.NC_LAB === "1" &&
+    process.env.NODE_ENV !== "production" &&
+    !process.env.VERCEL &&
+    import.meta.env.VITE_API_BASE_URL?.startsWith("http://127.0.0.1:") &&
+    Number.isInteger(id) &&
+    id > 0 &&
+    id <= 32 &&
+    sku === "NC-" + id
+  )
+    return ["/demo/" + id + "-main.webp", "/demo/" + id + "-detail.webp"].map(
+      (url) => ({ url }),
+    );
+  return [];
+}
 const cache = new Map<string, { until: number; value: Promise<unknown> }>();
-async function read<T>(path: string, schema: z.ZodType<T>): Promise<T> {
+export async function read<T>(path: string, schema: z.ZodType<T>): Promise<T> {
   const existing = cache.get(path);
   if (existing && existing.until > Date.now())
     return existing.value as Promise<T>;

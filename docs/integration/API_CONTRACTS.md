@@ -83,3 +83,13 @@ Base https://springbootecommerceapi.rimbra.live/api/v1. Read the data envelope. 
 The search operation accepts term up to 100 characters, positive category ID, available boolean and sort from id, price, price-desc, name. Page is zero-based up to 10000. Size is 1–100. UI pages use eight records. A missing record returns 404, bad parameters 400, and transport or malformed payload failures 503. Search by exact category name uses categories/search?name= and product/category?categoryName= in the API inventory. The UI uses IDs to avoid ambiguity.
 
 Live GET probes returned 200 for categories, product, filtered product/search and product/category. Missing category ID 1, its products, category name Audio, product ID 1 and sample slug returned 404. The live catalog could not validate populated responses.
+
+## Customer API
+
+POST /customer expects {op,input}, a same-origin JSON request with X-NC-Action set to 1. The [schemas](../../app/commerce/contract.ts) constrain IDs, quantity, contact fields and password byte limits. The [server adapter](../../app/commerce/bridge.server.ts) unwraps the Spring data envelope. Paths below follow /api/v1/.
+
+- POST auth/login, auth/register, auth/verify, auth/verification/resend, auth/password/forgot, auth/password/reset, auth/refresh and auth/logout.
+- user GET/PUT and user/addresses GET/POST with PUT/DELETE by ID.
+- GET favourite and cart. POST favourite/add and favourite/remove, cart, cart/update, cart/remove and cart/clear. GET coupon/validate uses server subtotal.
+- POST orders/checkout with Idempotency-Key. GET orders and orders/{id}, PUT orders/{id}/cancel. GET payment/{id}. Lab POST payment/cod, payment/test and payment/test/confirm use orderId.
+- GET notifications, notifications/unread-count and PUT notifications/{id}/read.

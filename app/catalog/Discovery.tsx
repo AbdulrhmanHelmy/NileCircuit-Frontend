@@ -1,3 +1,4 @@
+import { Buy } from "../commerce/client";
 import { useEffect, useState, useRef } from "react";
 import { Eye, ZoomIn, X, SlidersHorizontal } from "lucide-react";
 import type { Store } from "../routes/browse";
@@ -83,6 +84,7 @@ export function Recent({
   ) : null;
 }
 export function Products({ rows, d }: { rows: Product[]; d: Store }) {
+  const Name = d.path && !d.detail ? "h2" : "h3";
   const t = dictionary(d.en);
   const base = d.en ? "/en" : "/ar";
   const [quick, set] = useState<Product>();
@@ -101,14 +103,16 @@ export function Products({ rows, d }: { rows: Product[]; d: Store }) {
           <article key={p.id}>
             <a href={base + "/product/" + (p.slug || p.id)}>
               <img
-                loading="lazy"
+                loading={!d.path || p.id !== rows[0]?.id ? "lazy" : "eager"}
                 src={p.images[0]?.url || "/symbol.svg"}
                 width="320"
                 height="320"
                 alt={p.name}
               />
               <small>{p.category.name}</small>
-              <h3 dir="auto">{p.name}</h3>
+              <Name dir="auto" className="itemName">
+                {p.name}
+              </Name>
               <strong>{cost(p)}</strong>
               {!p.isAvailable && <p>{t[21]}</p>}
             </a>
@@ -121,6 +125,7 @@ export function Products({ rows, d }: { rows: Product[]; d: Store }) {
             >
               <Eye size={19} />
             </button>
+            <Buy item={p} />
           </article>
         ))}
       </div>
@@ -140,6 +145,7 @@ export function Products({ rows, d }: { rows: Product[]; d: Store }) {
             />
             <h2>{quick.name}</h2>
             <p>{quick.description}</p>
+            <Buy item={quick} />
             <a
               className="action"
               href={base + "/product/" + (quick.slug || quick.id)}

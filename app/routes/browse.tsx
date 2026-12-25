@@ -1,3 +1,4 @@
+import { ShopScope, Toolbar, Buy } from "../commerce/client";
 import { Listing, Recent, Products, Gallery } from "../catalog/Discovery";
 import {
   useLoaderData,
@@ -291,7 +292,7 @@ export default function Browse() {
     },
   );
   return (
-    <>
+    <ShopScope en={en} demo={d.demo}>
       <a className="sr-only focus:not-sr-only" href="#main">
         {c.skip}
       </a>
@@ -339,6 +340,7 @@ export default function Browse() {
               <Search size={21} />
             </button>
           </form>
+          <Toolbar />
           <a
             lang={en ? "ar" : "en"}
             href={"/" + (en ? "ar" : "en") + locationSuffix(path, d.query)}
@@ -477,10 +479,20 @@ export default function Browse() {
                           type="number"
                           min="1"
                           max={p.stock}
-                          defaultValue="1"
+                          required
+                          defaultValue={Math.max(
+                            1,
+                            Math.min(
+                              p.stock,
+                              Number(
+                                new URLSearchParams(d.query).get("quantity"),
+                              ) || 1,
+                            ),
+                          )}
                         />
                       </label>
                     )}
+                    <Buy item={p} detail />
                   </section>
                 </div>
                 <h2>{t[23]}</h2>
@@ -524,7 +536,7 @@ export default function Browse() {
           <div>{infoLinks}</div>
         </div>
       </footer>
-    </>
+    </ShopScope>
   );
 }
 function locationSuffix(path: string, query: string) {

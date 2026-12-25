@@ -16,3 +16,7 @@ Public reads returned HTTP 200 on 25 December 2026. Both actuator health subpath
 
 Read-only catalog operations are covered in API_CONTRACTS.md. No dedicated promotions, public merchandising order, arrival date, translated product record or review endpoint was identified. Names and descriptions remain verbatim. A future adapter can select language fields with fallback to the supplied original.
 Phase 2 added public product, category and search probes. See API_CONTRACTS.md for the responses.
+
+## Phase 3 verification
+
+Local Spring exercised registration through recovery, profile and address operations, authenticated favourites and cart, quote, order creation, cancellation, simulated refund, payment and notifications. Security links to password recovery. Free-form shipping, single-currency review and backend order status bound the UI. External mail, real payments and carrier events were outside the lab.

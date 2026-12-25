@@ -1,3 +1,4 @@
+import "./commerce/customer.css";
 import { useState, useEffect } from "react";
 import { Links, Meta, Outlet, Scripts, useLocation } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

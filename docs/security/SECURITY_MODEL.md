@@ -1,3 +1,7 @@
-# SECURITY MODEL
+# Security model
 
-Public GET requests omit credentials. Category names render as escaped React text. The locale cookie stores only a language code. Test backend origin policy before adding authenticated requests.
+Public catalog fetches omit credentials. Private SSR checks the session handle and emits a shell. Personal records arrive after hydration. Private pages and responses use no-store and noindex. Enforce HTTPS and the configured canonical origin at ingress. Reject foreign origins, unexpected fetch metadata, missing X-NC-Action, non-JSON and unknown operations. The bridge selects paths from validated operations and disallows upstream redirects. Keep request bodies, cookies, authorization headers and verification codes out of telemetry.
+
+The __Host-nc cookie has Secure, HttpOnly, SameSite=Lax and Path=/ with a seven-day upper bound. The database holds a SHA-256 handle digest. AES-256-GCM binds encrypted session state to that digest with a fresh IV per write. Protect the key separately. Use one MySQL writer with connection-scoped named locks. Separate writers or proxies that multiplex connections break serialization. Purge expired rows operationally. Losing the encryption key requires signing in again.
+
+Spring enforces customer identity and inventory. A browser script running under the same origin could still act as the user. HttpOnly limits credential extraction. The cart snapshot detects changes before submission. Independent sessions can still race after the read, so Spring owns final validation. Disable lab flags outside disposable local tests. Checkout and payment writes require a development build, explicit lab mode and numeric loopback API. Production authentication and other customer writes require correctly provisioned server configuration.

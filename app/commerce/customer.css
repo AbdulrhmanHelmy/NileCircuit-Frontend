@@ -1,0 +1,742 @@
+.customerTools,
+.customerTools a,
+.purchase,
+.nc .bar,
+.nc .sum,
+.nc form,
+.nc .line,
+.nc .secret,
+.nc .stamp,
+.nc .action,
+.nc .row,
+.nc .tabs a,
+.nc .steps,
+.nc .pager,
+.nc .pair,
+.nc .tile,
+.nc .status,
+.signOut,
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.customerTools {
+  gap: 18px;
+  flex-shrink: 0;
+}
+.customerTools a {
+  position: relative;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.customerTools b {
+  position: absolute;
+  top: -11px;
+  inset-inline-end: -10px;
+  border-radius: 12px;
+  min-width: 18px;
+  background: #32dfc1;
+  text-align: center;
+  font-size: 11px;
+  line-height: 18px;
+}
+.mast:has(.customerTools) {
+  gap: 3%;
+}
+.purchase {
+  margin-top: 15px;
+  gap: 6px;
+}
+.purchase button {
+  position: static;
+  padding: 10px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  min-height: 42px;
+  color: #0c1726;
+  background: #edf3f6;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.purchase .mint {
+  background: #32dfc1;
+  flex: 1;
+  font-size: 14px;
+  gap: 7px;
+}
+.purchase button:hover,
+.purchase button[aria-pressed="true"] {
+  color: white;
+  background: #06574f;
+}
+.purchase button:active,
+.nc button:active {
+  scale: 0.97;
+}
+.nc {
+  font-family: Cairo, Manrope, sans-serif;
+}
+.nc p,
+.nc small {
+  color: #4b6174;
+  overflow-wrap: anywhere;
+}
+.nc a:not(.action) {
+  color: #086d65;
+  font-weight: bold;
+}
+.nc h1 {
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 24px;
+}
+.nc h2 {
+  font-size: 23px;
+  margin: 0 0 16px;
+}
+.nc h3 {
+  font-size: 17px;
+  margin-block: 14px;
+}
+.nc input,
+.nc select,
+.nc textarea {
+  display: block;
+  background: white;
+  border: 1px solid #b8c8d5;
+  border-radius: 8px;
+  padding: 12px 14px;
+  width: 100%;
+  font-weight: 400;
+  color: #0c1726;
+}
+.nc label {
+  font-size: 15px;
+  font-weight: 700;
+  width: 100%;
+  display: block;
+}
+.nc label input,
+.nc label select {
+  margin-top: 6px;
+}
+.nc .secret {
+  position: relative;
+}
+.secret button {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 48%;
+  transform: translateY(-28%);
+}
+.nc .secret input {
+  padding-inline-end: 44px;
+}
+.nc input[type="radio"] {
+  width: auto;
+  accent-color: #086d65;
+}
+.nc button {
+  color: #08665e;
+  font-weight: 700;
+}
+.nc [disabled],
+.purchase [disabled] {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+.nc form {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  margin-block: 18px;
+}
+.nc .bar,
+.nc .sum,
+.nc .row,
+.nc .pager {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 18px;
+}
+.nc .action {
+  width: fit-content;
+  margin: 0;
+  color: #0c1726;
+  padding: 13px 23px;
+  border-radius: 9px;
+  font-weight: 800;
+  justify-content: center;
+  gap: 14px;
+  background: #32dfc1;
+}
+.nc .action:hover,
+.nc .tabs a:hover {
+  color: white;
+  background: #0c1726;
+}
+.nc [role="alert"] {
+  color: #8b260e;
+  background: #ffede6;
+  padding: 12px;
+  border-radius: 8px;
+}
+.nc [role="status"] {
+  color: #03584a;
+  background: #ccf9ef;
+  padding: 14px;
+}
+.nc .stamp,
+.nc .status {
+  color: #096658;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.loginLayout {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 18px 48px #0c17260d;
+  margin: 48px auto 85px;
+  max-width: 1080px;
+  min-height: 568px;
+}
+.accessArt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 48px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 90% 0, #095556, transparent 70%), #071629;
+  isolation: isolate;
+}
+.accessArt:before,
+.accessArt:after {
+  content: "";
+  position: absolute;
+  height: 290px;
+  width: 550px;
+  border: 1px solid #32dfc1;
+  border-radius: 100%;
+  top: 1%;
+  inset-inline-start: -22%;
+  rotate: -38deg;
+  z-index: -1;
+  box-shadow: 0 0 34px #32dfc122;
+}
+.accessArt:after {
+  top: 9%;
+  rotate: -25deg;
+  border-color: #32dfc18a;
+}
+.accessArt img {
+  width: 160px;
+  margin-bottom: auto;
+}
+.accessArt p,
+.accessArt small {
+  color: #d3e4ef;
+}
+.accessArt small {
+  margin-top: 22px;
+  color: #32dfc1;
+}
+.accessForm {
+  padding: clamp(24px, 5vw, 72px);
+  align-self: center;
+}
+.accessForm .action {
+  width: 100%;
+}
+.accessForm .bar {
+  font-size: 14px;
+}
+.customerArea {
+  min-height: 65vh;
+  padding-block: 25px;
+}
+.trail {
+  color: #526071;
+  font-size: 14px;
+}
+.panelBox,
+.basket,
+.nc .tile,
+.nc .tabs,
+.nc .sheet {
+  border: 1px solid #e1e8ef;
+  background: white;
+  border-radius: 13px;
+  padding: clamp(16px, 2vw, 32px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.panelBox + .panelBox,
+.panelBox + .basket {
+  margin-top: 16px;
+}
+.nc .deck,
+.checkoutGrid {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.nc .deck > section {
+  min-width: 0;
+}
+.nc .tabs {
+  padding: 10px;
+  display: grid;
+  gap: 3px;
+}
+.nc .tabs a {
+  border-radius: 7px;
+  color: #23364d;
+  padding: 12px 16px;
+}
+.nc .tabs a[aria-current="page"] {
+  background: #09352f;
+  color: #58f1d7;
+}
+.nc .intro {
+  background: linear-gradient(110deg, #0c1726, #0d4449);
+  padding: 34px;
+  color: white;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+.nc .intro p,
+.nc .intro small {
+  color: #e7f7f7;
+}
+.nc .intro h2 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+}
+.nc .tiles,
+.nc .saved,
+.nc .pairs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.nc .tile {
+  justify-content: space-between;
+  gap: 8px;
+}
+.nc .tile strong {
+  font-size: 24px;
+}
+.nc .saved {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nc .saved img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+}
+.nc .saved h3 {
+  min-height: 44px;
+}
+.nc .line {
+  padding: 18px 0;
+  border-bottom: 1px solid #e6edf1;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.nc .line > div {
+  flex: 1;
+  min-width: 130px;
+}
+.nc .line img {
+  width: 80px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.nc .line form {
+  flex-direction: row;
+  align-items: end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.nc .line label {
+  max-width: 110px;
+}
+.nc .line button {
+  padding: 8px;
+  min-height: 40px;
+}
+.nc .sum {
+  border-top: 1px solid #dde8eb;
+  padding-top: 12px;
+}
+.nc .sum strong {
+  font-size: 18px;
+}
+.nc .checkoutGrid {
+  grid-template-columns: 1.1fr 1fr;
+}
+.nc .steps {
+  justify-content: space-between;
+  border-radius: 12px;
+  padding: 18px 25px;
+  color: white;
+  background: #0c1726;
+  margin-bottom: 22px;
+}
+.nc .steps b[aria-current] {
+  color: #32dfc1;
+}
+.nc .choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ccdae1;
+  border-radius: 10px;
+  padding: 14px;
+}
+.nc .choice:has(input:checked) {
+  background: #dcfbf4;
+  border-color: #14b8a6;
+}
+.nc .choice input {
+  margin: 0;
+}
+.nc .timeline {
+  border-inline-start: 2px solid #32dfc1;
+  padding-inline-start: 21px;
+  margin-block: 18px;
+}
+.nc .timeline li {
+  position: relative;
+  padding-block: 10px;
+}
+.nc .timeline li:before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -28px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #14b8a6;
+}
+.nc .stamp svg {
+  flex-shrink: 0;
+}
+.nc.drawer {
+  position: fixed;
+  inset: 0;
+  margin-block: 0;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  max-height: 100dvh;
+  height: 100dvh;
+  width: min(94%, 520px);
+  border-radius: 0;
+  padding: 24px;
+  background: #f5f7fa;
+}
+.nc.drawer > button {
+  margin-inline-start: auto;
+}
+.nc.drawer .basket {
+  margin-block: 18px;
+}
+.toast {
+  position: fixed;
+  inset-inline-start: 4%;
+  bottom: 24px;
+  max-width: 90%;
+  background: #10283a;
+  color: white;
+  border-inline-start: 6px solid #32dfc1;
+  z-index: 80;
+  box-shadow: 0 10px 25px #0c172633;
+  padding: 16px;
+  border-radius: 10px;
+}
+.ncProgress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  background: #32dfc1;
+  z-index: 100;
+}
+.ncSkeleton {
+  background: #dcf2f0;
+  margin-block: 42px;
+  border-radius: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from {
+      translate: 0 12px;
+      opacity: 0.7;
+    }
+  }
+  @keyframes enterDrawer {
+    from {
+      translate: 100% 0;
+    }
+  }
+  @keyframes reverseDrawer {
+    from {
+      translate: -100% 0;
+    }
+  }
+  @keyframes progress {
+    from {
+      scale: 0.2 1;
+    }
+  }
+  .nc.drawer[open] {
+    animation: enterDrawer 0.32s ease-out;
+  }
+  [dir="rtl"] .nc.drawer[open] {
+    animation-name: reverseDrawer;
+  }
+  .nc .panelBox,
+  .nc .stamp,
+  .nc .line,
+  .toast,
+  .nc .choice,
+  .accessForm,
+  .nc .tile,
+  .nc .steps,
+  .nc .timeline li,
+  .purchase button[aria-pressed="true"] {
+    animation: arrive 0.26s ease-out;
+  }
+  .ncProgress {
+    animation: progress 0.7s infinite alternate;
+  }
+}
+@media (max-width: 1000px) {
+  .customerTools span {
+    display: none;
+  }
+  .nc .deck {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  .nc .tiles,
+  .nc .saved {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .customerTools {
+    gap: 13px;
+  }
+  .customerTools svg {
+    width: 18px;
+  }
+  .mast:has(.customerTools) {
+    gap: 13px;
+  }
+  .mast:has(.customerTools) img {
+    width: 105px;
+  }
+  .mast:has(.customerTools) a {
+    font-size: 13px;
+  }
+  .mast:has(.customerTools) a[lang] svg {
+    display: none;
+  }
+  .loginLayout,
+  .nc .deck,
+  .nc .checkoutGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .accessArt {
+    padding: 22px;
+    min-height: 137px;
+  }
+  .accessArt img,
+  .accessArt p {
+    display: none;
+  }
+  .accessArt small,
+  .accessArt h2 {
+    margin: 0;
+  }
+  .accessForm {
+    padding: 8px 22px 25px;
+  }
+  .loginLayout {
+    margin: 20px auto;
+  }
+  .nc .tabs {
+    display: flex;
+    overflow: auto;
+  }
+  .nc .tabs a {
+    white-space: nowrap;
+  }
+  .nc .saved {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nc .saved .panelBox {
+    margin: 0;
+    padding: 10px;
+  }
+  .nc .saved .mint {
+    font-size: 11px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .nc .purchase .mint svg {
+    display: none;
+  }
+  .nc .steps {
+    font-size: 12px;
+    padding: 15px;
+  }
+  .nc .tile {
+    flex-direction: column;
+  }
+  .nc .line img {
+    width: 58px;
+  }
+  .nc .bar .action {
+    width: 100%;
+  }
+  .nc .panelBox {
+    margin-block: 8px;
+  }
+  .purchase .mint {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .purchase .mint svg {
+    display: none;
+  }
+  .nc .panelBox .purchase {
+    flex-wrap: wrap;
+  }
+}
+
+.nc .accessForm a,
+.nc .accessForm button {
+  min-height: 32px;
+}
+.nc .accessForm .bar a {
+  padding: 7px 0;
+}
+.nc .accessForm .secret button {
+  width: 34px;
+  justify-content: center;
+}
+.nc .tabs a:focus-visible {
+  outline-offset: -3px;
+}
+.nc .action {
+  min-height: 44px;
+}
+.nc .status {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.nc .line form input {
+  max-width: 92px;
+}
+.purchase button:focus-visible {
+  outline: 3px solid #975200;
+  outline-offset: 2px;
+}
+
+.nc .accessForm .bar a,
+.nc .accessForm .secret button {
+  min-height: 42px;
+}
+.nc .accessForm .bar {
+  gap: 14px;
+}
+.nc .accessForm .secret button {
+  justify-content: center;
+}
+.deck > section,
+.nc .bar,
+.nc .panelBox {
+  min-width: 0;
+}
+.nc .line img:not([src$=".svg"]) {
+  border-radius: 10px;
+}
+.customerTools a {
+  min-height: 35px;
+}
+.customerTools a:hover {
+  color: #067164;
+}
+.nc .basket .line img:not([src$=".svg"]) {
+  background: white;
+}
+.nc .status {
+  padding: 6px 10px;
+}
+.nc .saved .purchase button:first-child {
+  min-width: 0;
+}
+
+.nc .accessForm .bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 1px;
+}
+.nc .tabs a,
+.nc .tabs button {
+  min-height: 44px;
+}
+.nc .timeline {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.nc .basket .line > div,
+.nc .panelBox .line > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nc .secret input {
+  padding-inline: 44px;
+}
+.nc .line form {
+  gap: 7px;
+}
+.nc .line form button {
+  min-height: 44px;
+}
+.nc .tabs {
+  scrollbar-width: thin;
+}
+.nc .tabs a:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 760px) {
+  .nc .line form input[type="number"] {
+    min-width: 64px;
+    max-width: 82px;
+  }
+  .nc .line form label {
+    max-width: 88px;
+  }
+  .nc .line form button {
+    padding-inline: 7px;
+  }
+  .nc .line .purchase button {
+    padding-inline: 9px;
+  }
+}
