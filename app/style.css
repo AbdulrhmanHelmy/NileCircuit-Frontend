@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@theme {
+  --color-navy: #0c1726;
+  --color-mint: #32dfc1;
+  --color-teal: #14b8a6;
+  --color-cloud: #f5f7fa;
+  --color-amber: #ffb547;
+}
+body {
+  background: var(--color-cloud);
+  color: var(--color-navy);
+  font-family: Cairo, Manrope, sans-serif;
+  width: min(92%, 1240px);
+  margin: auto;
+}
+.panel {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 24px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at bottom, #095458, transparent 65%), #041225;
+  color: white;
+  border-radius: 28px;
+  min-height: 68vh;
+  padding: 24px;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.panel p {
+  color: var(--color-mint);
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #966000;
+  outline-offset: 4px;
+}
+@media (max-width: 540px) {
+  nav button {
+    width: 100%;
+    justify-content: center;
+  }
+}

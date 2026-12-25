@@ -1,0 +1,14 @@
+{
+  "include": ["app", "tests", "*.ts", ".react-router/types/**/*"],
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client", "node"],
+    "skipLibCheck": true,
+    "noEmit": true,
+    "rootDirs": [".", ".react-router/types"]
+  }
+}
