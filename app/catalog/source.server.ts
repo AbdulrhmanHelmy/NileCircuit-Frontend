@@ -32,6 +32,17 @@ export function illustration(id: number, sku?: string | null) {
   if (
     import.meta.env.DEV &&
     process.env.NC_LAB === "1" &&
+    !process.env.VERCEL &&
+    import.meta.env.VITE_API_BASE_URL?.startsWith("http://127.0.0.1:") &&
+    sku &&
+    /^NC4-(10[0-9]{2}|11[01][0-9])$/.test(sku)
+  )
+    return ["front", "side"].map((view) => ({
+      url: "/studio/" + sku.toLowerCase() + "-" + view + ".webp",
+    }));
+  if (
+    import.meta.env.DEV &&
+    process.env.NC_LAB === "1" &&
     process.env.NODE_ENV !== "production" &&
     !process.env.VERCEL &&
     import.meta.env.VITE_API_BASE_URL?.startsWith("http://127.0.0.1:") &&

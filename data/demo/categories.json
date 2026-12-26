@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Mobiles & Accessories",
+    "description": "Mobiles & Accessories · NileCircuit"
+  },
+  {
+    "name": "Laptops & Computers",
+    "description": "Laptops & Computers · NileCircuit"
+  },
+  {
+    "name": "Audio & Headphones",
+    "description": "Audio & Headphones · NileCircuit"
+  },
+  { "name": "Gaming", "description": "Gaming · NileCircuit" },
+  { "name": "Wearables", "description": "Wearables · NileCircuit" },
+  {
+    "name": "Monitors & Displays",
+    "description": "Monitors & Displays · NileCircuit"
+  },
+  {
+    "name": "Power & Charging",
+    "description": "Power & Charging · NileCircuit"
+  },
+  { "name": "Smart Home", "description": "Smart Home · NileCircuit" }
+]

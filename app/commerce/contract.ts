@@ -183,6 +183,7 @@ export type Results = {
   checkout: Order;
   summary: {
     user: Profile;
+    administrator: boolean;
     cart: Cart;
     products: Item[];
     unread: number;

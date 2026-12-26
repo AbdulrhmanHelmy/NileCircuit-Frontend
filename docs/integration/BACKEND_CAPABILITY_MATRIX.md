@@ -20,3 +20,7 @@ Phase 2 added public product, category and search probes. See API_CONTRACTS.md f
 ## Phase 3 verification
 
 Local Spring exercised registration through recovery, profile and address operations, authenticated favourites and cart, quote, order creation, cancellation, simulated refund, payment and notifications. Security links to password recovery. Free-form shipping, single-currency review and backend order status bound the UI. External mail, real payments and carrier events were outside the lab.
+
+## Phase 4 controller audit
+
+[Endpoint, request, response and role matrix](ADMIN_CAPABILITIES.md) supersedes the earlier administration deferrals. [Operation allowlist and results](API_CONTRACTS.md) describes the frontend facade. [Limits](PHASE_4_LIMITS.md) records service constraints, lab-specific financial permissions and unsupported management features. The original Spring repository was inspected read-only.

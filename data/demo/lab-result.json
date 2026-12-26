@@ -1,0 +1,19 @@
+{
+  "plannedCustomers": 50,
+  "verifiedCustomers": 50,
+  "coupons": 15,
+  "orders": 250,
+  "states": {
+    "CANCELED": 25,
+    "NEW": 75,
+    "PROCESSING": 25,
+    "SHIPPED": 25,
+    "DELIVERED": 75,
+    "RETURNED": 25
+  },
+  "products": 120,
+  "additionalProducts": 2,
+  "catalogInsertedThisRun": 0,
+  "ordersBefore": 250,
+  "ordersAdded": 0
+}

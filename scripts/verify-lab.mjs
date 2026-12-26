@@ -22,7 +22,10 @@ const channel = {
   "Content-Type": "application/json",
   "X-NC-Action": "1",
 };
-const directory = "docs/design/commerce";
+const expanded = process.argv.includes("--expanded");
+const directory = expanded
+  ? "docs/design/admin/regression"
+  : "docs/design/commerce";
 mkdirSync(directory, { recursive: true });
 let count = 0;
 const stage = (name) => console.log(++count, name);
@@ -241,15 +244,20 @@ try {
   await api(context, "unlike", { productId: 3 });
   expect((await api(context, "summary")).products.length).toBe(0);
   stage("Favourites and cart synchronization");
-  await go("/en/product/2");
+  await go(expanded ? "/en/product/4" : "/en/product/2");
   await page.locator(".customerTools b").first().waitFor();
   await write("add", () => page.locator(".detail .mint").first().click());
   await page.waitForSelector(".drawer[open]");
   await shot("drawer");
   await page.keyboard.press("Escape");
   await api(context, "update", { productId: 3, quantity: 2 });
-  await api(context, "remove", { productId: 2 });
-  await api(context, "add", { productId: 7, quantity: 30 }, 409);
+  await api(context, "remove", { productId: expanded ? 4 : 2 });
+  await api(
+    context,
+    "add",
+    { productId: expanded ? 17 : 7, quantity: 30 },
+    409,
+  );
   await go("/ar/cart");
   await page.waitForSelector("input[name=quantity]");
   await shot("cart");
@@ -259,7 +267,7 @@ try {
   await go("/en/checkout");
   await page.waitForSelector("input[name=phone1]");
   await page.selectOption("select", String(address.id));
-  await page.fill("input[name=code]", "LAB10");
+  await page.fill("input[name=code]", expanded ? "NILE4100" : "LAB10");
   await write("quote", () =>
     page.locator("form:has(input[name=code]) button").first().click(),
   );

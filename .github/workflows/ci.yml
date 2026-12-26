@@ -1,4 +1,4 @@
-name: Customer commerce
+name: Frontend verification
 on: [push, pull_request]
 permissions:
   contents: read

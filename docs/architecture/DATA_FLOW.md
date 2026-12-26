@@ -39,3 +39,7 @@ sequenceDiagram
 ```
 
 A lost checkout response keeps the same key for an identical retry within the session. Inspect history before starting a different order. The payment preference in the URL cannot establish payment status.
+
+## Phase 4 administration boundary
+
+A locale loader or command opens the sealed session and checks GET /user. A role denial ends the callback. Approved operations use fixed paths and forward only validated fields. Server responses carry private headers. The same controller base is used by the isolated importer. See the [five diagrams](ADMINISTRATION.md) and [lab workflow](../data/DATA_SEEDING.md).

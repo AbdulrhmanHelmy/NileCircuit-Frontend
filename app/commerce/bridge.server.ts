@@ -32,7 +32,7 @@ function target() {
     throw new Failure(503);
   return value;
 }
-function lab() {
+export function lab() {
   return (
     import.meta.env.DEV &&
     process.env.NC_LAB === "1" &&
@@ -80,11 +80,14 @@ async function call<T>(
     signal: AbortSignal.timeout(12000),
     headers: {
       Accept: "application/json",
-      ...(body ? { "Content-Type": "application/json" } : {}),
+      ...(body && !(body instanceof FormData)
+        ? { "Content-Type": "application/json" }
+        : {}),
       ...(access ? { Authorization: "Bearer " + access } : {}),
       ...(key ? { "Idempotency-Key": key } : {}),
     },
-    body: body ? JSON.stringify(body) : undefined,
+    body:
+      body instanceof FormData ? body : body ? JSON.stringify(body) : undefined,
   });
   if (!response.ok)
     throw new Failure(
@@ -179,7 +182,7 @@ async function dispatch(
   switch (op) {
     case "preview":
     case "summary": {
-      const user = await api<Profile>("user");
+      const user = await api<Profile & { role: string }>("user");
       const cart = await api<Cart>("cart");
       const snapshot = cartDigest(cart);
       if (!state.pending && snapshot !== state.cartDigest) {
@@ -197,6 +200,7 @@ async function dispatch(
           if (!p.images.length) p.images = illustration(p.id, p.sku);
       }
       return {
+        administrator: user.role === "ADMIN" && user.verified && user.active,
         user,
         cart,
         products,
@@ -347,11 +351,12 @@ async function dispatch(
       throw new Failure(400);
   }
 }
-export function sameSite(req: Request) {
+export function sameSite(req: Request, mime = "application/json") {
   const url = new URL(req.url);
   const trusted =
     process.env.SITE_ORIGIN ||
-    (import.meta.env.DEV && ["localhost", "127.0.0.1"].includes(url.hostname)
+    (!process.env.VERCEL &&
+    ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
       ? url.origin
       : "");
   return (
@@ -359,7 +364,7 @@ export function sameSite(req: Request) {
     url.origin === new URL(trusted).origin &&
     req.headers.get("origin") === url.origin &&
     req.headers.get("x-nc-action") === "1" &&
-    req.headers.get("content-type")?.split(";")[0] === "application/json" &&
+    req.headers.get("content-type")?.split(";")[0] === mime &&
     (!req.headers.has("sec-fetch-site") ||
       req.headers.get("sec-fetch-site") === "same-origin")
   );

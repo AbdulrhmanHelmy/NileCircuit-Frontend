@@ -47,6 +47,11 @@ export function Dashboard({ path }: { path: string }) {
   return (
     <div className="deck">
       <aside className="tabs">
+        {data?.administrator && (
+          <a href={base + "/admin"}>
+            {base === "/ar" ? "الإدارة" : "Administration"}
+          </a>
+        )}
         {links.map(([url, title, Icon]) => (
           <a
             key={url}

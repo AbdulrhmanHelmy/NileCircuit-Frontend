@@ -1,0 +1,468 @@
+.ncAdmin,
+.ncBlocked {
+  font:
+    500 14px/1.55 Manrope,
+    Cairo,
+    sans-serif;
+  background: #f5f7fa;
+  color: #0c1726;
+  min-height: 100dvh;
+  --line: #e0e6eb;
+  --teal: #066e64;
+}
+.ncBlocked {
+  padding: 12vw;
+}
+.ncAdmin {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  align-items: start;
+}
+.ncAdmin aside {
+  background: #0c1726;
+  color: white;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding: 24px 18px;
+  gap: 26px;
+  z-index: 8;
+}
+.ncAdmin a {
+  text-decoration: none;
+  color: var(--teal);
+  font-weight: 700;
+}
+.ncAdmin a:hover {
+  text-decoration: underline;
+}
+.ncAdmin aside a {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  color: #c2cddd;
+  border-radius: 9px;
+  padding: 11px 15px;
+  margin-block: 3px;
+}
+.ncAdmin aside a.active {
+  background: #32dfc1;
+  color: #0c1726;
+}
+.ncAdmin aside a:not(.active):hover {
+  background: #21344d;
+  color: white;
+}
+.ncAdmin aside .ncLogo {
+  font-size: 21px;
+  letter-spacing: -0.75px;
+  color: white;
+  padding: 4px 10px;
+}
+.ncAdmin aside > a:last-child {
+  margin-top: auto;
+  border-top: 1px solid #364357;
+  border-radius: 0;
+  padding-top: 19px;
+}
+.ncAdmin header {
+  height: 74px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  background: white;
+  padding-inline: 4%;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+.ncAdmin .ncLang {
+  margin-inline-start: auto;
+}
+.ncAdmin main {
+  padding: 30px 4% 75px;
+  max-width: 1520px;
+  margin: auto;
+}
+.ncAdmin h1 {
+  font-size: clamp(24px, 3vw, 33px);
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+.ncAdmin h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+.ncAdmin button,
+.ncAdmin .ncPrimary,
+.ncAdmin input,
+.ncAdmin textarea,
+.ncAdmin select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  background: white;
+  min-height: 42px;
+  border: 1px solid #c7d2da;
+  border-radius: 8px;
+  padding: 8px 14px;
+  max-width: 100%;
+}
+.ncAdmin button,
+.ncAdmin .ncPrimary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.ncAdmin .ncPrimary,
+.ncAdmin .ncFilters button {
+  background: #0c1726;
+  color: #fff;
+}
+.ncAdmin button:enabled:hover,
+.ncAdmin .ncPrimary:hover {
+  background: #32dfc1;
+  color: #0c1726;
+}
+.ncAdmin button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ncAdmin .ncDanger {
+  color: #9d2525;
+}
+.ncAdmin :focus-visible {
+  outline: 3px solid #14b8a6;
+  outline-offset: 2px;
+}
+.ncLine,
+.ncFilters,
+.ncFigures,
+.ncProduct,
+.ncBar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ncLine {
+  justify-content: space-between;
+  margin-block: 15px;
+}
+.ncFilters {
+  margin-block: 24px;
+  align-items: end;
+}
+.ncPanel {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  padding: clamp(14px, 2vw, 28px);
+  margin: 20px 0;
+  box-shadow: 0 4px 14px #0c172604;
+}
+.ncFigures {
+  margin-bottom: 24px;
+}
+.ncFigures > div {
+  padding: 16px;
+  flex: 1;
+  background: #f5f7fa;
+  border-inline-start: 4px solid #14b8a6;
+}
+.ncFigures > div:nth-child(2) {
+  border-color: #ffb547;
+}
+.ncFigures > div:last-child {
+  border-color: #0c1726;
+}
+.ncFigures strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 800;
+}
+.ncBar {
+  margin-block: 10px;
+  font-size: 13px;
+}
+.ncBar span {
+  min-width: 130px;
+}
+.ncBar progress {
+  flex: 1;
+  accent-color: #08786b;
+  height: 14px;
+  min-width: 90px;
+}
+.ncTable {
+  overflow: auto;
+}
+.ncTable table {
+  width: 100%;
+  text-align: start;
+  white-space: nowrap;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.ncTable th,
+.ncTable td {
+  padding: 13px 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+  max-width: 380px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ncTable th {
+  font-size: 12px;
+  color: #475569;
+  background: #f5f7fa;
+}
+.ncTable tr:hover {
+  background: #f3fcfa;
+}
+.ncStatus {
+  border-radius: 5px;
+  background: #dcf8f1;
+  color: #07574c;
+  font-weight: 700;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.ncStatus:is(
+  [data-value="NEW"],
+  [data-value="PENDING"],
+  [data-value="PROCESSING"]
+) {
+  background: #fff0cf;
+  color: #724300;
+}
+.ncStatus:is(
+  [data-value="RETURNED"],
+  [data-value="CANCELED"],
+  [data-value="DEAD"]
+) {
+  background: #ffe4e2;
+  color: #8a2828;
+}
+.ncAdmin label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  min-width: 0;
+}
+.ncAdmin label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+}
+.ncAdmin form:not(.ncFilters) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+  align-items: end;
+}
+.ncEdit .ncLine {
+  grid-column: 1/-1;
+}
+.ncAdmin dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+}
+.ncAdmin dt {
+  color: #506175;
+  font-size: 13px;
+}
+.ncAdmin dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ncAdmin.fold {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ncAdmin.fold aside {
+  display: none;
+}
+.ncAdmin [role="status"] {
+  border-inline-start: 4px solid #ffb547;
+  background: white;
+  padding: 15px;
+}
+.ncLoading {
+  height: 7px;
+  background: #14b8a6;
+  animation: ncWait 1s infinite alternate;
+}
+@keyframes ncWait {
+  to {
+    opacity: 0.3;
+  }
+}
+@media (max-width: 940px) {
+  .ncAdmin {
+    display: block;
+  }
+  .ncAdmin aside {
+    display: none;
+  }
+  .ncAdmin.fold aside {
+    display: flex;
+    position: fixed;
+    inset-inline-start: 0;
+    top: 64px;
+    width: 240px;
+    height: calc(100dvh - 64px);
+  }
+  .ncAdmin header {
+    height: 64px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .ncAdmin main {
+    padding-top: 15px;
+  }
+  .ncAdmin .ncFilters > * {
+    width: 100%;
+  }
+  .ncAdmin .ncFigures > div {
+    min-width: 180px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ncLoading {
+    animation: none;
+  }
+}
+
+.ncAdmin aside nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.ncAdmin aside nav a {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+}
+.ncAdmin .ncBar progress {
+  accent-color: #08786b;
+}
+.ncAdmin .ncBar progress::-webkit-progress-value {
+  background: #08786b;
+}
+.ncAdmin .ncBar progress::-webkit-progress-bar {
+  background: #e7edf1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ncAdmin .ncBar progress {
+  appearance: none;
+  border: none;
+  background: transparent;
+  height: 12px;
+}
+.ncAdmin .ncTable a {
+  white-space: nowrap;
+}
+.ncAdmin table th:last-child {
+  min-width: 85px;
+}
+.ncAdmin aside nav svg {
+  flex-shrink: 0;
+}
+.ncAdmin .ncSearch {
+  margin-bottom: 18px;
+  max-width: 350px;
+}
+.ncAdmin aside nav {
+  height: auto;
+  align-items: stretch;
+  justify-content: stretch;
+  background: transparent;
+  overflow: visible;
+  position: static;
+  padding: 0;
+  border: none;
+}
+.ncAdmin aside nav a {
+  color: #d0d9e6;
+  font-size: 14px;
+}
+@media (max-width: 620px) {
+  .ncAdmin header > a:first-of-type {
+    display: none;
+  }
+  .ncAdmin header {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .ncAdmin header button {
+    padding: 6px;
+  }
+  .ncAdmin header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 64px;
+  }
+}
+.ncAlerts {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr 2fr;
+  margin-top: 20px;
+}
+.ncAlerts > * {
+  background: #fff;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ncAdmin .ncAlerts > a:first-child {
+  background: #0c1726;
+  color: #fff;
+}
+.ncAlerts strong {
+  display: block;
+  font-size: 30px;
+}
+.ncAlerts > a:first-child strong {
+  color: #32dfc1;
+}
+.ncAlerts section div {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .ncAlerts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ncAlerts section {
+    grid-column: 1/-1;
+  }
+  .ncAlerts > * {
+    padding: 12px;
+  }
+}
+.ncAdmin .ncAlerts section a {
+  white-space: nowrap;
+}
+.ncAdmin .ncAlerts section {
+  min-width: 0;
+}
+.ncAdmin .ncAlerts > a {
+  overflow-wrap: anywhere;
+}
+.ncAdmin .ncFilters {
+  max-width: 100%;
+}

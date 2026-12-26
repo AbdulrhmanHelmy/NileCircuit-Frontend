@@ -1,0 +1,9 @@
+# Studio asset provenance
+
+The [model generator](../../scripts/studio.mjs) constructs the eight types of fictional electronics using original geometry, gradients and lighting, then uses Sharp to rasterize and convert them into 720-pixel WebP files at quality 87. No supplier marks, third-party catalog photographs, scraped references or external licensing fees were used. The repository contains original project illustrations. Use follows the repository owner's permission. The project makes no claim of ownership over the renderer or its third-party dependencies.
+
+Each product links two paths. The front and secondary views are different procedural compositions. Variations include face details, proportions, finish and viewpoint. A secondary illustration is not evidence of an independent photo shoot. These are illustrative models with repeated family styling. The fictional specifications are design data. They are not measurements, marketing photographs or manufacturer certifications.
+
+The [manifest](../../data/demo/manifest.json) records relative paths, byte counts and checksums. All 240 files have distinct SHA-256 digests. Together they occupy 2,349,052 bytes, averaging approximately 9.8 kB per image. The [product dictionary](../../data/demo/products.json) maps names, EN descriptions, AR text, SKU and stable slug to the two assets. The lab storefront uses the SKU fallback only when the backend has no images. Remote media is always preferred. There is no automatic caller to Cloudinary.
+
+The imported public catalog is 8 categories with 15 SKUs each. Devices are organized by real shopping category with 12 fictional families. Prices, unavailable models, low stock and the Arabic copy stay in the manifest. The API accepts a single description, so the importer sends English. Backend-supplied names remain identifiers across both locales. The Phase 2 static fixtures remain available for the original CI demo.

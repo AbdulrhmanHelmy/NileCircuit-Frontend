@@ -51,6 +51,10 @@ function database() {
     user: decodeURIComponent(url.username),
     password: decodeURIComponent(url.password),
     database: url.pathname.slice(1),
+    serverPublicKey:
+      local && process.env.NC_LAB === "1"
+        ? process.env.NC_LOCAL_DB_PUBLIC_KEY?.replaceAll("\\n", "\n")
+        : undefined,
     connectionLimit: 5,
     queueLimit: 32,
     connectTimeout: 5000,

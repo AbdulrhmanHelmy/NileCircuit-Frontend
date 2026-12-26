@@ -44,3 +44,7 @@ sequenceDiagram
 ```
 
 A transport failure can prevent upstream logout. An interrupted refresh can require fresh login. See the [security model](../security/SECURITY_MODEL.md).
+
+## Administration
+
+Login, signup and profile use the original customer endpoints. The sign-in form accepts a validated locale-local next path. GET /user provides the active, verified and role information. The admin navigation renders from a summary flag but every privileged request repeats the Spring identity check. Spring issues the only credentials. The UI has no additional password field or independent admin token store. [Role matrix](ADMIN_CAPABILITIES.md).

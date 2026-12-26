@@ -19,3 +19,10 @@ Run pnpm format, pnpm lint, pnpm check, pnpm test, pnpm build and pnpm e2e. Chro
 [Phase 3](docs/phases/PHASE_03.md) · [Customer screenshots](docs/design/commerce/README.md) · [Isolated setup](docs/deployment/ENVIRONMENT_VARIABLES.md) · [Security](docs/security/SECURITY_MODEL.md)
 
 Provision a separate session database for customer access. The fixture preview is browse-only. Checkout and simulated payment require the isolated Spring lab.
+Customer login and signup require SITE_ORIGIN to match the browser scheme, hostname and port. For local previews with SITE_ORIGIN empty, open the app on localhost or 127.0.0.1. Restart the server after changing the setting. Successful login also requires the [session database and encryption key](docs/deployment/ENVIRONMENT_VARIABLES.md).
+
+## Phase 4
+
+Sign in using the storefront and open Administration under Account, or visit [/en/admin](http://localhost:5203/en/admin) or [/ar/admin](http://localhost:5203/ar/admin) on the isolated server. The active, verified administrator role is checked by Spring on every page and command. Use the dedicated lab for test payment actions. Start with node scripts/seed.mjs --assets for an offline data check.
+
+[Phase overview](docs/phases/PHASE_04.md) · [Gallery](docs/design/admin/README.md) · [Backend matrix](docs/integration/ADMIN_CAPABILITIES.md) · [Test report](docs/testing/TEST_REPORT.md) · [Import](docs/data/DATA_SEEDING.md) · [Hosted release gates](docs/deployment/PHASE_4_READINESS.md)

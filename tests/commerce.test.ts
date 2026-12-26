@@ -42,6 +42,42 @@ test("only accept a configured exact origin, JSON and action header", () => {
   ] as Record<string, string>[])
     expect(sameSite(request(headers))).toBe(false);
 });
+test.each(["login", "register"])(
+  "%s reaches Spring on local preview",
+  async (op) => {
+    vi.stubEnv("SITE_ORIGIN", "");
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("NC_LAB", "0");
+    const upstream = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 400 }));
+    vi.stubGlobal("fetch", upstream);
+    const origin = "http://localhost:3000";
+    const payload = {
+      op,
+      input: {
+        username: "Noor",
+        email: "noor@example.invalid",
+        password: randomUUID(),
+      },
+    };
+    const local = () =>
+      new Request(origin + "/customer", {
+        method: "POST",
+        headers: request({ origin }).headers,
+        body: JSON.stringify(payload),
+      });
+    expect(sameSite(request())).toBe(false);
+    expect((await handle(local())).status).toBe(400);
+    expect(upstream).toHaveBeenCalledWith(
+      expect.stringContaining("/v1/auth/" + op),
+      expect.objectContaining({ method: "POST" }),
+    );
+    vi.stubEnv("SITE_ORIGIN", "https://nc.example");
+    expect((await handle(local())).status).toBe(403);
+    expect(upstream).toHaveBeenCalledTimes(1);
+  },
+);
 test("all gateway failures are private and deny indexing", async () => {
   vi.stubEnv("SITE_ORIGIN", "https://nc.example");
   for (const [req, status] of [

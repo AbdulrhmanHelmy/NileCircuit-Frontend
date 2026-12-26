@@ -1,0 +1,122 @@
+[
+  {
+    "code": "NILE4100",
+    "discountType": "PERCENTAGE",
+    "discountValue": 5,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4101",
+    "discountType": "FIXED",
+    "discountValue": 6,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4102",
+    "discountType": "PERCENTAGE",
+    "discountValue": 7,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4103",
+    "discountType": "FIXED",
+    "discountValue": 8,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4104",
+    "discountType": "PERCENTAGE",
+    "discountValue": 9,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4105",
+    "discountType": "FIXED",
+    "discountValue": 10,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4106",
+    "discountType": "PERCENTAGE",
+    "discountValue": 11,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4107",
+    "discountType": "FIXED",
+    "discountValue": 12,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4108",
+    "discountType": "PERCENTAGE",
+    "discountValue": 13,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4109",
+    "discountType": "FIXED",
+    "discountValue": 14,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4110",
+    "discountType": "PERCENTAGE",
+    "discountValue": 15,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4111",
+    "discountType": "FIXED",
+    "discountValue": 16,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4112",
+    "discountType": "PERCENTAGE",
+    "discountValue": 17,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4113",
+    "discountType": "FIXED",
+    "discountValue": 18,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  },
+  {
+    "code": "NILE4114",
+    "discountType": "PERCENTAGE",
+    "discountValue": 19,
+    "expiryDate": "2030-12-31",
+    "minOrderValue": 100,
+    "maxUsage": 100
+  }
+]

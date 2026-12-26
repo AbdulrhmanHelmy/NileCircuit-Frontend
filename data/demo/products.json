@@ -1,0 +1,1877 @@
+[
+  {
+    "name": "Pulse Phone 100",
+    "sku": "NC4-1000",
+    "slug": "pulse-phone-100",
+    "description": "Pulse Phone 100 · 64 GB storage · Graphite",
+    "ar": "هاتف Pulse 100 · 64 جيجابايت تخزين · جرافيت",
+    "price": 6199,
+    "currency": "EGP",
+    "stock": 30,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1000-front.webp", "/studio/nc4-1000-side.webp"]
+  },
+  {
+    "name": "Strike Phone 110",
+    "sku": "NC4-1001",
+    "slug": "strike-phone-110",
+    "description": "Strike Phone 110 · 128 GB storage · Graphite",
+    "ar": "هاتف Strike 110 · 128 جيجابايت تخزين · جرافيت",
+    "price": 6769,
+    "currency": "EGP",
+    "stock": 31,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1001-front.webp", "/studio/nc4-1001-side.webp"]
+  },
+  {
+    "name": "Vector Phone 120",
+    "sku": "NC4-1002",
+    "slug": "vector-phone-120",
+    "description": "Vector Phone 120 · 256 GB storage · Graphite",
+    "ar": "هاتف Vector 120 · 256 جيجابايت تخزين · جرافيت",
+    "price": 7339,
+    "currency": "EGP",
+    "stock": 32,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1002-front.webp", "/studio/nc4-1002-side.webp"]
+  },
+  {
+    "name": "Orbit Phone 130",
+    "sku": "NC4-1003",
+    "slug": "orbit-phone-130",
+    "description": "Orbit Phone 130 · 64 GB storage · Glacier blue",
+    "ar": "هاتف Orbit 130 · 64 جيجابايت تخزين · أزرق جليدي",
+    "price": 7909,
+    "currency": "EGP",
+    "stock": 33,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1003-front.webp", "/studio/nc4-1003-side.webp"]
+  },
+  {
+    "name": "ChargeMax Phone 140",
+    "sku": "NC4-1004",
+    "slug": "chargemax-phone-140",
+    "description": "ChargeMax Phone 140 · 128 GB storage · Glacier blue",
+    "ar": "هاتف ChargeMax 140 · 128 جيجابايت تخزين · أزرق جليدي",
+    "price": 8479,
+    "currency": "EGP",
+    "stock": 34,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1004-front.webp", "/studio/nc4-1004-side.webp"]
+  },
+  {
+    "name": "Wave Phone 150",
+    "sku": "NC4-1005",
+    "slug": "wave-phone-150",
+    "description": "Wave Phone 150 · 256 GB storage · Glacier blue",
+    "ar": "هاتف Wave 150 · 256 جيجابايت تخزين · أزرق جليدي",
+    "price": 9049,
+    "currency": "EGP",
+    "stock": 35,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1005-front.webp", "/studio/nc4-1005-side.webp"]
+  },
+  {
+    "name": "Nova Phone 160",
+    "sku": "NC4-1006",
+    "slug": "nova-phone-160",
+    "description": "Nova Phone 160 · 64 GB storage · Pearl",
+    "ar": "هاتف Nova 160 · 64 جيجابايت تخزين · لؤلؤي",
+    "price": 9619,
+    "currency": "EGP",
+    "stock": 36,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1006-front.webp", "/studio/nc4-1006-side.webp"]
+  },
+  {
+    "name": "Core Phone 170",
+    "sku": "NC4-1007",
+    "slug": "core-phone-170",
+    "description": "Core Phone 170 · 128 GB storage · Pearl",
+    "ar": "هاتف Core 170 · 128 جيجابايت تخزين · لؤلؤي",
+    "price": 10189,
+    "currency": "EGP",
+    "stock": 37,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1007-front.webp", "/studio/nc4-1007-side.webp"]
+  },
+  {
+    "name": "Atlas Phone 180",
+    "sku": "NC4-1008",
+    "slug": "atlas-phone-180",
+    "description": "Atlas Phone 180 · 256 GB storage · Pearl",
+    "ar": "هاتف Atlas 180 · 256 جيجابايت تخزين · لؤلؤي",
+    "price": 10759,
+    "currency": "EGP",
+    "stock": 38,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1008-front.webp", "/studio/nc4-1008-side.webp"]
+  },
+  {
+    "name": "Volt Phone 190",
+    "sku": "NC4-1009",
+    "slug": "volt-phone-190",
+    "description": "Volt Phone 190 · 64 GB storage · Copper",
+    "ar": "هاتف Volt 190 · 64 جيجابايت تخزين · نحاسي",
+    "price": 11329,
+    "currency": "EGP",
+    "stock": 39,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1009-front.webp", "/studio/nc4-1009-side.webp"]
+  },
+  {
+    "name": "Nexus Phone 200",
+    "sku": "NC4-1010",
+    "slug": "nexus-phone-200",
+    "description": "Nexus Phone 200 · 128 GB storage · Copper",
+    "ar": "هاتف Nexus 200 · 128 جيجابايت تخزين · نحاسي",
+    "price": 11899,
+    "currency": "EGP",
+    "stock": 40,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1010-front.webp", "/studio/nc4-1010-side.webp"]
+  },
+  {
+    "name": "Sentry Phone 210",
+    "sku": "NC4-1011",
+    "slug": "sentry-phone-210",
+    "description": "Sentry Phone 210 · 256 GB storage · Copper",
+    "ar": "هاتف Sentry 210 · 256 جيجابايت تخزين · نحاسي",
+    "price": 12469,
+    "currency": "EGP",
+    "stock": 41,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1011-front.webp", "/studio/nc4-1011-side.webp"]
+  },
+  {
+    "name": "Pulse Phone 220",
+    "sku": "NC4-1012",
+    "slug": "pulse-phone-220",
+    "description": "Pulse Phone 220 · 64 GB storage · Sage",
+    "ar": "هاتف Pulse 220 · 64 جيجابايت تخزين · أخضر",
+    "price": 13039,
+    "currency": "EGP",
+    "stock": 42,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1012-front.webp", "/studio/nc4-1012-side.webp"]
+  },
+  {
+    "name": "Strike Phone 230",
+    "sku": "NC4-1013",
+    "slug": "strike-phone-230",
+    "description": "Strike Phone 230 · 128 GB storage · Sage",
+    "ar": "هاتف Strike 230 · 128 جيجابايت تخزين · أخضر",
+    "price": 13619,
+    "currency": "EGP",
+    "stock": 4,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1013-front.webp", "/studio/nc4-1013-side.webp"]
+  },
+  {
+    "name": "Vector Phone 240",
+    "sku": "NC4-1014",
+    "slug": "vector-phone-240",
+    "description": "Vector Phone 240 · 256 GB storage · Sage",
+    "ar": "هاتف Vector 240 · 256 جيجابايت تخزين · أخضر",
+    "price": 14189,
+    "currency": "EGP",
+    "stock": 0,
+    "isAvailable": false,
+    "categoryDto": {
+      "name": "Mobiles & Accessories",
+      "description": "Mobiles & Accessories · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1014-front.webp", "/studio/nc4-1014-side.webp"]
+  },
+  {
+    "name": "Wave Laptop 101",
+    "sku": "NC4-1015",
+    "slug": "wave-laptop-101",
+    "description": "Wave Laptop 101 · 8 GB RAM · Graphite",
+    "ar": "حاسوب محمول Wave 101 · 8 جيجابايت ذاكرة · جرافيت",
+    "price": 16499,
+    "currency": "EGP",
+    "stock": 45,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1015-front.webp", "/studio/nc4-1015-side.webp"]
+  },
+  {
+    "name": "Nova Laptop 111",
+    "sku": "NC4-1016",
+    "slug": "nova-laptop-111",
+    "description": "Nova Laptop 111 · 16 GB RAM · Graphite",
+    "ar": "حاسوب محمول Nova 111 · 16 جيجابايت ذاكرة · جرافيت",
+    "price": 18019,
+    "currency": "EGP",
+    "stock": 46,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1016-front.webp", "/studio/nc4-1016-side.webp"]
+  },
+  {
+    "name": "Core Laptop 121",
+    "sku": "NC4-1017",
+    "slug": "core-laptop-121",
+    "description": "Core Laptop 121 · 32 GB RAM · Graphite",
+    "ar": "حاسوب محمول Core 121 · 32 جيجابايت ذاكرة · جرافيت",
+    "price": 19539,
+    "currency": "EGP",
+    "stock": 47,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1017-front.webp", "/studio/nc4-1017-side.webp"]
+  },
+  {
+    "name": "Atlas Laptop 131",
+    "sku": "NC4-1018",
+    "slug": "atlas-laptop-131",
+    "description": "Atlas Laptop 131 · 8 GB RAM · Glacier blue",
+    "ar": "حاسوب محمول Atlas 131 · 8 جيجابايت ذاكرة · أزرق جليدي",
+    "price": 21049,
+    "currency": "EGP",
+    "stock": 48,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1018-front.webp", "/studio/nc4-1018-side.webp"]
+  },
+  {
+    "name": "Volt Laptop 141",
+    "sku": "NC4-1019",
+    "slug": "volt-laptop-141",
+    "description": "Volt Laptop 141 · 16 GB RAM · Glacier blue",
+    "ar": "حاسوب محمول Volt 141 · 16 جيجابايت ذاكرة · أزرق جليدي",
+    "price": 22569,
+    "currency": "EGP",
+    "stock": 49,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1019-front.webp", "/studio/nc4-1019-side.webp"]
+  },
+  {
+    "name": "Nexus Laptop 151",
+    "sku": "NC4-1020",
+    "slug": "nexus-laptop-151",
+    "description": "Nexus Laptop 151 · 32 GB RAM · Glacier blue",
+    "ar": "حاسوب محمول Nexus 151 · 32 جيجابايت ذاكرة · أزرق جليدي",
+    "price": 24089,
+    "currency": "EGP",
+    "stock": 50,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1020-front.webp", "/studio/nc4-1020-side.webp"]
+  },
+  {
+    "name": "Sentry Laptop 161",
+    "sku": "NC4-1021",
+    "slug": "sentry-laptop-161",
+    "description": "Sentry Laptop 161 · 8 GB RAM · Pearl",
+    "ar": "حاسوب محمول Sentry 161 · 8 جيجابايت ذاكرة · لؤلؤي",
+    "price": 25609,
+    "currency": "EGP",
+    "stock": 51,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1021-front.webp", "/studio/nc4-1021-side.webp"]
+  },
+  {
+    "name": "Pulse Laptop 171",
+    "sku": "NC4-1022",
+    "slug": "pulse-laptop-171",
+    "description": "Pulse Laptop 171 · 16 GB RAM · Pearl",
+    "ar": "حاسوب محمول Pulse 171 · 16 جيجابايت ذاكرة · لؤلؤي",
+    "price": 27129,
+    "currency": "EGP",
+    "stock": 52,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1022-front.webp", "/studio/nc4-1022-side.webp"]
+  },
+  {
+    "name": "Strike Laptop 181",
+    "sku": "NC4-1023",
+    "slug": "strike-laptop-181",
+    "description": "Strike Laptop 181 · 32 GB RAM · Pearl",
+    "ar": "حاسوب محمول Strike 181 · 32 جيجابايت ذاكرة · لؤلؤي",
+    "price": 28639,
+    "currency": "EGP",
+    "stock": 53,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1023-front.webp", "/studio/nc4-1023-side.webp"]
+  },
+  {
+    "name": "Vector Laptop 191",
+    "sku": "NC4-1024",
+    "slug": "vector-laptop-191",
+    "description": "Vector Laptop 191 · 8 GB RAM · Copper",
+    "ar": "حاسوب محمول Vector 191 · 8 جيجابايت ذاكرة · نحاسي",
+    "price": 30159,
+    "currency": "EGP",
+    "stock": 54,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1024-front.webp", "/studio/nc4-1024-side.webp"]
+  },
+  {
+    "name": "Orbit Laptop 201",
+    "sku": "NC4-1025",
+    "slug": "orbit-laptop-201",
+    "description": "Orbit Laptop 201 · 16 GB RAM · Copper",
+    "ar": "حاسوب محمول Orbit 201 · 16 جيجابايت ذاكرة · نحاسي",
+    "price": 31679,
+    "currency": "EGP",
+    "stock": 55,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1025-front.webp", "/studio/nc4-1025-side.webp"]
+  },
+  {
+    "name": "ChargeMax Laptop 211",
+    "sku": "NC4-1026",
+    "slug": "chargemax-laptop-211",
+    "description": "ChargeMax Laptop 211 · 32 GB RAM · Copper",
+    "ar": "حاسوب محمول ChargeMax 211 · 32 جيجابايت ذاكرة · نحاسي",
+    "price": 33199,
+    "currency": "EGP",
+    "stock": 56,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1026-front.webp", "/studio/nc4-1026-side.webp"]
+  },
+  {
+    "name": "Wave Laptop 221",
+    "sku": "NC4-1027",
+    "slug": "wave-laptop-221",
+    "description": "Wave Laptop 221 · 8 GB RAM · Sage",
+    "ar": "حاسوب محمول Wave 221 · 8 جيجابايت ذاكرة · أخضر",
+    "price": 34719,
+    "currency": "EGP",
+    "stock": 57,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1027-front.webp", "/studio/nc4-1027-side.webp"]
+  },
+  {
+    "name": "Nova Laptop 231",
+    "sku": "NC4-1028",
+    "slug": "nova-laptop-231",
+    "description": "Nova Laptop 231 · 16 GB RAM · Sage",
+    "ar": "حاسوب محمول Nova 231 · 16 جيجابايت ذاكرة · أخضر",
+    "price": 36229,
+    "currency": "EGP",
+    "stock": 4,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1028-front.webp", "/studio/nc4-1028-side.webp"]
+  },
+  {
+    "name": "Core Laptop 241",
+    "sku": "NC4-1029",
+    "slug": "core-laptop-241",
+    "description": "Core Laptop 241 · 32 GB RAM · Sage",
+    "ar": "حاسوب محمول Core 241 · 32 جيجابايت ذاكرة · أخضر",
+    "price": 37749,
+    "currency": "EGP",
+    "stock": 0,
+    "isAvailable": false,
+    "categoryDto": {
+      "name": "Laptops & Computers",
+      "description": "Laptops & Computers · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1029-front.webp", "/studio/nc4-1029-side.webp"]
+  },
+  {
+    "name": "Nexus Headphones 102",
+    "sku": "NC4-1030",
+    "slug": "nexus-headphones-102",
+    "description": "Nexus Headphones 102 · 20 hours playback · Graphite",
+    "ar": "سماعات رأس Nexus 102 · 20 ساعة تشغيل · جرافيت",
+    "price": 949,
+    "currency": "EGP",
+    "stock": 60,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1030-front.webp", "/studio/nc4-1030-side.webp"]
+  },
+  {
+    "name": "Sentry Headphones 112",
+    "sku": "NC4-1031",
+    "slug": "sentry-headphones-112",
+    "description": "Sentry Headphones 112 · 35 hours playback · Graphite",
+    "ar": "سماعات رأس Sentry 112 · 35 ساعة تشغيل · جرافيت",
+    "price": 1039,
+    "currency": "EGP",
+    "stock": 61,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1031-front.webp", "/studio/nc4-1031-side.webp"]
+  },
+  {
+    "name": "Pulse Headphones 122",
+    "sku": "NC4-1032",
+    "slug": "pulse-headphones-122",
+    "description": "Pulse Headphones 122 · 50 hours playback · Graphite",
+    "ar": "سماعات رأس Pulse 122 · 50 ساعة تشغيل · جرافيت",
+    "price": 1119,
+    "currency": "EGP",
+    "stock": 62,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1032-front.webp", "/studio/nc4-1032-side.webp"]
+  },
+  {
+    "name": "Strike Headphones 132",
+    "sku": "NC4-1033",
+    "slug": "strike-headphones-132",
+    "description": "Strike Headphones 132 · 20 hours playback · Glacier blue",
+    "ar": "سماعات رأس Strike 132 · 20 ساعة تشغيل · أزرق جليدي",
+    "price": 1209,
+    "currency": "EGP",
+    "stock": 63,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1033-front.webp", "/studio/nc4-1033-side.webp"]
+  },
+  {
+    "name": "Vector Headphones 142",
+    "sku": "NC4-1034",
+    "slug": "vector-headphones-142",
+    "description": "Vector Headphones 142 · 35 hours playback · Glacier blue",
+    "ar": "سماعات رأس Vector 142 · 35 ساعة تشغيل · أزرق جليدي",
+    "price": 1299,
+    "currency": "EGP",
+    "stock": 64,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1034-front.webp", "/studio/nc4-1034-side.webp"]
+  },
+  {
+    "name": "Orbit Headphones 152",
+    "sku": "NC4-1035",
+    "slug": "orbit-headphones-152",
+    "description": "Orbit Headphones 152 · 50 hours playback · Glacier blue",
+    "ar": "سماعات رأس Orbit 152 · 50 ساعة تشغيل · أزرق جليدي",
+    "price": 1389,
+    "currency": "EGP",
+    "stock": 65,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1035-front.webp", "/studio/nc4-1035-side.webp"]
+  },
+  {
+    "name": "ChargeMax Headphones 162",
+    "sku": "NC4-1036",
+    "slug": "chargemax-headphones-162",
+    "description": "ChargeMax Headphones 162 · 20 hours playback · Pearl",
+    "ar": "سماعات رأس ChargeMax 162 · 20 ساعة تشغيل · لؤلؤي",
+    "price": 1469,
+    "currency": "EGP",
+    "stock": 66,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1036-front.webp", "/studio/nc4-1036-side.webp"]
+  },
+  {
+    "name": "Wave Headphones 172",
+    "sku": "NC4-1037",
+    "slug": "wave-headphones-172",
+    "description": "Wave Headphones 172 · 35 hours playback · Pearl",
+    "ar": "سماعات رأس Wave 172 · 35 ساعة تشغيل · لؤلؤي",
+    "price": 1559,
+    "currency": "EGP",
+    "stock": 67,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1037-front.webp", "/studio/nc4-1037-side.webp"]
+  },
+  {
+    "name": "Nova Headphones 182",
+    "sku": "NC4-1038",
+    "slug": "nova-headphones-182",
+    "description": "Nova Headphones 182 · 50 hours playback · Pearl",
+    "ar": "سماعات رأس Nova 182 · 50 ساعة تشغيل · لؤلؤي",
+    "price": 1649,
+    "currency": "EGP",
+    "stock": 68,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1038-front.webp", "/studio/nc4-1038-side.webp"]
+  },
+  {
+    "name": "Core Headphones 192",
+    "sku": "NC4-1039",
+    "slug": "core-headphones-192",
+    "description": "Core Headphones 192 · 20 hours playback · Copper",
+    "ar": "سماعات رأس Core 192 · 20 ساعة تشغيل · نحاسي",
+    "price": 1739,
+    "currency": "EGP",
+    "stock": 69,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1039-front.webp", "/studio/nc4-1039-side.webp"]
+  },
+  {
+    "name": "Atlas Headphones 202",
+    "sku": "NC4-1040",
+    "slug": "atlas-headphones-202",
+    "description": "Atlas Headphones 202 · 35 hours playback · Copper",
+    "ar": "سماعات رأس Atlas 202 · 35 ساعة تشغيل · نحاسي",
+    "price": 1819,
+    "currency": "EGP",
+    "stock": 70,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1040-front.webp", "/studio/nc4-1040-side.webp"]
+  },
+  {
+    "name": "Volt Headphones 212",
+    "sku": "NC4-1041",
+    "slug": "volt-headphones-212",
+    "description": "Volt Headphones 212 · 50 hours playback · Copper",
+    "ar": "سماعات رأس Volt 212 · 50 ساعة تشغيل · نحاسي",
+    "price": 1909,
+    "currency": "EGP",
+    "stock": 71,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1041-front.webp", "/studio/nc4-1041-side.webp"]
+  },
+  {
+    "name": "Nexus Headphones 222",
+    "sku": "NC4-1042",
+    "slug": "nexus-headphones-222",
+    "description": "Nexus Headphones 222 · 20 hours playback · Sage",
+    "ar": "سماعات رأس Nexus 222 · 20 ساعة تشغيل · أخضر",
+    "price": 1999,
+    "currency": "EGP",
+    "stock": 72,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1042-front.webp", "/studio/nc4-1042-side.webp"]
+  },
+  {
+    "name": "Sentry Headphones 232",
+    "sku": "NC4-1043",
+    "slug": "sentry-headphones-232",
+    "description": "Sentry Headphones 232 · 35 hours playback · Sage",
+    "ar": "سماعات رأس Sentry 232 · 35 ساعة تشغيل · أخضر",
+    "price": 2089,
+    "currency": "EGP",
+    "stock": 4,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1043-front.webp", "/studio/nc4-1043-side.webp"]
+  },
+  {
+    "name": "Pulse Headphones 242",
+    "sku": "NC4-1044",
+    "slug": "pulse-headphones-242",
+    "description": "Pulse Headphones 242 · 50 hours playback · Sage",
+    "ar": "سماعات رأس Pulse 242 · 50 ساعة تشغيل · أخضر",
+    "price": 2169,
+    "currency": "EGP",
+    "stock": 0,
+    "isAvailable": false,
+    "categoryDto": {
+      "name": "Audio & Headphones",
+      "description": "Audio & Headphones · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1044-front.webp", "/studio/nc4-1044-side.webp"]
+  },
+  {
+    "name": "Orbit Controller 103",
+    "sku": "NC4-1045",
+    "slug": "orbit-controller-103",
+    "description": "Orbit Controller 103 · 12 hours wireless play · Graphite",
+    "ar": "ذراع تحكم Orbit 103 · 12 ساعة لعب لاسلكي · جرافيت",
+    "price": 749,
+    "currency": "EGP",
+    "stock": 30,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1045-front.webp", "/studio/nc4-1045-side.webp"]
+  },
+  {
+    "name": "ChargeMax Controller 113",
+    "sku": "NC4-1046",
+    "slug": "chargemax-controller-113",
+    "description": "ChargeMax Controller 113 · 18 hours wireless play · Graphite",
+    "ar": "ذراع تحكم ChargeMax 113 · 18 ساعة لعب لاسلكي · جرافيت",
+    "price": 819,
+    "currency": "EGP",
+    "stock": 31,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1046-front.webp", "/studio/nc4-1046-side.webp"]
+  },
+  {
+    "name": "Wave Controller 123",
+    "sku": "NC4-1047",
+    "slug": "wave-controller-123",
+    "description": "Wave Controller 123 · 24 hours wireless play · Graphite",
+    "ar": "ذراع تحكم Wave 123 · 24 ساعة لعب لاسلكي · جرافيت",
+    "price": 889,
+    "currency": "EGP",
+    "stock": 32,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1047-front.webp", "/studio/nc4-1047-side.webp"]
+  },
+  {
+    "name": "Nova Controller 133",
+    "sku": "NC4-1048",
+    "slug": "nova-controller-133",
+    "description": "Nova Controller 133 · 12 hours wireless play · Glacier blue",
+    "ar": "ذراع تحكم Nova 133 · 12 ساعة لعب لاسلكي · أزرق جليدي",
+    "price": 959,
+    "currency": "EGP",
+    "stock": 33,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1048-front.webp", "/studio/nc4-1048-side.webp"]
+  },
+  {
+    "name": "Core Controller 143",
+    "sku": "NC4-1049",
+    "slug": "core-controller-143",
+    "description": "Core Controller 143 · 18 hours wireless play · Glacier blue",
+    "ar": "ذراع تحكم Core 143 · 18 ساعة لعب لاسلكي · أزرق جليدي",
+    "price": 1029,
+    "currency": "EGP",
+    "stock": 34,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1049-front.webp", "/studio/nc4-1049-side.webp"]
+  },
+  {
+    "name": "Atlas Controller 153",
+    "sku": "NC4-1050",
+    "slug": "atlas-controller-153",
+    "description": "Atlas Controller 153 · 24 hours wireless play · Glacier blue",
+    "ar": "ذراع تحكم Atlas 153 · 24 ساعة لعب لاسلكي · أزرق جليدي",
+    "price": 1099,
+    "currency": "EGP",
+    "stock": 35,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1050-front.webp", "/studio/nc4-1050-side.webp"]
+  },
+  {
+    "name": "Volt Controller 163",
+    "sku": "NC4-1051",
+    "slug": "volt-controller-163",
+    "description": "Volt Controller 163 · 12 hours wireless play · Pearl",
+    "ar": "ذراع تحكم Volt 163 · 12 ساعة لعب لاسلكي · لؤلؤي",
+    "price": 1159,
+    "currency": "EGP",
+    "stock": 36,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1051-front.webp", "/studio/nc4-1051-side.webp"]
+  },
+  {
+    "name": "Nexus Controller 173",
+    "sku": "NC4-1052",
+    "slug": "nexus-controller-173",
+    "description": "Nexus Controller 173 · 18 hours wireless play · Pearl",
+    "ar": "ذراع تحكم Nexus 173 · 18 ساعة لعب لاسلكي · لؤلؤي",
+    "price": 1229,
+    "currency": "EGP",
+    "stock": 37,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1052-front.webp", "/studio/nc4-1052-side.webp"]
+  },
+  {
+    "name": "Sentry Controller 183",
+    "sku": "NC4-1053",
+    "slug": "sentry-controller-183",
+    "description": "Sentry Controller 183 · 24 hours wireless play · Pearl",
+    "ar": "ذراع تحكم Sentry 183 · 24 ساعة لعب لاسلكي · لؤلؤي",
+    "price": 1299,
+    "currency": "EGP",
+    "stock": 38,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1053-front.webp", "/studio/nc4-1053-side.webp"]
+  },
+  {
+    "name": "Pulse Controller 193",
+    "sku": "NC4-1054",
+    "slug": "pulse-controller-193",
+    "description": "Pulse Controller 193 · 12 hours wireless play · Copper",
+    "ar": "ذراع تحكم Pulse 193 · 12 ساعة لعب لاسلكي · نحاسي",
+    "price": 1369,
+    "currency": "EGP",
+    "stock": 39,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1054-front.webp", "/studio/nc4-1054-side.webp"]
+  },
+  {
+    "name": "Strike Controller 203",
+    "sku": "NC4-1055",
+    "slug": "strike-controller-203",
+    "description": "Strike Controller 203 · 18 hours wireless play · Copper",
+    "ar": "ذراع تحكم Strike 203 · 18 ساعة لعب لاسلكي · نحاسي",
+    "price": 1439,
+    "currency": "EGP",
+    "stock": 40,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1055-front.webp", "/studio/nc4-1055-side.webp"]
+  },
+  {
+    "name": "Vector Controller 213",
+    "sku": "NC4-1056",
+    "slug": "vector-controller-213",
+    "description": "Vector Controller 213 · 24 hours wireless play · Copper",
+    "ar": "ذراع تحكم Vector 213 · 24 ساعة لعب لاسلكي · نحاسي",
+    "price": 1509,
+    "currency": "EGP",
+    "stock": 41,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1056-front.webp", "/studio/nc4-1056-side.webp"]
+  },
+  {
+    "name": "Orbit Controller 223",
+    "sku": "NC4-1057",
+    "slug": "orbit-controller-223",
+    "description": "Orbit Controller 223 · 12 hours wireless play · Sage",
+    "ar": "ذراع تحكم Orbit 223 · 12 ساعة لعب لاسلكي · أخضر",
+    "price": 1579,
+    "currency": "EGP",
+    "stock": 42,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1057-front.webp", "/studio/nc4-1057-side.webp"]
+  },
+  {
+    "name": "ChargeMax Controller 233",
+    "sku": "NC4-1058",
+    "slug": "chargemax-controller-233",
+    "description": "ChargeMax Controller 233 · 18 hours wireless play · Sage",
+    "ar": "ذراع تحكم ChargeMax 233 · 18 ساعة لعب لاسلكي · أخضر",
+    "price": 1649,
+    "currency": "EGP",
+    "stock": 4,
+    "isAvailable": true,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1058-front.webp", "/studio/nc4-1058-side.webp"]
+  },
+  {
+    "name": "Wave Controller 243",
+    "sku": "NC4-1059",
+    "slug": "wave-controller-243",
+    "description": "Wave Controller 243 · 24 hours wireless play · Sage",
+    "ar": "ذراع تحكم Wave 243 · 24 ساعة لعب لاسلكي · أخضر",
+    "price": 1719,
+    "currency": "EGP",
+    "stock": 0,
+    "isAvailable": false,
+    "categoryDto": { "name": "Gaming", "description": "Gaming · NileCircuit" },
+    "assets": ["/studio/nc4-1059-front.webp", "/studio/nc4-1059-side.webp"]
+  },
+  {
+    "name": "Atlas Watch 104",
+    "sku": "NC4-1060",
+    "slug": "atlas-watch-104",
+    "description": "Atlas Watch 104 · 5 days battery life · Graphite",
+    "ar": "ساعة ذكية Atlas 104 · 5 أيام للبطارية · جرافيت",
+    "price": 1349,
+    "currency": "EGP",
+    "stock": 45,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1060-front.webp", "/studio/nc4-1060-side.webp"]
+  },
+  {
+    "name": "Volt Watch 114",
+    "sku": "NC4-1061",
+    "slug": "volt-watch-114",
+    "description": "Volt Watch 114 · 7 days battery life · Graphite",
+    "ar": "ساعة ذكية Volt 114 · 7 أيام للبطارية · جرافيت",
+    "price": 1469,
+    "currency": "EGP",
+    "stock": 46,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1061-front.webp", "/studio/nc4-1061-side.webp"]
+  },
+  {
+    "name": "Nexus Watch 124",
+    "sku": "NC4-1062",
+    "slug": "nexus-watch-124",
+    "description": "Nexus Watch 124 · 12 days battery life · Graphite",
+    "ar": "ساعة ذكية Nexus 124 · 12 أيام للبطارية · جرافيت",
+    "price": 1599,
+    "currency": "EGP",
+    "stock": 47,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1062-front.webp", "/studio/nc4-1062-side.webp"]
+  },
+  {
+    "name": "Sentry Watch 134",
+    "sku": "NC4-1063",
+    "slug": "sentry-watch-134",
+    "description": "Sentry Watch 134 · 5 days battery life · Glacier blue",
+    "ar": "ساعة ذكية Sentry 134 · 5 أيام للبطارية · أزرق جليدي",
+    "price": 1719,
+    "currency": "EGP",
+    "stock": 48,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1063-front.webp", "/studio/nc4-1063-side.webp"]
+  },
+  {
+    "name": "Pulse Watch 144",
+    "sku": "NC4-1064",
+    "slug": "pulse-watch-144",
+    "description": "Pulse Watch 144 · 7 days battery life · Glacier blue",
+    "ar": "ساعة ذكية Pulse 144 · 7 أيام للبطارية · أزرق جليدي",
+    "price": 1849,
+    "currency": "EGP",
+    "stock": 49,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1064-front.webp", "/studio/nc4-1064-side.webp"]
+  },
+  {
+    "name": "Strike Watch 154",
+    "sku": "NC4-1065",
+    "slug": "strike-watch-154",
+    "description": "Strike Watch 154 · 12 days battery life · Glacier blue",
+    "ar": "ساعة ذكية Strike 154 · 12 أيام للبطارية · أزرق جليدي",
+    "price": 1969,
+    "currency": "EGP",
+    "stock": 50,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1065-front.webp", "/studio/nc4-1065-side.webp"]
+  },
+  {
+    "name": "Vector Watch 164",
+    "sku": "NC4-1066",
+    "slug": "vector-watch-164",
+    "description": "Vector Watch 164 · 5 days battery life · Pearl",
+    "ar": "ساعة ذكية Vector 164 · 5 أيام للبطارية · لؤلؤي",
+    "price": 2099,
+    "currency": "EGP",
+    "stock": 51,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1066-front.webp", "/studio/nc4-1066-side.webp"]
+  },
+  {
+    "name": "Orbit Watch 174",
+    "sku": "NC4-1067",
+    "slug": "orbit-watch-174",
+    "description": "Orbit Watch 174 · 7 days battery life · Pearl",
+    "ar": "ساعة ذكية Orbit 174 · 7 أيام للبطارية · لؤلؤي",
+    "price": 2219,
+    "currency": "EGP",
+    "stock": 52,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1067-front.webp", "/studio/nc4-1067-side.webp"]
+  },
+  {
+    "name": "ChargeMax Watch 184",
+    "sku": "NC4-1068",
+    "slug": "chargemax-watch-184",
+    "description": "ChargeMax Watch 184 · 12 days battery life · Pearl",
+    "ar": "ساعة ذكية ChargeMax 184 · 12 أيام للبطارية · لؤلؤي",
+    "price": 2339,
+    "currency": "EGP",
+    "stock": 53,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1068-front.webp", "/studio/nc4-1068-side.webp"]
+  },
+  {
+    "name": "Wave Watch 194",
+    "sku": "NC4-1069",
+    "slug": "wave-watch-194",
+    "description": "Wave Watch 194 · 5 days battery life · Copper",
+    "ar": "ساعة ذكية Wave 194 · 5 أيام للبطارية · نحاسي",
+    "price": 2469,
+    "currency": "EGP",
+    "stock": 54,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1069-front.webp", "/studio/nc4-1069-side.webp"]
+  },
+  {
+    "name": "Nova Watch 204",
+    "sku": "NC4-1070",
+    "slug": "nova-watch-204",
+    "description": "Nova Watch 204 · 7 days battery life · Copper",
+    "ar": "ساعة ذكية Nova 204 · 7 أيام للبطارية · نحاسي",
+    "price": 2589,
+    "currency": "EGP",
+    "stock": 55,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1070-front.webp", "/studio/nc4-1070-side.webp"]
+  },
+  {
+    "name": "Core Watch 214",
+    "sku": "NC4-1071",
+    "slug": "core-watch-214",
+    "description": "Core Watch 214 · 12 days battery life · Copper",
+    "ar": "ساعة ذكية Core 214 · 12 أيام للبطارية · نحاسي",
+    "price": 2719,
+    "currency": "EGP",
+    "stock": 56,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1071-front.webp", "/studio/nc4-1071-side.webp"]
+  },
+  {
+    "name": "Atlas Watch 224",
+    "sku": "NC4-1072",
+    "slug": "atlas-watch-224",
+    "description": "Atlas Watch 224 · 5 days battery life · Sage",
+    "ar": "ساعة ذكية Atlas 224 · 5 أيام للبطارية · أخضر",
+    "price": 2839,
+    "currency": "EGP",
+    "stock": 57,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1072-front.webp", "/studio/nc4-1072-side.webp"]
+  },
+  {
+    "name": "Volt Watch 234",
+    "sku": "NC4-1073",
+    "slug": "volt-watch-234",
+    "description": "Volt Watch 234 · 7 days battery life · Sage",
+    "ar": "ساعة ذكية Volt 234 · 7 أيام للبطارية · أخضر",
+    "price": 2959,
+    "currency": "EGP",
+    "stock": 4,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1073-front.webp", "/studio/nc4-1073-side.webp"]
+  },
+  {
+    "name": "Nexus Watch 244",
+    "sku": "NC4-1074",
+    "slug": "nexus-watch-244",
+    "description": "Nexus Watch 244 · 12 days battery life · Sage",
+    "ar": "ساعة ذكية Nexus 244 · 12 أيام للبطارية · أخضر",
+    "price": 3089,
+    "currency": "EGP",
+    "stock": 0,
+    "isAvailable": false,
+    "categoryDto": {
+      "name": "Wearables",
+      "description": "Wearables · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1074-front.webp", "/studio/nc4-1074-side.webp"]
+  },
+  {
+    "name": "Strike Monitor 105",
+    "sku": "NC4-1075",
+    "slug": "strike-monitor-105",
+    "description": "Strike Monitor 105 · 75 Hz refresh · Graphite",
+    "ar": "شاشة Strike 105 · 75 هرتز · جرافيت",
+    "price": 4399,
+    "currency": "EGP",
+    "stock": 60,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1075-front.webp", "/studio/nc4-1075-side.webp"]
+  },
+  {
+    "name": "Vector Monitor 115",
+    "sku": "NC4-1076",
+    "slug": "vector-monitor-115",
+    "description": "Vector Monitor 115 · 120 Hz refresh · Graphite",
+    "ar": "شاشة Vector 115 · 120 هرتز · جرافيت",
+    "price": 4799,
+    "currency": "EGP",
+    "stock": 61,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1076-front.webp", "/studio/nc4-1076-side.webp"]
+  },
+  {
+    "name": "Orbit Monitor 125",
+    "sku": "NC4-1077",
+    "slug": "orbit-monitor-125",
+    "description": "Orbit Monitor 125 · 165 Hz refresh · Graphite",
+    "ar": "شاشة Orbit 125 · 165 هرتز · جرافيت",
+    "price": 5209,
+    "currency": "EGP",
+    "stock": 62,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1077-front.webp", "/studio/nc4-1077-side.webp"]
+  },
+  {
+    "name": "ChargeMax Monitor 135",
+    "sku": "NC4-1078",
+    "slug": "chargemax-monitor-135",
+    "description": "ChargeMax Monitor 135 · 75 Hz refresh · Glacier blue",
+    "ar": "شاشة ChargeMax 135 · 75 هرتز · أزرق جليدي",
+    "price": 5609,
+    "currency": "EGP",
+    "stock": 63,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1078-front.webp", "/studio/nc4-1078-side.webp"]
+  },
+  {
+    "name": "Wave Monitor 145",
+    "sku": "NC4-1079",
+    "slug": "wave-monitor-145",
+    "description": "Wave Monitor 145 · 120 Hz refresh · Glacier blue",
+    "ar": "شاشة Wave 145 · 120 هرتز · أزرق جليدي",
+    "price": 6019,
+    "currency": "EGP",
+    "stock": 64,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1079-front.webp", "/studio/nc4-1079-side.webp"]
+  },
+  {
+    "name": "Nova Monitor 155",
+    "sku": "NC4-1080",
+    "slug": "nova-monitor-155",
+    "description": "Nova Monitor 155 · 165 Hz refresh · Glacier blue",
+    "ar": "شاشة Nova 155 · 165 هرتز · أزرق جليدي",
+    "price": 6419,
+    "currency": "EGP",
+    "stock": 65,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1080-front.webp", "/studio/nc4-1080-side.webp"]
+  },
+  {
+    "name": "Core Monitor 165",
+    "sku": "NC4-1081",
+    "slug": "core-monitor-165",
+    "description": "Core Monitor 165 · 75 Hz refresh · Pearl",
+    "ar": "شاشة Core 165 · 75 هرتز · لؤلؤي",
+    "price": 6829,
+    "currency": "EGP",
+    "stock": 66,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1081-front.webp", "/studio/nc4-1081-side.webp"]
+  },
+  {
+    "name": "Atlas Monitor 175",
+    "sku": "NC4-1082",
+    "slug": "atlas-monitor-175",
+    "description": "Atlas Monitor 175 · 120 Hz refresh · Pearl",
+    "ar": "شاشة Atlas 175 · 120 هرتز · لؤلؤي",
+    "price": 7229,
+    "currency": "EGP",
+    "stock": 67,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1082-front.webp", "/studio/nc4-1082-side.webp"]
+  },
+  {
+    "name": "Volt Monitor 185",
+    "sku": "NC4-1083",
+    "slug": "volt-monitor-185",
+    "description": "Volt Monitor 185 · 165 Hz refresh · Pearl",
+    "ar": "شاشة Volt 185 · 165 هرتز · لؤلؤي",
+    "price": 7639,
+    "currency": "EGP",
+    "stock": 68,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1083-front.webp", "/studio/nc4-1083-side.webp"]
+  },
+  {
+    "name": "Nexus Monitor 195",
+    "sku": "NC4-1084",
+    "slug": "nexus-monitor-195",
+    "description": "Nexus Monitor 195 · 75 Hz refresh · Copper",
+    "ar": "شاشة Nexus 195 · 75 هرتز · نحاسي",
+    "price": 8039,
+    "currency": "EGP",
+    "stock": 69,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1084-front.webp", "/studio/nc4-1084-side.webp"]
+  },
+  {
+    "name": "Sentry Monitor 205",
+    "sku": "NC4-1085",
+    "slug": "sentry-monitor-205",
+    "description": "Sentry Monitor 205 · 120 Hz refresh · Copper",
+    "ar": "شاشة Sentry 205 · 120 هرتز · نحاسي",
+    "price": 8449,
+    "currency": "EGP",
+    "stock": 70,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1085-front.webp", "/studio/nc4-1085-side.webp"]
+  },
+  {
+    "name": "Pulse Monitor 215",
+    "sku": "NC4-1086",
+    "slug": "pulse-monitor-215",
+    "description": "Pulse Monitor 215 · 165 Hz refresh · Copper",
+    "ar": "شاشة Pulse 215 · 165 هرتز · نحاسي",
+    "price": 8849,
+    "currency": "EGP",
+    "stock": 71,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1086-front.webp", "/studio/nc4-1086-side.webp"]
+  },
+  {
+    "name": "Strike Monitor 225",
+    "sku": "NC4-1087",
+    "slug": "strike-monitor-225",
+    "description": "Strike Monitor 225 · 75 Hz refresh · Sage",
+    "ar": "شاشة Strike 225 · 75 هرتز · أخضر",
+    "price": 9259,
+    "currency": "EGP",
+    "stock": 72,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1087-front.webp", "/studio/nc4-1087-side.webp"]
+  },
+  {
+    "name": "Vector Monitor 235",
+    "sku": "NC4-1088",
+    "slug": "vector-monitor-235",
+    "description": "Vector Monitor 235 · 120 Hz refresh · Sage",
+    "ar": "شاشة Vector 235 · 120 هرتز · أخضر",
+    "price": 9659,
+    "currency": "EGP",
+    "stock": 4,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1088-front.webp", "/studio/nc4-1088-side.webp"]
+  },
+  {
+    "name": "Orbit Monitor 245",
+    "sku": "NC4-1089",
+    "slug": "orbit-monitor-245",
+    "description": "Orbit Monitor 245 · 165 Hz refresh · Sage",
+    "ar": "شاشة Orbit 245 · 165 هرتز · أخضر",
+    "price": 10069,
+    "currency": "EGP",
+    "stock": 0,
+    "isAvailable": false,
+    "categoryDto": {
+      "name": "Monitors & Displays",
+      "description": "Monitors & Displays · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1089-front.webp", "/studio/nc4-1089-side.webp"]
+  },
+  {
+    "name": "Nova Power Bank 106",
+    "sku": "NC4-1090",
+    "slug": "nova-power-bank-106",
+    "description": "Nova Power Bank 106 · 5000 mAh capacity · Graphite",
+    "ar": "بطارية محمولة Nova 106 · 5000 مللي أمبير ساعة · جرافيت",
+    "price": 679,
+    "currency": "EGP",
+    "stock": 30,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1090-front.webp", "/studio/nc4-1090-side.webp"]
+  },
+  {
+    "name": "Core Power Bank 116",
+    "sku": "NC4-1091",
+    "slug": "core-power-bank-116",
+    "description": "Core Power Bank 116 · 10000 mAh capacity · Graphite",
+    "ar": "بطارية محمولة Core 116 · 10000 مللي أمبير ساعة · جرافيت",
+    "price": 739,
+    "currency": "EGP",
+    "stock": 31,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1091-front.webp", "/studio/nc4-1091-side.webp"]
+  },
+  {
+    "name": "Atlas Power Bank 126",
+    "sku": "NC4-1092",
+    "slug": "atlas-power-bank-126",
+    "description": "Atlas Power Bank 126 · 20000 mAh capacity · Graphite",
+    "ar": "بطارية محمولة Atlas 126 · 20000 مللي أمبير ساعة · جرافيت",
+    "price": 809,
+    "currency": "EGP",
+    "stock": 32,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1092-front.webp", "/studio/nc4-1092-side.webp"]
+  },
+  {
+    "name": "Volt Power Bank 136",
+    "sku": "NC4-1093",
+    "slug": "volt-power-bank-136",
+    "description": "Volt Power Bank 136 · 5000 mAh capacity · Glacier blue",
+    "ar": "بطارية محمولة Volt 136 · 5000 مللي أمبير ساعة · أزرق جليدي",
+    "price": 869,
+    "currency": "EGP",
+    "stock": 33,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1093-front.webp", "/studio/nc4-1093-side.webp"]
+  },
+  {
+    "name": "Nexus Power Bank 146",
+    "sku": "NC4-1094",
+    "slug": "nexus-power-bank-146",
+    "description": "Nexus Power Bank 146 · 10000 mAh capacity · Glacier blue",
+    "ar": "بطارية محمولة Nexus 146 · 10000 مللي أمبير ساعة · أزرق جليدي",
+    "price": 929,
+    "currency": "EGP",
+    "stock": 34,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1094-front.webp", "/studio/nc4-1094-side.webp"]
+  },
+  {
+    "name": "Sentry Power Bank 156",
+    "sku": "NC4-1095",
+    "slug": "sentry-power-bank-156",
+    "description": "Sentry Power Bank 156 · 20000 mAh capacity · Glacier blue",
+    "ar": "بطارية محمولة Sentry 156 · 20000 مللي أمبير ساعة · أزرق جليدي",
+    "price": 989,
+    "currency": "EGP",
+    "stock": 35,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1095-front.webp", "/studio/nc4-1095-side.webp"]
+  },
+  {
+    "name": "Pulse Power Bank 166",
+    "sku": "NC4-1096",
+    "slug": "pulse-power-bank-166",
+    "description": "Pulse Power Bank 166 · 5000 mAh capacity · Pearl",
+    "ar": "بطارية محمولة Pulse 166 · 5000 مللي أمبير ساعة · لؤلؤي",
+    "price": 1059,
+    "currency": "EGP",
+    "stock": 36,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1096-front.webp", "/studio/nc4-1096-side.webp"]
+  },
+  {
+    "name": "Strike Power Bank 176",
+    "sku": "NC4-1097",
+    "slug": "strike-power-bank-176",
+    "description": "Strike Power Bank 176 · 10000 mAh capacity · Pearl",
+    "ar": "بطارية محمولة Strike 176 · 10000 مللي أمبير ساعة · لؤلؤي",
+    "price": 1119,
+    "currency": "EGP",
+    "stock": 37,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1097-front.webp", "/studio/nc4-1097-side.webp"]
+  },
+  {
+    "name": "Vector Power Bank 186",
+    "sku": "NC4-1098",
+    "slug": "vector-power-bank-186",
+    "description": "Vector Power Bank 186 · 20000 mAh capacity · Pearl",
+    "ar": "بطارية محمولة Vector 186 · 20000 مللي أمبير ساعة · لؤلؤي",
+    "price": 1179,
+    "currency": "EGP",
+    "stock": 38,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1098-front.webp", "/studio/nc4-1098-side.webp"]
+  },
+  {
+    "name": "Orbit Power Bank 196",
+    "sku": "NC4-1099",
+    "slug": "orbit-power-bank-196",
+    "description": "Orbit Power Bank 196 · 5000 mAh capacity · Copper",
+    "ar": "بطارية محمولة Orbit 196 · 5000 مللي أمبير ساعة · نحاسي",
+    "price": 1239,
+    "currency": "EGP",
+    "stock": 39,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1099-front.webp", "/studio/nc4-1099-side.webp"]
+  },
+  {
+    "name": "ChargeMax Power Bank 206",
+    "sku": "NC4-1100",
+    "slug": "chargemax-power-bank-206",
+    "description": "ChargeMax Power Bank 206 · 10000 mAh capacity · Copper",
+    "ar": "بطارية محمولة ChargeMax 206 · 10000 مللي أمبير ساعة · نحاسي",
+    "price": 1309,
+    "currency": "EGP",
+    "stock": 40,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1100-front.webp", "/studio/nc4-1100-side.webp"]
+  },
+  {
+    "name": "Wave Power Bank 216",
+    "sku": "NC4-1101",
+    "slug": "wave-power-bank-216",
+    "description": "Wave Power Bank 216 · 20000 mAh capacity · Copper",
+    "ar": "بطارية محمولة Wave 216 · 20000 مللي أمبير ساعة · نحاسي",
+    "price": 1369,
+    "currency": "EGP",
+    "stock": 41,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1101-front.webp", "/studio/nc4-1101-side.webp"]
+  },
+  {
+    "name": "Nova Power Bank 226",
+    "sku": "NC4-1102",
+    "slug": "nova-power-bank-226",
+    "description": "Nova Power Bank 226 · 5000 mAh capacity · Sage",
+    "ar": "بطارية محمولة Nova 226 · 5000 مللي أمبير ساعة · أخضر",
+    "price": 1429,
+    "currency": "EGP",
+    "stock": 42,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1102-front.webp", "/studio/nc4-1102-side.webp"]
+  },
+  {
+    "name": "Core Power Bank 236",
+    "sku": "NC4-1103",
+    "slug": "core-power-bank-236",
+    "description": "Core Power Bank 236 · 10000 mAh capacity · Sage",
+    "ar": "بطارية محمولة Core 236 · 10000 مللي أمبير ساعة · أخضر",
+    "price": 1489,
+    "currency": "EGP",
+    "stock": 4,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1103-front.webp", "/studio/nc4-1103-side.webp"]
+  },
+  {
+    "name": "Atlas Power Bank 246",
+    "sku": "NC4-1104",
+    "slug": "atlas-power-bank-246",
+    "description": "Atlas Power Bank 246 · 20000 mAh capacity · Sage",
+    "ar": "بطارية محمولة Atlas 246 · 20000 مللي أمبير ساعة · أخضر",
+    "price": 1559,
+    "currency": "EGP",
+    "stock": 0,
+    "isAvailable": false,
+    "categoryDto": {
+      "name": "Power & Charging",
+      "description": "Power & Charging · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1104-front.webp", "/studio/nc4-1104-side.webp"]
+  },
+  {
+    "name": "Sentry Camera 107",
+    "sku": "NC4-1105",
+    "slug": "sentry-camera-107",
+    "description": "Sentry Camera 107 · 2 MP sensor · Graphite",
+    "ar": "كاميرا منزلية Sentry 107 · 2 ميجابكسل · جرافيت",
+    "price": 1149,
+    "currency": "EGP",
+    "stock": 45,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1105-front.webp", "/studio/nc4-1105-side.webp"]
+  },
+  {
+    "name": "Pulse Camera 117",
+    "sku": "NC4-1106",
+    "slug": "pulse-camera-117",
+    "description": "Pulse Camera 117 · 4 MP sensor · Graphite",
+    "ar": "كاميرا منزلية Pulse 117 · 4 ميجابكسل · جرافيت",
+    "price": 1259,
+    "currency": "EGP",
+    "stock": 46,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1106-front.webp", "/studio/nc4-1106-side.webp"]
+  },
+  {
+    "name": "Strike Camera 127",
+    "sku": "NC4-1107",
+    "slug": "strike-camera-127",
+    "description": "Strike Camera 127 · 8 MP sensor · Graphite",
+    "ar": "كاميرا منزلية Strike 127 · 8 ميجابكسل · جرافيت",
+    "price": 1359,
+    "currency": "EGP",
+    "stock": 47,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1107-front.webp", "/studio/nc4-1107-side.webp"]
+  },
+  {
+    "name": "Vector Camera 137",
+    "sku": "NC4-1108",
+    "slug": "vector-camera-137",
+    "description": "Vector Camera 137 · 2 MP sensor · Glacier blue",
+    "ar": "كاميرا منزلية Vector 137 · 2 ميجابكسل · أزرق جليدي",
+    "price": 1469,
+    "currency": "EGP",
+    "stock": 48,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1108-front.webp", "/studio/nc4-1108-side.webp"]
+  },
+  {
+    "name": "Orbit Camera 147",
+    "sku": "NC4-1109",
+    "slug": "orbit-camera-147",
+    "description": "Orbit Camera 147 · 4 MP sensor · Glacier blue",
+    "ar": "كاميرا منزلية Orbit 147 · 4 ميجابكسل · أزرق جليدي",
+    "price": 1569,
+    "currency": "EGP",
+    "stock": 49,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1109-front.webp", "/studio/nc4-1109-side.webp"]
+  },
+  {
+    "name": "ChargeMax Camera 157",
+    "sku": "NC4-1110",
+    "slug": "chargemax-camera-157",
+    "description": "ChargeMax Camera 157 · 8 MP sensor · Glacier blue",
+    "ar": "كاميرا منزلية ChargeMax 157 · 8 ميجابكسل · أزرق جليدي",
+    "price": 1679,
+    "currency": "EGP",
+    "stock": 50,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1110-front.webp", "/studio/nc4-1110-side.webp"]
+  },
+  {
+    "name": "Wave Camera 167",
+    "sku": "NC4-1111",
+    "slug": "wave-camera-167",
+    "description": "Wave Camera 167 · 2 MP sensor · Pearl",
+    "ar": "كاميرا منزلية Wave 167 · 2 ميجابكسل · لؤلؤي",
+    "price": 1779,
+    "currency": "EGP",
+    "stock": 51,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1111-front.webp", "/studio/nc4-1111-side.webp"]
+  },
+  {
+    "name": "Nova Camera 177",
+    "sku": "NC4-1112",
+    "slug": "nova-camera-177",
+    "description": "Nova Camera 177 · 4 MP sensor · Pearl",
+    "ar": "كاميرا منزلية Nova 177 · 4 ميجابكسل · لؤلؤي",
+    "price": 1889,
+    "currency": "EGP",
+    "stock": 52,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1112-front.webp", "/studio/nc4-1112-side.webp"]
+  },
+  {
+    "name": "Core Camera 187",
+    "sku": "NC4-1113",
+    "slug": "core-camera-187",
+    "description": "Core Camera 187 · 8 MP sensor · Pearl",
+    "ar": "كاميرا منزلية Core 187 · 8 ميجابكسل · لؤلؤي",
+    "price": 1999,
+    "currency": "EGP",
+    "stock": 53,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1113-front.webp", "/studio/nc4-1113-side.webp"]
+  },
+  {
+    "name": "Atlas Camera 197",
+    "sku": "NC4-1114",
+    "slug": "atlas-camera-197",
+    "description": "Atlas Camera 197 · 2 MP sensor · Copper",
+    "ar": "كاميرا منزلية Atlas 197 · 2 ميجابكسل · نحاسي",
+    "price": 2099,
+    "currency": "EGP",
+    "stock": 54,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1114-front.webp", "/studio/nc4-1114-side.webp"]
+  },
+  {
+    "name": "Volt Camera 207",
+    "sku": "NC4-1115",
+    "slug": "volt-camera-207",
+    "description": "Volt Camera 207 · 4 MP sensor · Copper",
+    "ar": "كاميرا منزلية Volt 207 · 4 ميجابكسل · نحاسي",
+    "price": 2209,
+    "currency": "EGP",
+    "stock": 55,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1115-front.webp", "/studio/nc4-1115-side.webp"]
+  },
+  {
+    "name": "Nexus Camera 217",
+    "sku": "NC4-1116",
+    "slug": "nexus-camera-217",
+    "description": "Nexus Camera 217 · 8 MP sensor · Copper",
+    "ar": "كاميرا منزلية Nexus 217 · 8 ميجابكسل · نحاسي",
+    "price": 2309,
+    "currency": "EGP",
+    "stock": 56,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1116-front.webp", "/studio/nc4-1116-side.webp"]
+  },
+  {
+    "name": "Sentry Camera 227",
+    "sku": "NC4-1117",
+    "slug": "sentry-camera-227",
+    "description": "Sentry Camera 227 · 2 MP sensor · Sage",
+    "ar": "كاميرا منزلية Sentry 227 · 2 ميجابكسل · أخضر",
+    "price": 2419,
+    "currency": "EGP",
+    "stock": 57,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1117-front.webp", "/studio/nc4-1117-side.webp"]
+  },
+  {
+    "name": "Pulse Camera 237",
+    "sku": "NC4-1118",
+    "slug": "pulse-camera-237",
+    "description": "Pulse Camera 237 · 4 MP sensor · Sage",
+    "ar": "كاميرا منزلية Pulse 237 · 4 ميجابكسل · أخضر",
+    "price": 2529,
+    "currency": "EGP",
+    "stock": 4,
+    "isAvailable": true,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1118-front.webp", "/studio/nc4-1118-side.webp"]
+  },
+  {
+    "name": "Strike Camera 247",
+    "sku": "NC4-1119",
+    "slug": "strike-camera-247",
+    "description": "Strike Camera 247 · 8 MP sensor · Sage",
+    "ar": "كاميرا منزلية Strike 247 · 8 ميجابكسل · أخضر",
+    "price": 2629,
+    "currency": "EGP",
+    "stock": 0,
+    "isAvailable": false,
+    "categoryDto": {
+      "name": "Smart Home",
+      "description": "Smart Home · NileCircuit"
+    },
+    "assets": ["/studio/nc4-1119-front.webp", "/studio/nc4-1119-side.webp"]
+  }
+]

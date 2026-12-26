@@ -1,0 +1,736 @@
+{
+  "categories": [
+    "Mobiles & Accessories",
+    "Laptops & Computers",
+    "Audio & Headphones",
+    "Gaming",
+    "Wearables",
+    "Monitors & Displays",
+    "Power & Charging",
+    "Smart Home"
+  ],
+  "products": [
+    {
+      "sku": "NC4-1000",
+      "slug": "pulse-phone-100",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1000-front.webp", "/studio/nc4-1000-side.webp"]
+    },
+    {
+      "sku": "NC4-1001",
+      "slug": "strike-phone-110",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1001-front.webp", "/studio/nc4-1001-side.webp"]
+    },
+    {
+      "sku": "NC4-1002",
+      "slug": "vector-phone-120",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1002-front.webp", "/studio/nc4-1002-side.webp"]
+    },
+    {
+      "sku": "NC4-1003",
+      "slug": "orbit-phone-130",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1003-front.webp", "/studio/nc4-1003-side.webp"]
+    },
+    {
+      "sku": "NC4-1004",
+      "slug": "chargemax-phone-140",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1004-front.webp", "/studio/nc4-1004-side.webp"]
+    },
+    {
+      "sku": "NC4-1005",
+      "slug": "wave-phone-150",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1005-front.webp", "/studio/nc4-1005-side.webp"]
+    },
+    {
+      "sku": "NC4-1006",
+      "slug": "nova-phone-160",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1006-front.webp", "/studio/nc4-1006-side.webp"]
+    },
+    {
+      "sku": "NC4-1007",
+      "slug": "core-phone-170",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1007-front.webp", "/studio/nc4-1007-side.webp"]
+    },
+    {
+      "sku": "NC4-1008",
+      "slug": "atlas-phone-180",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1008-front.webp", "/studio/nc4-1008-side.webp"]
+    },
+    {
+      "sku": "NC4-1009",
+      "slug": "volt-phone-190",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1009-front.webp", "/studio/nc4-1009-side.webp"]
+    },
+    {
+      "sku": "NC4-1010",
+      "slug": "nexus-phone-200",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1010-front.webp", "/studio/nc4-1010-side.webp"]
+    },
+    {
+      "sku": "NC4-1011",
+      "slug": "sentry-phone-210",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1011-front.webp", "/studio/nc4-1011-side.webp"]
+    },
+    {
+      "sku": "NC4-1012",
+      "slug": "pulse-phone-220",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1012-front.webp", "/studio/nc4-1012-side.webp"]
+    },
+    {
+      "sku": "NC4-1013",
+      "slug": "strike-phone-230",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1013-front.webp", "/studio/nc4-1013-side.webp"]
+    },
+    {
+      "sku": "NC4-1014",
+      "slug": "vector-phone-240",
+      "category": "Mobiles & Accessories",
+      "assets": ["/studio/nc4-1014-front.webp", "/studio/nc4-1014-side.webp"]
+    },
+    {
+      "sku": "NC4-1015",
+      "slug": "wave-laptop-101",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1015-front.webp", "/studio/nc4-1015-side.webp"]
+    },
+    {
+      "sku": "NC4-1016",
+      "slug": "nova-laptop-111",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1016-front.webp", "/studio/nc4-1016-side.webp"]
+    },
+    {
+      "sku": "NC4-1017",
+      "slug": "core-laptop-121",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1017-front.webp", "/studio/nc4-1017-side.webp"]
+    },
+    {
+      "sku": "NC4-1018",
+      "slug": "atlas-laptop-131",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1018-front.webp", "/studio/nc4-1018-side.webp"]
+    },
+    {
+      "sku": "NC4-1019",
+      "slug": "volt-laptop-141",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1019-front.webp", "/studio/nc4-1019-side.webp"]
+    },
+    {
+      "sku": "NC4-1020",
+      "slug": "nexus-laptop-151",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1020-front.webp", "/studio/nc4-1020-side.webp"]
+    },
+    {
+      "sku": "NC4-1021",
+      "slug": "sentry-laptop-161",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1021-front.webp", "/studio/nc4-1021-side.webp"]
+    },
+    {
+      "sku": "NC4-1022",
+      "slug": "pulse-laptop-171",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1022-front.webp", "/studio/nc4-1022-side.webp"]
+    },
+    {
+      "sku": "NC4-1023",
+      "slug": "strike-laptop-181",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1023-front.webp", "/studio/nc4-1023-side.webp"]
+    },
+    {
+      "sku": "NC4-1024",
+      "slug": "vector-laptop-191",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1024-front.webp", "/studio/nc4-1024-side.webp"]
+    },
+    {
+      "sku": "NC4-1025",
+      "slug": "orbit-laptop-201",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1025-front.webp", "/studio/nc4-1025-side.webp"]
+    },
+    {
+      "sku": "NC4-1026",
+      "slug": "chargemax-laptop-211",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1026-front.webp", "/studio/nc4-1026-side.webp"]
+    },
+    {
+      "sku": "NC4-1027",
+      "slug": "wave-laptop-221",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1027-front.webp", "/studio/nc4-1027-side.webp"]
+    },
+    {
+      "sku": "NC4-1028",
+      "slug": "nova-laptop-231",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1028-front.webp", "/studio/nc4-1028-side.webp"]
+    },
+    {
+      "sku": "NC4-1029",
+      "slug": "core-laptop-241",
+      "category": "Laptops & Computers",
+      "assets": ["/studio/nc4-1029-front.webp", "/studio/nc4-1029-side.webp"]
+    },
+    {
+      "sku": "NC4-1030",
+      "slug": "nexus-headphones-102",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1030-front.webp", "/studio/nc4-1030-side.webp"]
+    },
+    {
+      "sku": "NC4-1031",
+      "slug": "sentry-headphones-112",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1031-front.webp", "/studio/nc4-1031-side.webp"]
+    },
+    {
+      "sku": "NC4-1032",
+      "slug": "pulse-headphones-122",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1032-front.webp", "/studio/nc4-1032-side.webp"]
+    },
+    {
+      "sku": "NC4-1033",
+      "slug": "strike-headphones-132",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1033-front.webp", "/studio/nc4-1033-side.webp"]
+    },
+    {
+      "sku": "NC4-1034",
+      "slug": "vector-headphones-142",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1034-front.webp", "/studio/nc4-1034-side.webp"]
+    },
+    {
+      "sku": "NC4-1035",
+      "slug": "orbit-headphones-152",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1035-front.webp", "/studio/nc4-1035-side.webp"]
+    },
+    {
+      "sku": "NC4-1036",
+      "slug": "chargemax-headphones-162",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1036-front.webp", "/studio/nc4-1036-side.webp"]
+    },
+    {
+      "sku": "NC4-1037",
+      "slug": "wave-headphones-172",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1037-front.webp", "/studio/nc4-1037-side.webp"]
+    },
+    {
+      "sku": "NC4-1038",
+      "slug": "nova-headphones-182",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1038-front.webp", "/studio/nc4-1038-side.webp"]
+    },
+    {
+      "sku": "NC4-1039",
+      "slug": "core-headphones-192",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1039-front.webp", "/studio/nc4-1039-side.webp"]
+    },
+    {
+      "sku": "NC4-1040",
+      "slug": "atlas-headphones-202",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1040-front.webp", "/studio/nc4-1040-side.webp"]
+    },
+    {
+      "sku": "NC4-1041",
+      "slug": "volt-headphones-212",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1041-front.webp", "/studio/nc4-1041-side.webp"]
+    },
+    {
+      "sku": "NC4-1042",
+      "slug": "nexus-headphones-222",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1042-front.webp", "/studio/nc4-1042-side.webp"]
+    },
+    {
+      "sku": "NC4-1043",
+      "slug": "sentry-headphones-232",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1043-front.webp", "/studio/nc4-1043-side.webp"]
+    },
+    {
+      "sku": "NC4-1044",
+      "slug": "pulse-headphones-242",
+      "category": "Audio & Headphones",
+      "assets": ["/studio/nc4-1044-front.webp", "/studio/nc4-1044-side.webp"]
+    },
+    {
+      "sku": "NC4-1045",
+      "slug": "orbit-controller-103",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1045-front.webp", "/studio/nc4-1045-side.webp"]
+    },
+    {
+      "sku": "NC4-1046",
+      "slug": "chargemax-controller-113",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1046-front.webp", "/studio/nc4-1046-side.webp"]
+    },
+    {
+      "sku": "NC4-1047",
+      "slug": "wave-controller-123",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1047-front.webp", "/studio/nc4-1047-side.webp"]
+    },
+    {
+      "sku": "NC4-1048",
+      "slug": "nova-controller-133",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1048-front.webp", "/studio/nc4-1048-side.webp"]
+    },
+    {
+      "sku": "NC4-1049",
+      "slug": "core-controller-143",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1049-front.webp", "/studio/nc4-1049-side.webp"]
+    },
+    {
+      "sku": "NC4-1050",
+      "slug": "atlas-controller-153",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1050-front.webp", "/studio/nc4-1050-side.webp"]
+    },
+    {
+      "sku": "NC4-1051",
+      "slug": "volt-controller-163",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1051-front.webp", "/studio/nc4-1051-side.webp"]
+    },
+    {
+      "sku": "NC4-1052",
+      "slug": "nexus-controller-173",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1052-front.webp", "/studio/nc4-1052-side.webp"]
+    },
+    {
+      "sku": "NC4-1053",
+      "slug": "sentry-controller-183",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1053-front.webp", "/studio/nc4-1053-side.webp"]
+    },
+    {
+      "sku": "NC4-1054",
+      "slug": "pulse-controller-193",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1054-front.webp", "/studio/nc4-1054-side.webp"]
+    },
+    {
+      "sku": "NC4-1055",
+      "slug": "strike-controller-203",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1055-front.webp", "/studio/nc4-1055-side.webp"]
+    },
+    {
+      "sku": "NC4-1056",
+      "slug": "vector-controller-213",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1056-front.webp", "/studio/nc4-1056-side.webp"]
+    },
+    {
+      "sku": "NC4-1057",
+      "slug": "orbit-controller-223",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1057-front.webp", "/studio/nc4-1057-side.webp"]
+    },
+    {
+      "sku": "NC4-1058",
+      "slug": "chargemax-controller-233",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1058-front.webp", "/studio/nc4-1058-side.webp"]
+    },
+    {
+      "sku": "NC4-1059",
+      "slug": "wave-controller-243",
+      "category": "Gaming",
+      "assets": ["/studio/nc4-1059-front.webp", "/studio/nc4-1059-side.webp"]
+    },
+    {
+      "sku": "NC4-1060",
+      "slug": "atlas-watch-104",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1060-front.webp", "/studio/nc4-1060-side.webp"]
+    },
+    {
+      "sku": "NC4-1061",
+      "slug": "volt-watch-114",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1061-front.webp", "/studio/nc4-1061-side.webp"]
+    },
+    {
+      "sku": "NC4-1062",
+      "slug": "nexus-watch-124",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1062-front.webp", "/studio/nc4-1062-side.webp"]
+    },
+    {
+      "sku": "NC4-1063",
+      "slug": "sentry-watch-134",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1063-front.webp", "/studio/nc4-1063-side.webp"]
+    },
+    {
+      "sku": "NC4-1064",
+      "slug": "pulse-watch-144",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1064-front.webp", "/studio/nc4-1064-side.webp"]
+    },
+    {
+      "sku": "NC4-1065",
+      "slug": "strike-watch-154",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1065-front.webp", "/studio/nc4-1065-side.webp"]
+    },
+    {
+      "sku": "NC4-1066",
+      "slug": "vector-watch-164",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1066-front.webp", "/studio/nc4-1066-side.webp"]
+    },
+    {
+      "sku": "NC4-1067",
+      "slug": "orbit-watch-174",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1067-front.webp", "/studio/nc4-1067-side.webp"]
+    },
+    {
+      "sku": "NC4-1068",
+      "slug": "chargemax-watch-184",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1068-front.webp", "/studio/nc4-1068-side.webp"]
+    },
+    {
+      "sku": "NC4-1069",
+      "slug": "wave-watch-194",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1069-front.webp", "/studio/nc4-1069-side.webp"]
+    },
+    {
+      "sku": "NC4-1070",
+      "slug": "nova-watch-204",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1070-front.webp", "/studio/nc4-1070-side.webp"]
+    },
+    {
+      "sku": "NC4-1071",
+      "slug": "core-watch-214",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1071-front.webp", "/studio/nc4-1071-side.webp"]
+    },
+    {
+      "sku": "NC4-1072",
+      "slug": "atlas-watch-224",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1072-front.webp", "/studio/nc4-1072-side.webp"]
+    },
+    {
+      "sku": "NC4-1073",
+      "slug": "volt-watch-234",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1073-front.webp", "/studio/nc4-1073-side.webp"]
+    },
+    {
+      "sku": "NC4-1074",
+      "slug": "nexus-watch-244",
+      "category": "Wearables",
+      "assets": ["/studio/nc4-1074-front.webp", "/studio/nc4-1074-side.webp"]
+    },
+    {
+      "sku": "NC4-1075",
+      "slug": "strike-monitor-105",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1075-front.webp", "/studio/nc4-1075-side.webp"]
+    },
+    {
+      "sku": "NC4-1076",
+      "slug": "vector-monitor-115",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1076-front.webp", "/studio/nc4-1076-side.webp"]
+    },
+    {
+      "sku": "NC4-1077",
+      "slug": "orbit-monitor-125",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1077-front.webp", "/studio/nc4-1077-side.webp"]
+    },
+    {
+      "sku": "NC4-1078",
+      "slug": "chargemax-monitor-135",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1078-front.webp", "/studio/nc4-1078-side.webp"]
+    },
+    {
+      "sku": "NC4-1079",
+      "slug": "wave-monitor-145",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1079-front.webp", "/studio/nc4-1079-side.webp"]
+    },
+    {
+      "sku": "NC4-1080",
+      "slug": "nova-monitor-155",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1080-front.webp", "/studio/nc4-1080-side.webp"]
+    },
+    {
+      "sku": "NC4-1081",
+      "slug": "core-monitor-165",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1081-front.webp", "/studio/nc4-1081-side.webp"]
+    },
+    {
+      "sku": "NC4-1082",
+      "slug": "atlas-monitor-175",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1082-front.webp", "/studio/nc4-1082-side.webp"]
+    },
+    {
+      "sku": "NC4-1083",
+      "slug": "volt-monitor-185",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1083-front.webp", "/studio/nc4-1083-side.webp"]
+    },
+    {
+      "sku": "NC4-1084",
+      "slug": "nexus-monitor-195",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1084-front.webp", "/studio/nc4-1084-side.webp"]
+    },
+    {
+      "sku": "NC4-1085",
+      "slug": "sentry-monitor-205",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1085-front.webp", "/studio/nc4-1085-side.webp"]
+    },
+    {
+      "sku": "NC4-1086",
+      "slug": "pulse-monitor-215",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1086-front.webp", "/studio/nc4-1086-side.webp"]
+    },
+    {
+      "sku": "NC4-1087",
+      "slug": "strike-monitor-225",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1087-front.webp", "/studio/nc4-1087-side.webp"]
+    },
+    {
+      "sku": "NC4-1088",
+      "slug": "vector-monitor-235",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1088-front.webp", "/studio/nc4-1088-side.webp"]
+    },
+    {
+      "sku": "NC4-1089",
+      "slug": "orbit-monitor-245",
+      "category": "Monitors & Displays",
+      "assets": ["/studio/nc4-1089-front.webp", "/studio/nc4-1089-side.webp"]
+    },
+    {
+      "sku": "NC4-1090",
+      "slug": "nova-power-bank-106",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1090-front.webp", "/studio/nc4-1090-side.webp"]
+    },
+    {
+      "sku": "NC4-1091",
+      "slug": "core-power-bank-116",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1091-front.webp", "/studio/nc4-1091-side.webp"]
+    },
+    {
+      "sku": "NC4-1092",
+      "slug": "atlas-power-bank-126",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1092-front.webp", "/studio/nc4-1092-side.webp"]
+    },
+    {
+      "sku": "NC4-1093",
+      "slug": "volt-power-bank-136",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1093-front.webp", "/studio/nc4-1093-side.webp"]
+    },
+    {
+      "sku": "NC4-1094",
+      "slug": "nexus-power-bank-146",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1094-front.webp", "/studio/nc4-1094-side.webp"]
+    },
+    {
+      "sku": "NC4-1095",
+      "slug": "sentry-power-bank-156",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1095-front.webp", "/studio/nc4-1095-side.webp"]
+    },
+    {
+      "sku": "NC4-1096",
+      "slug": "pulse-power-bank-166",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1096-front.webp", "/studio/nc4-1096-side.webp"]
+    },
+    {
+      "sku": "NC4-1097",
+      "slug": "strike-power-bank-176",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1097-front.webp", "/studio/nc4-1097-side.webp"]
+    },
+    {
+      "sku": "NC4-1098",
+      "slug": "vector-power-bank-186",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1098-front.webp", "/studio/nc4-1098-side.webp"]
+    },
+    {
+      "sku": "NC4-1099",
+      "slug": "orbit-power-bank-196",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1099-front.webp", "/studio/nc4-1099-side.webp"]
+    },
+    {
+      "sku": "NC4-1100",
+      "slug": "chargemax-power-bank-206",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1100-front.webp", "/studio/nc4-1100-side.webp"]
+    },
+    {
+      "sku": "NC4-1101",
+      "slug": "wave-power-bank-216",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1101-front.webp", "/studio/nc4-1101-side.webp"]
+    },
+    {
+      "sku": "NC4-1102",
+      "slug": "nova-power-bank-226",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1102-front.webp", "/studio/nc4-1102-side.webp"]
+    },
+    {
+      "sku": "NC4-1103",
+      "slug": "core-power-bank-236",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1103-front.webp", "/studio/nc4-1103-side.webp"]
+    },
+    {
+      "sku": "NC4-1104",
+      "slug": "atlas-power-bank-246",
+      "category": "Power & Charging",
+      "assets": ["/studio/nc4-1104-front.webp", "/studio/nc4-1104-side.webp"]
+    },
+    {
+      "sku": "NC4-1105",
+      "slug": "sentry-camera-107",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1105-front.webp", "/studio/nc4-1105-side.webp"]
+    },
+    {
+      "sku": "NC4-1106",
+      "slug": "pulse-camera-117",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1106-front.webp", "/studio/nc4-1106-side.webp"]
+    },
+    {
+      "sku": "NC4-1107",
+      "slug": "strike-camera-127",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1107-front.webp", "/studio/nc4-1107-side.webp"]
+    },
+    {
+      "sku": "NC4-1108",
+      "slug": "vector-camera-137",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1108-front.webp", "/studio/nc4-1108-side.webp"]
+    },
+    {
+      "sku": "NC4-1109",
+      "slug": "orbit-camera-147",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1109-front.webp", "/studio/nc4-1109-side.webp"]
+    },
+    {
+      "sku": "NC4-1110",
+      "slug": "chargemax-camera-157",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1110-front.webp", "/studio/nc4-1110-side.webp"]
+    },
+    {
+      "sku": "NC4-1111",
+      "slug": "wave-camera-167",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1111-front.webp", "/studio/nc4-1111-side.webp"]
+    },
+    {
+      "sku": "NC4-1112",
+      "slug": "nova-camera-177",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1112-front.webp", "/studio/nc4-1112-side.webp"]
+    },
+    {
+      "sku": "NC4-1113",
+      "slug": "core-camera-187",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1113-front.webp", "/studio/nc4-1113-side.webp"]
+    },
+    {
+      "sku": "NC4-1114",
+      "slug": "atlas-camera-197",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1114-front.webp", "/studio/nc4-1114-side.webp"]
+    },
+    {
+      "sku": "NC4-1115",
+      "slug": "volt-camera-207",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1115-front.webp", "/studio/nc4-1115-side.webp"]
+    },
+    {
+      "sku": "NC4-1116",
+      "slug": "nexus-camera-217",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1116-front.webp", "/studio/nc4-1116-side.webp"]
+    },
+    {
+      "sku": "NC4-1117",
+      "slug": "sentry-camera-227",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1117-front.webp", "/studio/nc4-1117-side.webp"]
+    },
+    {
+      "sku": "NC4-1118",
+      "slug": "pulse-camera-237",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1118-front.webp", "/studio/nc4-1118-side.webp"]
+    },
+    {
+      "sku": "NC4-1119",
+      "slug": "strike-camera-247",
+      "category": "Smart Home",
+      "assets": ["/studio/nc4-1119-front.webp", "/studio/nc4-1119-side.webp"]
+    }
+  ],
+  "target": "Public catalog only · no writes",
+  "cloudUploads": 0
+}
