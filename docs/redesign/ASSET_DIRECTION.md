@@ -1,0 +1,1 @@
+The existing headphone composition has strong edge lighting but the wide crop cuts into the headband. Category images are illustrative. Before any replacement, match each SKU and angle against its description, render locally, compare at both card and zoom sizes, then seek approval for versioned uploads. Retain old URLs for rollback. No new renders supplied.

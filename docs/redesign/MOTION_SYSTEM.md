@@ -1,0 +1,1 @@
+CSS handles image clips, delayed copy entrances and desktop view timeline translation. Reduced motion skips these rules. Native timelines follow element lifetime. Existing Motion remains available for stateful overlays. GSAP would duplicate the current timeline needs.

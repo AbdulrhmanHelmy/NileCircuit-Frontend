@@ -1,0 +1,1 @@
+Compare before6 and after6 for Arabic or before7 and after7 for English. Desktop copy occupies a narrower column and mobile controls sit below the ear cups. Captures cover the local demo. Protected screens and video review remain pending.

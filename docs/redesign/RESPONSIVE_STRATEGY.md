@@ -1,0 +1,1 @@
+Below 761px the image occupies the lower hero. Above 1000px scroll motion follows the copy. Chromium checked document width and CTA visibility at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 in both locales.

@@ -206,7 +206,7 @@ function Hero({ store: d }: { store: Store }) {
         src={slide ? "/gaming.webp" : "/hero.webp"}
         fetchPriority="high"
       />
-      <div aria-live="polite">
+      <div key={slide + "-copy"} aria-live="polite">
         <small>
           <i /> NileCircuit {t[slide ? 11 : 12]}
         </small>
@@ -230,6 +230,7 @@ function Hero({ store: d }: { store: Store }) {
         ))}
       </aside>
       <b>
+        <span aria-hidden="true">0{slide + 1}</span>
         {[0, 1].map((n) => (
           <button
             key={n}
@@ -242,6 +243,25 @@ function Hero({ store: d }: { store: Store }) {
     </section>
   );
 }
+function categoryArt(name: string, fallback: number) {
+  const index =
+    fallback >= 0
+      ? fallback
+      : [
+          /mobile|هواتف/i,
+          /laptop|حاسوب/i,
+          /audio|صوت/i,
+          /gaming|ألعاب/i,
+          /wearable|ساعات/i,
+          /monitor|شاشات/i,
+          /charging|شحن/i,
+          /smart home|منزل/i,
+        ].findIndex((pattern) => pattern.test(name));
+  return index >= 0 ? (
+    <img src={"/group" + index + ".webp"} alt="" loading="lazy" />
+  ) : null;
+}
+
 export default function Browse() {
   const d = useLoaderData<typeof loader>();
   const { en, path, detail: p, categories, items } = d;
@@ -259,7 +279,7 @@ export default function Browse() {
     const Icon = icons[i % 8];
     return (
       <Link key={group.id} to={base + "/categories/" + group.id}>
-        {d.demo ? <img src={"/group" + i + ".webp"} alt="" /> : <Icon />}
+        {categoryArt(group.name, d.demo ? i : -1) ?? <Icon />}
         {group.name}
       </Link>
     );

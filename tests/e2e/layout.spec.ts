@@ -18,3 +18,19 @@ for (const [locale, dir, width] of [
       dir === "rtl" ? "ltr" : "rtl",
     );
   });
+test("hero controls across storefront widths", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const locale of ["ar", "en"]) {
+    await page.goto("/" + locale);
+    await page.waitForSelector("html[data-ready]");
+    for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      await expect(page.locator(".hero .action")).toBeVisible();
+    }
+    await page.locator(".hero aside button").first().click();
+    await expect(page.locator(".hero b span")).toHaveText("02");
+  }
+});

@@ -466,3 +466,59 @@
 .ncAdmin .ncFilters {
   max-width: 100%;
 }
+.ncAdmin {
+  background: #f2f4f6;
+}
+.ncAdmin aside {
+  background: #0c1726;
+}
+.ncAdmin aside a {
+  border-radius: 5px;
+  min-height: 40px;
+}
+.ncAdmin aside a.active {
+  background: #d8fbf4;
+  color: #0c1726;
+  box-shadow: inset 0 -3px #32dfc1;
+}
+.ncAdmin
+  :is(
+    .ncPanel,
+    .ncFigures > div,
+    .ncTable,
+    input,
+    select,
+    textarea,
+    button,
+    .ncPrimary
+  ) {
+  border-radius: 6px;
+}
+.ncAdmin .ncFigures > div {
+  background: white;
+  border-block-start: 3px solid #087969;
+}
+.ncAdmin .ncTable :is(td, th) {
+  padding: 10px 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ncAdmin .ncTable th {
+  background: #edf1f4;
+  color: #24384b;
+}
+.ncAdmin .ncTable tr:focus-within {
+  background: #ddf8f3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ncAdmin .ncBar progress {
+    animation: measure 0.42s ease-out;
+  }
+  @keyframes measure {
+    from {
+      clip-path: inset(0 45%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

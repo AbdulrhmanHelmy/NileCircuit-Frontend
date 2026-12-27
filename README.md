@@ -26,3 +26,5 @@ Customer login and signup require SITE_ORIGIN to match the browser scheme, hostn
 Sign in using the storefront and open Administration under Account, or visit [/en/admin](http://localhost:5203/en/admin) or [/ar/admin](http://localhost:5203/ar/admin) on the isolated server. The active, verified administrator role is checked by Spring on every page and command. Use the dedicated lab for test payment actions. Start with node scripts/seed.mjs --assets for an offline data check.
 
 [Phase overview](docs/phases/PHASE_04.md) · [Gallery](docs/design/admin/README.md) · [Backend matrix](docs/integration/ADMIN_CAPABILITIES.md) · [Test report](docs/testing/TEST_REPORT.md) · [Import](docs/data/DATA_SEEDING.md) · [Hosted release gates](docs/deployment/PHASE_4_READINESS.md)
+
+See the [NileCircuit redesign review](docs/redesign/FINAL_REDESIGN_REPORT.md) for implementation scope and validation status.

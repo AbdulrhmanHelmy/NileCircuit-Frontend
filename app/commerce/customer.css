@@ -740,3 +740,46 @@
     padding-inline: 9px;
   }
 }
+.nc
+  :is(
+    .panelBox,
+    .basket,
+    .tile,
+    .tabs,
+    .sheet,
+    .action,
+    input,
+    select,
+    textarea
+  ),
+.nc .accessForm {
+  border-radius: 6px;
+}
+.nc .accessForm,
+.nc .panelBox {
+  border-top: 4px solid #087969;
+}
+.nc .tabs a[aria-current="page"] {
+  box-shadow: inset 0 -3px #087969;
+}
+.nc input:focus,
+.nc select:focus,
+.nc textarea:focus {
+  outline: 2px solid #087969;
+  outline-offset: 2px;
+}
+.nc input:user-invalid {
+  border-color: #ab3027;
+}
+.nc .line {
+  padding-block: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nc .accessForm,
+  .nc .panelBox {
+    animation: arrive 0.32s ease-out;
+  }
+  .nc input {
+    transition: border-color 0.18s;
+  }
+}
