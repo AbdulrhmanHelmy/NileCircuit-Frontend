@@ -44,10 +44,18 @@ export function Access({ en, path }: { en: boolean; path: string }) {
   useEffect(() => {
     if (needCode && location.hash) {
       const fragment = new URLSearchParams(location.hash.slice(1));
-      history.replaceState(history.state, "", location.pathname + location.search);
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
       const token = fragment.get(mode);
       const input = form.current?.elements.namedItem("token");
-      if (input instanceof HTMLInputElement && token && /^[\w-]{43}$/.test(token))
+      if (
+        input instanceof HTMLInputElement &&
+        token &&
+        /^[\w-]{43}$/.test(token)
+      )
         input.value = token;
     }
     const query = new URLSearchParams(location.search);
