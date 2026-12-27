@@ -1,3 +1,4 @@
+import { categoryLabel } from "./category-label";
 import { Buy } from "../commerce/client";
 import { useEffect, useState, useRef } from "react";
 import { Eye, ZoomIn, X, SlidersHorizontal } from "lucide-react";
@@ -109,7 +110,17 @@ export function Products({ rows, d }: { rows: Product[]; d: Store }) {
                 height="320"
                 alt={p.name}
               />
-              <small>{p.category.name}</small>
+              {p.images[1]?.url && (
+                <img
+                  className="alternate"
+                  src={p.images[1].url}
+                  loading="lazy"
+                  width="320"
+                  height="320"
+                  alt=""
+                />
+              )}
+              <small>{categoryLabel(p.category.name, d.en)}</small>
               <Name dir="auto" className="itemName">
                 {p.name}
               </Name>
@@ -171,7 +182,7 @@ export function Listing({ d }: { d: Store }) {
             <option value="">{t[10]}</option>
             {d.categories.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.name}
+                {categoryLabel(c.name, d.en)}
               </option>
             ))}
           </select>

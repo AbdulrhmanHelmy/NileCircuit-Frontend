@@ -837,3 +837,404 @@ nav button,
     clip-path: inset(0);
   }
 }
+body {
+  background: #fff;
+}
+#main:has(.hero) {
+  width: 100%;
+  max-width: none;
+}
+#main:has(.hero) > :not(.hero, .soundStory) {
+  width: min(92%, 1320px);
+  margin-inline: auto;
+}
+#main .hero {
+  padding-inline: max(6%, calc((100% - 1280px) / 2));
+  min-height: clamp(540px, 43vw, 740px);
+}
+.hero > img {
+  object-position: 75% center;
+}
+.hero small,
+.soundStory small {
+  letter-spacing: 0.16em;
+}
+.hero b {
+  inset-inline-start: max(6%, calc((100% - 1280px) / 2));
+}
+.hero aside {
+  inset-inline-end: max(6%, calc((100% - 1280px) / 2));
+}
+#main > .groups {
+  gap: 8px;
+}
+#main > .groups a {
+  border-radius: 0;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #f2f4f5;
+}
+#main > .groups a:nth-child(3n + 1) {
+  background: #e8efef;
+}
+#main > .groups img {
+  height: clamp(100px, 10vw, 162px);
+}
+.products article {
+  border: none;
+  border-radius: 0;
+  padding: 0 0 20px;
+  background: transparent;
+}
+.products article > a {
+  position: relative;
+  overflow: hidden;
+}
+.products article a > img {
+  background: #f5f7f9;
+  margin-bottom: 16px;
+}
+.products article a > img.alternate {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.products article strong {
+  display: block;
+  color: #0c1726;
+  font-variant-numeric: tabular-nums;
+}
+.products article:hover {
+  background: transparent;
+}
+.products article > button {
+  background: white;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+.products .purchase button {
+  position: static;
+}
+.soundStory:not([hidden]) {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  background: #030515;
+  color: white;
+  margin-block: 64px;
+}
+.soundStory img,
+.soundStory div {
+  grid-area: 1/1;
+}
+.soundStory img {
+  width: 100%;
+  height: clamp(400px, 42vw, 680px);
+  object-fit: cover;
+  object-position: right;
+}
+[dir="rtl"] .soundStory img {
+  scale: -1 1;
+}
+.soundStory div {
+  z-index: 1;
+  align-self: center;
+  padding-inline: 7%;
+}
+.soundStory small {
+  color: #32dfc1;
+}
+#main .soundStory h2 {
+  font-size: clamp(40px, 6vw, 105px);
+  max-width: 8em;
+  line-height: 1.2;
+  margin-block: 20px;
+}
+[dir="rtl"] #main .soundStory h2 {
+  line-height: 1.5;
+}
+.soundStory span {
+  border-bottom: 2px solid #32dfc1;
+  padding-bottom: 6px;
+}
+#menu:not([hidden]) {
+  background: white;
+  padding-block: 24px;
+}
+.detail,
+.filters,
+dialog {
+  border-radius: 8px;
+}
+.detail {
+  border: none;
+  gap: 4vw;
+}
+.zoom {
+  background: #f3f6f8;
+}
+.filters {
+  background: #f3f6f8;
+  border: none;
+}
+dialog:has(.purchase):not(.drawer) {
+  padding: clamp(20px, 4vw, 48px);
+}
+dialog:has(.purchase) > img {
+  margin-inline: auto;
+}
+@media (min-width: 1001px) {
+  #main > .groups {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #main > .groups a {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    text-align: start;
+    padding: 10px 18px;
+    font-size: 17px;
+  }
+  #main > .groups img {
+    width: 52%;
+  }
+  #main > .groups a:first-child,
+  #main > .groups a:nth-child(6) {
+    grid-column: span 2;
+    font-size: 24px;
+  }
+  #main > .groups a:first-child img,
+  #main > .groups a:nth-child(6) img {
+    transform: scale(1.1);
+  }
+}
+@media (max-width: 760px) {
+  #main .hero {
+    margin-inline: 0;
+    min-height: 565px;
+  }
+  .hero > img {
+    object-position: right bottom;
+  }
+  .soundStory img {
+    height: 480px;
+    object-position: 85%;
+    mask-image: linear-gradient(transparent 10%, black 53%);
+  }
+  .soundStory div {
+    align-self: start;
+    padding-top: 34px;
+  }
+  #main .soundStory h2 {
+    margin-block: 10px;
+    font-size: 36px;
+  }
+  .products {
+    gap: 12px;
+  }
+  .products article .itemName {
+    font-size: 15px;
+  }
+  .products article strong {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-new(root) {
+    animation: arrive 0.26s var(--ease);
+  }
+  .mast form:focus-within {
+    position: relative;
+    z-index: 4;
+    animation: arrive 0.25s var(--ease);
+  }
+  header:has(form input[name="term"]:focus)::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 100vh;
+    background: #08122166;
+    pointer-events: none;
+    animation: veil 0.25s;
+  }
+  .products article a > img {
+    transition:
+      opacity 0.45s,
+      scale 0.65s var(--ease);
+  }
+  @media (hover: hover) {
+    .products article:hover a > img.alternate {
+      opacity: 1;
+      scale: 1.06;
+    }
+  }
+  #menu:not([hidden]) .groups a {
+    animation: arrive 0.36s var(--ease) backwards;
+  }
+  #menu .groups a:nth-child(even) {
+    animation-delay: 70ms;
+  }
+  #menu .groups a:nth-child(3n) {
+    animation-delay: 120ms;
+  }
+  dialog[open]::backdrop {
+    animation: veil 0.28s;
+  }
+  @supports (animation-timeline: view()) {
+    .soundStory img {
+      animation: glide linear both;
+      animation-timeline: view();
+    }
+    .soundStory div,
+    .products article > a > img:first-child {
+      animation: printIn linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+  }
+}
+@keyframes printIn {
+  from {
+    clip-path: inset(0 0 40%);
+    opacity: 0.55;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+@keyframes glide {
+  from {
+    transform: scale(1.18) translateY(-6%);
+  }
+  to {
+    transform: scale(1.18) translateY(6%);
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 1001px) {
+  #main > .groups a:nth-child(n + 7):nth-last-child(-n + 2) {
+    grid-column: span 2;
+  }
+}
+.mast form:has(.searchPanel):focus-within {
+  position: relative;
+  overflow: visible;
+  z-index: 5;
+  background: white;
+}
+.searchPanel {
+  display: none;
+  position: absolute;
+  inset: calc(100% + 5px) 0 auto;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 20px 40px #0c172622;
+  max-height: 52vh;
+  overflow: auto;
+}
+.mast form:focus-within .searchPanel {
+  display: grid;
+}
+.searchPanel a {
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.searchPanel a:hover,
+.searchPanel a:focus-visible {
+  background: #eef6f6;
+}
+.mast form:focus-within .searchPanel a:last-child {
+  padding: 14px;
+  background: #0c1726;
+  color: white;
+}
+header:has(.searchPanel):focus-within::before {
+  z-index: -1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .searchPanel {
+    animation: arrive 0.28s var(--ease);
+  }
+  .zoom img {
+    animation: arrive 0.32s var(--ease);
+  }
+}
+@media (max-width: 760px) {
+  #main > .groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+  #main > .groups a {
+    min-width: 0;
+    padding: 12px 5px;
+  }
+  #main > .groups img {
+    height: 112px;
+  }
+}
+
+.groups img {
+  mask-image:
+    linear-gradient(transparent, black 6% 94%, transparent),
+    linear-gradient(90deg, transparent, black 6% 94%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+}
+.mast .searchPanel a img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.products .itemName {
+  min-height: 2.9em;
+}
+.products article:focus-within {
+  outline: 2px solid #087969;
+  outline-offset: 3px;
+}
+.filters label:has(input[type="checkbox"]) {
+  min-height: 44px;
+  cursor: pointer;
+}
+.filters input[type="checkbox"] {
+  accent-color: #087969;
+  width: 20px;
+  height: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div > h1 {
+    animation: arrive 0.65s var(--ease) 0.08s backwards;
+  }
+  .hero > div > p {
+    animation-delay: 0.17s;
+  }
+  .hero > div > .action {
+    animation-delay: 0.22s;
+  }
+  @media (hover: hover) {
+    #main > .groups a:hover img {
+      scale: 1.08;
+    }
+    #main > .groups img {
+      transition: scale 0.45s var(--ease);
+    }
+  }
+}
+header > nav.wrap > a,
+footer .wrap > div > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+footer .wrap > div {
+  row-gap: 4px;
+}

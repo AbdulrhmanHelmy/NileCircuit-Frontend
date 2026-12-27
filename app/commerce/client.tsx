@@ -360,7 +360,7 @@ export function Buy({
       history.replaceState(history.state, "", location.pathname);
     }
   }, [detail, data]);
-  function apply(wish: boolean) {
+  function apply(wish: boolean, button?: HTMLButtonElement) {
     const input = document.querySelector<HTMLInputElement>(
       ".detail input[type=number]",
     );
@@ -380,6 +380,44 @@ export function Buy({
       return;
     }
     resume(false);
+    const source = button
+      ?.closest("article,.detail,dialog")
+      ?.querySelector("img");
+    const target = document.querySelector(".customerTools a[href$='/cart']");
+    if (
+      !wish &&
+      source &&
+      target &&
+      !busy &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const start = source.getBoundingClientRect();
+      const end = target.getBoundingClientRect();
+      if (end.width && end.bottom > 0 && end.top < innerHeight) {
+        const photo = source.cloneNode() as HTMLImageElement;
+        photo.alt = "";
+        photo.className = "parcel";
+        photo.style.left = start.left + start.width / 2 + "px";
+        photo.style.top = start.top + start.height / 2 + "px";
+        document.body.append(photo);
+        const flight = photo.animate(
+          [
+            { transform: "translate(-50%,-50%)" },
+            {
+              transform:
+                "translate(" +
+                (end.left - start.left - start.width / 2) +
+                "px," +
+                (end.top - start.top - start.height / 2) +
+                "px) scale(.15)",
+              opacity: 0.3,
+            },
+          ],
+          { duration: 460, easing: "cubic-bezier(.3,.05,.3,1)" },
+        );
+        flight.onfinish = flight.oncancel = () => photo.remove();
+      }
+    }
     void mutate(
       wish ? (saved ? "unlike" : "like") : "add",
       wish ? { productId: item.id } : { productId: item.id, quantity },
@@ -393,7 +431,7 @@ export function Buy({
             className="mint"
             title={blocked ? t.demoBlock : undefined}
             disabled={busy || blocked}
-            onClick={() => apply(false)}
+            onClick={(event) => apply(false, event.currentTarget)}
           >
             <ShoppingBag size={17} />
             {t.add}

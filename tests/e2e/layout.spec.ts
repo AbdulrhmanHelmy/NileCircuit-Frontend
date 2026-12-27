@@ -34,3 +34,17 @@ test("hero controls across storefront widths", async ({ page }) => {
     await expect(page.locator(".hero b span")).toHaveText("02");
   }
 });
+test("search panel follows typed matches and dismisses with Escape", async ({
+  page,
+}) => {
+  await page.goto("/en");
+  await page.waitForSelector("html[data-ready]");
+  const field = page.locator("header input");
+  const name = await page.locator(".itemName").first().innerText();
+  await field.fill(name);
+  const suggestion = page.locator(".searchPanel a").first();
+  await expect(suggestion).toHaveText(name);
+  await field.press("Escape");
+  await expect(page.locator(".searchPanel")).toHaveCount(0);
+  await expect(field).toBeFocused();
+});

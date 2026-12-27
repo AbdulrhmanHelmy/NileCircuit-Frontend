@@ -46,3 +46,15 @@ test("API slug lookup preserves missing status", async () => {
     catalog(true, "product/nonexistent", new URLSearchParams()),
   ).rejects.toMatchObject({ status: 404 });
 });
+test("retry one transient catalog gateway response and share the read", async () => {
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, { status: 504 }))
+    .mockResolvedValueOnce(
+      Response.json({ data: { items: [], totalPages: 0 } }),
+    );
+  vi.stubGlobal("fetch", fetcher);
+  const { read, page, product } = await import("../app/catalog/source.server");
+  await Promise.all([1, 2].map(() => read("product?size=7", page(product))));
+  expect(fetcher).toHaveBeenCalledTimes(2);
+});

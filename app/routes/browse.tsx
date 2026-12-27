@@ -1,3 +1,4 @@
+import { categoryLabel } from "../catalog/category-label";
 import { ShopScope, Toolbar, Buy } from "../commerce/client";
 import { Listing, Recent, Products, Gallery } from "../catalog/Discovery";
 import {
@@ -83,7 +84,7 @@ export async function loader({
   const title =
     info?.[+en] ||
     data.detail?.name ||
-    data.current?.name ||
+    (data.current && categoryLabel(data.current.name, en)) ||
     (path === "categories"
       ? t[2]
       : path === "search"
@@ -248,7 +249,7 @@ function categoryArt(name: string, fallback: number) {
     fallback >= 0
       ? fallback
       : [
-          /mobile|هواتف/i,
+          /mobile|mobiles|هواتف/i,
           /laptop|حاسوب/i,
           /audio|صوت/i,
           /gaming|ألعاب/i,
@@ -258,7 +259,7 @@ function categoryArt(name: string, fallback: number) {
           /smart home|منزل/i,
         ].findIndex((pattern) => pattern.test(name));
   return index >= 0 ? (
-    <img src={"/group" + index + ".webp"} alt="" loading="lazy" />
+    <img src={"/collection-" + index + ".webp"} alt="" loading="lazy" />
   ) : null;
 }
 
@@ -271,16 +272,28 @@ export default function Browse() {
   const c = copy[lang];
   const open = useOverlay((s) => s.menu);
   const [term, setTerm] = useState("");
+  const [suggesting, showSuggestions] = useState(false);
   useEffect(() => {
     useOverlay.setState({ menu: false });
+    showSuggestions(false);
+    setTerm("");
   }, [path, d.query]);
+  const gaming = categories.find((group) => /gaming|ألعاب/i.test(group.name));
+  const seen = new Set<number>();
+  const mixed = items.filter((item) => {
+    if (seen.has(item.category.id)) return false;
+    seen.add(item.category.id);
+    return true;
+  });
+  const ordered = [...mixed, ...items.filter((item) => !mixed.includes(item))];
+  const shelves = [ordered.slice(0, 4), ordered.slice(4, 8)];
   const loading = useNavigation().state === "loading";
   const categoryLinks = categories.map((group, i) => {
     const Icon = icons[i % 8];
     return (
       <Link key={group.id} to={base + "/categories/" + group.id}>
         {categoryArt(group.name, d.demo ? i : -1) ?? <Icon />}
-        {group.name}
+        {categoryLabel(group.name, en)}
       </Link>
     );
   });
@@ -337,25 +350,61 @@ export default function Browse() {
           <a href={base}>
             <img width="182" src={"/" + lang + ".svg"} alt={c.brand} />
           </a>
-          <form role="search" action={base + "/search"}>
+          <form
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                showSuggestions(false);
+                event.currentTarget.querySelector("input")?.focus();
+              }
+            }}
+            role="search"
+            action={base + "/search"}
+          >
             <input
               name="term"
               maxLength={100}
-              list="suggest"
               aria-label={t[3]}
               placeholder={t[3]}
               key={d.term}
               defaultValue={d.term}
-              onChange={(e) => setTerm(e.target.value)}
+
+              onChange={(e) => {
+                setTerm(e.target.value);
+                showSuggestions(true);
+              }}
             />
-            <datalist id="suggest">
-              {term &&
-                items
-                  .filter((i) =>
-                    i.name.toLowerCase().includes(term.toLowerCase()),
+            {suggesting && term.trim() && (
+              <div className="searchPanel">
+                {items
+                  .filter((item) =>
+                    item.name
+                      .toLocaleLowerCase()
+                      .includes(term.trim().toLocaleLowerCase()),
                   )
-                  .map((i) => <option key={i.id}>{i.name}</option>)}
-            </datalist>
+                  .slice(0, 4)
+                  .map((item) => (
+                    <a
+                      key={item.id}
+                      href={base + "/product/" + (item.slug || item.id)}
+                    >
+                      <img
+                        width="52"
+                        height="52"
+                        src={item.images[0]?.url || "/symbol.svg"}
+                        alt=""
+                      />
+                      <bdi>{item.name}</bdi>
+                    </a>
+                  ))}
+                <a
+                  href={
+                    base + "/search?term=" + encodeURIComponent(term.trim())
+                  }
+                >
+                  {t[27]} <bdi>{term}</bdi> ↗
+                </a>
+              </div>
+            )}
             <button aria-label={t[42]}>
               <Search size={21} />
             </button>
@@ -428,26 +477,21 @@ export default function Browse() {
                   <h2>{label}</h2>
                   <a href={base + "/products"}>{t[10]} ↗</a>
                 </div>
-                {items.length ? (
-                  <Products
-                    d={d}
-                    rows={
-                      i
-                        ? items
-                            .filter((_, index) => index % 4 !== 0)
-                            .reverse()
-                            .slice(0, 4)
-                        : [
-                            ...items.filter((_, index) => index % 4 === 0),
-                            ...items.filter((_, index) => index % 4 !== 0),
-                          ].slice(0, 4)
-                    }
-                  />
-                ) : (
-                  t[25]
-                )}
+                {items.length ? <Products d={d} rows={shelves[i]} /> : t[25]}
               </section>
             ))}
+            <a
+              className="soundStory"
+              href={base + "/categories/" + gaming?.id}
+              hidden={!gaming}
+            >
+              <img src="/gaming.webp" alt="" loading="lazy" />
+              <div>
+                <small>NILECIRCUIT / 02</small>
+                <h2>{en ? "Into the game" : "في قلب اللعبة"}</h2>
+                <span>{t[11]} ↗</span>
+              </div>
+            </a>
             <div className="collections">{collections}</div>
             <a className="editor" href={base + "/guides"}>
               <BookOpen />
@@ -469,7 +513,7 @@ export default function Browse() {
                   {" "}
                   /{" "}
                   <a href={base + "/categories/" + p.category.id}>
-                    {p.category.name}
+                    {categoryLabel(p.category.name, en)}
                   </a>
                 </>
               )}
@@ -479,7 +523,7 @@ export default function Browse() {
                 <div className="detail">
                   <Gallery key={p.id} item={p} t={t} />
                   <section>
-                    <small>{p.category.name}</small>
+                    <small>{categoryLabel(p.category.name, en)}</small>
                     <h1>{p.name}</h1>
                     <strong>
                       {new Intl.NumberFormat(lang + "-EG", {

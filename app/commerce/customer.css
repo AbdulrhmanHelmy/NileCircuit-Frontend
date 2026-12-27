@@ -783,3 +783,129 @@
     transition: border-color 0.18s;
   }
 }
+.nc .accessArt {
+  background: #020718 url("/hero.webp") right top / auto 70% no-repeat;
+  isolation: isolate;
+}
+.nc .accessArt::before {
+  inset: 0;
+  background: linear-gradient(transparent 25%, #020718 73%);
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  z-index: -1;
+}
+.nc .accessArt::after {
+  display: none;
+}
+.nc .accessForm {
+  border: 0;
+  box-shadow: 0 12px 60px #0c17260d;
+}
+.nc .basket,
+.nc .panelBox,
+.nc .tile,
+.nc .sheet {
+  border-radius: 4px;
+  border-color: #dae1e6;
+}
+.nc .line + .line {
+  border-top: 1px solid #dae1e6;
+}
+.nc .line img:not([src$=".svg"]) {
+  background: #f1f4f6;
+  border-radius: 4px;
+}
+.nc .tabs {
+  gap: 4px;
+  background: #f1f4f6;
+  padding: 6px;
+}
+.nc .tabs a {
+  padding: 12px 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nc.drawer[open] {
+    animation: cartIn 0.4s cubic-bezier(0.18, 0.78, 0.22, 1);
+  }
+  [dir="rtl"] .nc.drawer[open] {
+    --from: -100%;
+  }
+  @keyframes cartIn {
+    from {
+      transform: translateX(var(--from, 100%));
+    }
+  }
+}
+.parcel {
+  position: fixed;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  z-index: 999;
+  pointer-events: none;
+  border-radius: 50%;
+  background: white;
+}
+.nc .accessArt > img {
+  width: 64px;
+  background: #020718;
+  padding: 6px;
+  border-radius: 6px;
+}
+.nc .intro {
+  border-radius: 4px;
+  background: #0c1726;
+  border-inline-start: 5px solid #32dfc1;
+}
+.nc .deck .tile {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  border-radius: 4px;
+  min-height: 88px;
+  background: #f3f6f7;
+}
+.nc .deck .tile:is(:hover, :focus-visible) {
+  background: #dff8f4;
+}
+.nc .deck .line:is(a, :focus-within) {
+  min-height: 64px;
+}
+.nc .deck a.line:hover {
+  background: #f2f7fa;
+}
+.nc .steps [aria-current="step"] {
+  border-block-end: 3px solid #087969;
+}
+.nc .saved .panelBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nc .saved .purchase {
+  margin-top: auto;
+}
+@media (min-width: 1001px) {
+  .nc .deck .tabs {
+    position: sticky;
+    top: 18px;
+    max-height: calc(100dvh - 36px);
+    overflow: auto;
+  }
+}
+@media (max-width: 760px) {
+  .nc .deck .tabs {
+    scroll-snap-type: x proximity;
+  }
+  .nc .deck .tabs a {
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+  .nc .deck .line {
+    overflow-wrap: anywhere;
+  }
+}

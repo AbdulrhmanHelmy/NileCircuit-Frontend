@@ -522,3 +522,52 @@
     }
   }
 }
+.ncAdmin .ncTable {
+  overflow: auto;
+  max-height: 72vh;
+  scrollbar-gutter: stable;
+}
+.ncAdmin .ncTable th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: start;
+}
+.ncAdmin .ncTable tbody tr:nth-child(even):not(:hover, :focus-within) {
+  background: #f7f9fb;
+}
+.ncAdmin .ncTable td:has(button) {
+  white-space: nowrap;
+}
+.ncAdmin .ncFilters {
+  align-items: end;
+  gap: 12px;
+  padding-block: 12px;
+}
+.ncAdmin .ncFilters label {
+  display: grid;
+  gap: 4px;
+}
+.ncAdmin .ncPanel:focus-within {
+  border-color: #087969;
+}
+.ncAdmin :is(input, textarea, select):user-invalid {
+  border-color: #a83226;
+}
+.ncAdmin .ncFigures strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+.ncAdmin aside nav a:focus-visible {
+  outline: 3px solid #32dfc1;
+  outline-offset: 1px;
+}
+@media (max-width: 760px) {
+  .ncAdmin .ncFilters > * {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+  .ncAdmin .ncTable td {
+    min-width: 100px;
+  }
+}

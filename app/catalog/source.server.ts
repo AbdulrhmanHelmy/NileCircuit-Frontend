@@ -61,27 +61,57 @@ export async function read<T>(path: string, schema: z.ZodType<T>): Promise<T> {
   const existing = cache.get(path);
   if (existing && existing.until > Date.now())
     return existing.value as Promise<T>;
-  const task = (async () => {
+  const task: Promise<T> = Promise.resolve().then(async () => {
     try {
-      const response = await fetch(
+      const endpoint =
         (import.meta.env.VITE_API_BASE_URL ||
           "https://springbootecommerceapi.rimbra.live/api") +
-          "/v1/" +
-          path,
-        { credentials: "omit", signal: AbortSignal.timeout(15000) },
-      );
+        "/v1/" +
+        path;
+      const deadline = AbortSignal.timeout(24000);
+      async function request(attempt: number): Promise<Response> {
+        try {
+          const response = await fetch(endpoint, {
+            credentials: "omit",
+            signal: AbortSignal.any([deadline, AbortSignal.timeout(16000)]),
+          });
+          if (attempt === 0 && [502, 503, 504].includes(response.status)) {
+            await response.body?.cancel();
+            return request(1);
+          }
+          if (!response.ok)
+            console.warn(
+              "catalog status",
+              path.split(/[/?]/)[0],
+              response.status,
+            );
+          return response;
+        } catch (error) {
+          console.warn(
+            "catalog transport",
+            path.split(/[/?]/)[0],
+            error instanceof Error ? error.name : "unknown",
+            attempt,
+          );
+          if (!attempt && !deadline.aborted) return request(1);
+          throw error;
+        }
+      }
+      const response = await request(0);
       if (response.status === 400) throw new Response(null, { status: 400 });
       if (response.status === 404) throw new Response(null, { status: 404 });
       if (!response.ok) throw Error();
       return schema.parse((await response.json()).data);
     } catch (error) {
-      cache.delete(path);
+      if (error instanceof z.ZodError || error instanceof SyntaxError)
+        console.warn("catalog payload", path.split(/[/?]/)[0], error.name);
+      if (cache.get(path)?.value === task) cache.delete(path);
       if (error instanceof Response) throw error;
       throw new Response(null, { status: 503 });
     }
-  })();
+  });
   if (cache.size >= 100) cache.clear();
-  cache.set(path, { value: task, until: Date.now() + 45000 });
+  cache.set(path, { until: Date.now() + 45000, value: task });
   return task;
 }
 export async function catalog(
@@ -90,9 +120,13 @@ export async function catalog(
   params: URLSearchParams,
 ) {
   const local = demo ? manifest(en) : null;
-  const categories =
-    local?.categories ??
-    (await read("categories?size=100", page(category))).items;
+  const [groups, home] = local
+    ? ([{ items: local.categories }, null] as const)
+    : await Promise.all([
+        read("categories?size=100", page(category)),
+        !path && !params.toString() ? search(0, "", 32) : null,
+      ]);
+  const categories = groups.items;
   const [kind, key] = path.split("/");
   const selected =
     kind === "categories" && key ? Number(key) : Number(params.get("category"));
@@ -184,7 +218,7 @@ export async function catalog(
       ? await search(detail.category.id, "", 5)
       : await search(selected, term, path ? 8 : 32, offset, sort, available);
   }
-  const listing = await loadListing();
+  const listing = home ?? (await loadListing());
   if (offset > 0 && offset >= listing.totalPages)
     throw new Response(null, { status: 404 });
   return {
