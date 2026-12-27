@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import {
   BarChart,
   Bar,
@@ -24,6 +25,11 @@ export type Report = {
     grossLineValue: number;
   }[];
 };
+function subscribe(listener: () => void) {
+  const preference = matchMedia("(prefers-reduced-motion:no-preference)");
+  preference.addEventListener("change", listener);
+  return () => preference.removeEventListener("change", listener);
+}
 export default function Analytics({
   report,
   ar,
@@ -32,6 +38,11 @@ export default function Analytics({
   ar: boolean;
 }) {
   const t = (en: string, arabic: string) => (ar ? arabic : en);
+  const motion = useSyncExternalStore(
+    subscribe,
+    () => matchMedia("(prefers-reduced-motion:no-preference)").matches,
+    () => false,
+  );
   const total = report.orders.reduce((sum, row) => sum + row.count, 0);
   const groups = new Map<string, Report["payments"]>();
   for (const row of report.payments) {
@@ -44,31 +55,48 @@ export default function Analytics({
     n.toLocaleString(ar ? "ar-EG" : "en-EG", { style: "currency", currency });
   return (
     <>
-      <section className="ncPanel">
-        <h2>
-          {t("Order distribution", "توزيع الطلبات")} · {total}
-        </h2>
-        {report.orders.map((row) => (
-          <div key={row.status} className="ncBar">
-            <span>
-              {ar
-                ? (
-                    {
-                      NEW: "جديد",
-                      PROCESSING: "قيد التجهيز",
-                      SHIPPED: "تم الشحن",
-                      DELIVERED: "تم التسليم",
-                      CANCELED: "ملغي",
-                      RETURNED: "مرتجع",
-                    } as Record<string, string>
-                  )[row.status] || row.status
-                : row.status}
-            </span>
-            <progress value={row.count} max={total} />
-            <b>{row.count}</b>
-          </div>
-        ))}
-        {!total && t("No orders in this period", "لا توجد طلبات في هذه الفترة")}
+      <section className="ncPanel ncDistribution">
+        <div className="ncCounter">
+          <small>{t("Orders", "الطلبات")}</small>
+          <strong>{total.toLocaleString(ar ? "ar-EG" : "en-EG")}</strong>
+        </div>
+        <div>
+          <h2>
+            {t("Order distribution", "توزيع الطلبات")} · {total}
+          </h2>
+          {report.orders.map((row) => (
+            <div key={row.status} className="ncBar">
+              <span>
+                {ar
+                  ? (
+                      {
+                        NEW: "جديد",
+                        PROCESSING: "قيد التجهيز",
+                        SHIPPED: "تم الشحن",
+                        DELIVERED: "تم التسليم",
+                        CANCELED: "ملغي",
+                        RETURNED: "مرتجع",
+                      } as Record<string, string>
+                    )[row.status] || row.status
+                  : row.status}
+              </span>
+              <progress
+                aria-label={row.status}
+                value={row.count}
+                max={Math.max(total, 1)}
+              />
+              <b>{row.count.toLocaleString(ar ? "ar-EG" : "en-EG")}</b>
+              <small dir="auto">
+                {(total ? row.count / total : 0).toLocaleString(
+                  ar ? "ar-EG" : "en-EG",
+                  { style: "percent", maximumFractionDigits: 1 },
+                )}
+              </small>
+            </div>
+          ))}
+          {!total &&
+            t("No orders in this period", "لا توجد طلبات في هذه الفترة")}
+        </div>
       </section>
       {!groups.size && (
         <p>{t("No recorded settlements", "لا توجد تسويات مسجلة")}</p>
@@ -117,12 +145,19 @@ export default function Analytics({
                   />
                   <Tooltip />
                   <Bar
+                    isAnimationActive={motion}
+                    animationDuration={540}
+                    animationEasing="ease-out"
                     dataKey="settled"
                     name={names.settled}
                     fill="#08786b"
                     maxBarSize={64}
                   />
                   <Bar
+                    isAnimationActive={motion}
+                    animationDuration={540}
+                    animationBegin={90}
+                    animationEasing="ease-out"
                     dataKey="refunded"
                     name={names.refunded}
                     fill="#ac6112"
@@ -146,7 +181,7 @@ export default function Analytics({
       <section className="ncPanel">
         <h2>{t("Top products by units", "المنتجات الأكثر مبيعًا بالوحدات")}</h2>
         {report.topProducts.map((p) => (
-          <p key={p.productId + p.currency}>
+          <p className="rankRow" key={p.productId + p.currency}>
             <a href={(ar ? "/ar" : "/en") + "/admin/products/" + p.productId}>
               {t("Product", "منتج")} #{p.productId}
             </a>{" "}

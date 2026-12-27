@@ -100,11 +100,23 @@ export function Access({ en, path }: { en: boolean; path: string }) {
   }
   return (
     <main className="wrap nc loginLayout">
-      <section className="accessArt">
-        <img src="/symbol-light.svg" width="114" alt="" />
-        <h2>{t.welcome}</h2>
-        <p>{t.loginIntro}</p>
-        <small>{t.lab}</small>
+      <section className="accessArt" data-step={mode}>
+        <img
+          src={
+            mode === "register"
+              ? "/workdesk.webp"
+              : mode === "login"
+                ? "/audio-cut.webp"
+                : "/collection-0.webp"
+          }
+          className="accessObject"
+          alt=""
+        />
+        <div className="accessVoice">
+          <h2>{t.welcome}</h2>
+          <p>{t.loginIntro}</p>
+          <small>{t.lab}</small>
+        </div>
       </section>
       <section className="accessForm">
         <div className="stamp">

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Bell,
   ChevronRight,
@@ -35,6 +35,17 @@ export function ReadState({
 }
 export function Dashboard({ path }: { path: string }) {
   const { base, data, t } = useShop();
+  useEffect(() => {
+    const tab = document.querySelector<HTMLElement>(
+      ".nc .tabs a[aria-current=page]",
+    );
+    const rail = tab?.parentElement;
+    if (!tab || !rail || rail.scrollWidth <= rail.clientWidth) return;
+    rail.scrollLeft +=
+      tab.getBoundingClientRect().left -
+      rail.getBoundingClientRect().left -
+      (rail.clientWidth - tab.clientWidth) / 2;
+  }, [path]);
   const links = [
     ["account", "overview", Home],
     ["account/profile", "profile", UserRound],
@@ -47,6 +58,13 @@ export function Dashboard({ path }: { path: string }) {
   return (
     <div className="deck">
       <aside className="tabs">
+        <div className="identity">
+          <b>{data?.user.username.slice(0, 1)}</b>
+          <span>
+            <bdi>{data?.user.username}</bdi>
+            <small>{t.customer}</small>
+          </span>
+        </div>
         {data?.administrator && (
           <a href={base + "/admin"}>
             {base === "/ar" ? "الإدارة" : "Administration"}
@@ -71,6 +89,23 @@ export function Dashboard({ path }: { path: string }) {
         ))}
       </aside>
       <section>
+        {path !== "account" && (
+          <div className="areaHeading">
+            {links
+              .filter(
+                ([url]) =>
+                  path === url ||
+                  (path.startsWith(url + "/") && url !== "account"),
+              )
+              .map(([url, title, Icon]) => (
+                <div key={url}>
+                  <Icon size={26} />
+                  <h2>{t[title]}</h2>
+                </div>
+              ))}
+            <a href={base + "/account"}>{t.overview} ↗</a>
+          </div>
+        )}
         {path === "account" ? (
           <Overview />
         ) : path === "account/profile" ? (
@@ -114,6 +149,7 @@ function Overview() {
   return (
     <>
       <section className="intro">
+        <img src="/audio-cut.webp" width="240" alt="" />
         <small>{t.customer}</small>
         <h2>
           {t.welcome}، <bdi>{data.user.username}</bdi>
@@ -123,8 +159,9 @@ function Overview() {
       <div className="tiles">
         {stats.map(([label, n, url]) => (
           <a className="tile" key={label} href={base + "/" + url}>
-            {t[label]}
+            <span>{t[label]}</span>
             <strong>{n}</strong>
+            <ChevronRight size={18} className="rtl:rotate-180" />
           </a>
         ))}
       </div>
@@ -144,6 +181,7 @@ function Profile() {
         {t.profile}
       </div>
       <form
+        className="profileFields"
         key={p.username}
         method="post"
         onSubmit={(event) => {
@@ -187,10 +225,10 @@ function Addresses() {
   const [current, select] = useState<Address>();
   return (
     <ReadState query={list}>
-      <div className="panelBox">
+      <div className="panelBox addressCards">
         {!list.data?.length && <p>{t.empty}</p>}
         {list.data?.map((a) => (
-          <div className="line" key={a.id}>
+          <div className="line addressRow" key={a.id}>
             <MapPin />
             <div>
               <b>{a.label}</b>
@@ -294,7 +332,10 @@ function Saved() {
     <div className="saved">
       {data.products.map((p: Item) => (
         <div key={p.id} className="panelBox">
-          <a href={base + "/product/" + (p.slug || p.id)}>
+          <a
+            className="savedObject"
+            href={base + "/product/" + (p.slug || p.id)}
+          >
             <img src={p.images[0]?.url || "/symbol.svg"} alt={p.name} />
             <h3 dir="auto">{p.name}</h3>
             <b>{money(p.price, p.currency)}</b>
@@ -319,7 +360,15 @@ function History({
   const query = alerts ? notifications : orders;
   return (
     <ReadState query={query}>
-      <div className="panelBox">
+      <div className="panelBox accountHistory">
+        <div className="historyCount">
+          <b>{alerts ? t.notifications : t.orders}</b>
+          <bdi>
+            {(query.data?.items.length || 0).toLocaleString(
+              en ? "en-EG" : "ar-EG",
+            )}
+          </bdi>
+        </div>
         {!query.data?.items.length && <p>{t.empty}</p>}
         {alerts
           ? notifications.data?.items.map((note) => (
@@ -375,15 +424,25 @@ function History({
 function OrderRow({ order }: { order: Order }) {
   const { base, money, t, en } = useShop();
   return (
-    <a className="line" href={base + "/account/orders/" + order.id}>
+    <a className="line historyLine" href={base + "/account/orders/" + order.id}>
       <Package />
       <div>
         <b>
           {t.order} #{order.id}
         </b>
-        <p>{order.orderItems[0]?.productName}</p>
+        <p dir="auto">{order.orderItems[0]?.productName}</p>
+        {order.trackingNumber && (
+          <small>
+            {t.tracking} · <bdi>{order.trackingNumber}</bdi>
+          </small>
+        )}
+        {order.orderItems.length > 1 && (
+          <small>+ {order.orderItems.length - 1}</small>
+        )}
       </div>
-      <span>{stateLabel(order.orderStatus, en)}</span>
+      <span className="status" data-state={order.orderStatus}>
+        {stateLabel(order.orderStatus, en)}
+      </span>
       <strong>{money(order.totalAmount, order.currency)}</strong>
       <ChevronRight className="rtl:rotate-180" size={16} />
     </a>

@@ -909,3 +909,1447 @@
     overflow-wrap: anywhere;
   }
 }
+
+.nc.loginLayout {
+  grid-template-columns: 1fr 1fr;
+  max-width: 1190px;
+  padding: 0;
+  box-shadow: none;
+  border: 1px solid #dbe5e9;
+  border-radius: 3px;
+}
+.nc .accessArt {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  min-height: 580px;
+  justify-content: end;
+  overflow: hidden;
+  padding: clamp(26px, 4vw, 65px);
+  background: radial-gradient(
+    circle at 65% 27%,
+    #189087,
+    #07333c 42%,
+    #081521 73%
+  );
+}
+.nc .accessArt:before {
+  content: none;
+}
+.nc .accessArt .accessObject {
+  position: absolute;
+  width: 90%;
+  height: 68%;
+  top: -3%;
+  inset-inline-end: -7%;
+  background: none;
+  padding: 0;
+  object-fit: contain;
+  rotate: 12deg;
+  z-index: -1;
+}
+.nc .accessArt .accessVoice {
+  margin-top: auto;
+}
+.accessVoice h2 {
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.35;
+}
+.nc .accessForm {
+  padding: clamp(22px, 5vw, 86px);
+  box-shadow: none;
+}
+.nc .accessForm h1 {
+  font-size: clamp(32px, 3.4vw, 50px);
+  margin-block: 14px;
+}
+.nc .accessForm .stamp {
+  border: 0;
+  background: none;
+  padding: 0;
+  letter-spacing: normal;
+}
+.nc .accessForm form {
+  gap: 22px;
+}
+.nc .accessForm input {
+  min-height: 52px;
+  border-radius: 4px;
+  background: #f8fafb;
+}
+.nc .accessForm button.action {
+  min-height: 52px;
+  background: #0c1726;
+  color: white;
+}
+.nc .accessForm button.action:focus-visible {
+  outline-color: #057966;
+}
+.nc .basket {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+.nc .basket[data-mode="page"] {
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+}
+.nc .bagLines,
+.nc .bagTotals {
+  min-width: 0;
+}
+.nc .bagHeading,
+.nc.drawer h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 21px;
+}
+.nc .bagHeading {
+  border-bottom: 2px solid #091927;
+  padding-block: 12px;
+}
+.nc .bagHeading span {
+  font-weight: 800;
+  color: #08635e;
+}
+.nc .bagLines .line {
+  padding-block: 20px;
+  display: grid;
+  grid-template-columns: clamp(90px, 9vw, 130px) minmax(0, 1fr) max-content;
+  position: relative;
+}
+.nc .bagLines .line img {
+  aspect-ratio: 1;
+  background: #f2f5f6;
+  width: 100%;
+  border-radius: 0;
+  padding: 6px;
+}
+.nc .bagLines .line strong {
+  color: #0c1726;
+}
+.nc .bagLines .line input {
+  min-height: 44px;
+}
+.nc .bagLines .line form button {
+  align-items: center;
+  justify-content: center;
+}
+.nc .bagTotals {
+  background: #f0f5f6;
+  padding: clamp(16px, 2.3vw, 32px);
+  border-block-start: 4px solid #0c1726;
+}
+.nc .bagTotals .bar {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  margin-block: 18px;
+}
+.nc .bagTotals .bar a {
+  justify-content: center;
+}
+.nc .bagTotals > a {
+  display: block;
+  text-align: center;
+}
+.nc .bagTotals h2 {
+  font-size: 23px;
+  margin-block: 0 15px;
+}
+.nc.drawer .bagTotals,
+.nc .basket[data-mode="review"] .bagTotals {
+  border: 0;
+  padding: 18px;
+}
+.nc .basket[data-mode="review"] .bagHeading,
+.nc .basket[data-mode="review"] .bagTotals h2,
+.nc.drawer .bagHeading {
+  display: none;
+}
+.nc .basket:not([data-mode="page"]) .line {
+  grid-template-columns: 68px 1fr;
+  gap: 10px;
+}
+.nc .basket:not([data-mode="page"]) .line strong {
+  grid-column: 2;
+}
+.nc.drawer[open] {
+  padding: 26px;
+  width: min(100vw, 525px);
+  max-width: 100%;
+  border-radius: 0;
+}
+.nc.drawer > h2 {
+  padding-block: 10px 18px;
+  border-bottom: 1px solid #d3dce1;
+}
+.nc .checkoutGrid .orderVisual {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #0c1726;
+  color: #fff;
+  padding: 18px 22px;
+}
+.orderVisual img {
+  width: 76px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: white;
+}
+.orderVisual div {
+  display: grid;
+  gap: 4px;
+}
+.orderVisual strong {
+  font-size: 24px;
+  color: #7bffea;
+}
+.nc .orderVisual a {
+  margin-inline-start: auto;
+  color: white;
+}
+.nc .steps {
+  display: flex;
+  gap: 12px;
+  background: none;
+  justify-content: stretch;
+  padding: 0;
+}
+.nc .steps > * {
+  flex: 1;
+  border-block-start: 4px solid #cbd4d9;
+  padding: 14px 5px;
+  min-height: 44px;
+}
+.nc .steps [aria-current="step"] {
+  background: #e2f7f3;
+  border-block-start-color: #087264;
+  border-block-end: none;
+}
+.nc .checkoutGrid .choice:has(:checked) {
+  background: #e2f7f3;
+  outline: 2px solid #087264;
+}
+.nc .deck .tabs {
+  gap: 3px;
+  background: #f3f6f8;
+  border: none;
+  padding: 12px;
+  align-self: start;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #ced9de;
+  padding: 14px 10px 18px;
+  margin-bottom: 6px;
+}
+.identity > b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #0c1726;
+  color: #72f9dc;
+  font-size: 24px;
+}
+.identity span {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+.nc .deck .intro {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: 222px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 4px;
+  background: #081a24;
+  padding-inline-end: 32%;
+}
+.nc .intro > img {
+  position: absolute;
+  inset-inline-end: 1%;
+  top: 4%;
+  height: 95%;
+  width: 30%;
+  object-fit: contain;
+  z-index: -1;
+}
+.nc .intro :is(h2, p) {
+  overflow-wrap: anywhere;
+}
+.nc .deck .tile {
+  background: #e6f1f1;
+  border: none;
+  border-radius: 3px;
+  padding: 22px;
+  min-height: 125px;
+  align-items: start;
+  flex-direction: column;
+}
+.nc .deck .tile:nth-child(2) {
+  background: #f0f3f8;
+}
+.nc .deck .tile strong {
+  font-size: 36px;
+  line-height: 1.3;
+  color: #065a56;
+}
+.nc .deck .panelBox {
+  border: 1px solid #dfe7ea;
+  background: #fff;
+  box-shadow: none;
+  border-radius: 4px;
+}
+.nc .deck .historyLine {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 14px;
+  border-inline-start: 3px solid #08756b;
+}
+.nc .historyLine > div {
+  min-width: 0;
+}
+.nc .historyLine > svg:first-child {
+  box-sizing: content-box;
+  padding: 12px;
+  background: #edf1f4;
+  border-radius: 50%;
+}
+.nc .saved > .panelBox {
+  padding: 16px;
+}
+.nc .saved img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #f2f4f5;
+}
+@media (min-width: 960px) {
+  .nc .basket[data-mode="page"] .bagTotals {
+    position: sticky;
+    top: 24px;
+  }
+  .nc .deck .tabs {
+    position: sticky;
+    top: 18px;
+  }
+  .nc .checkoutGrid > div:last-child {
+    position: sticky;
+    top: 14px;
+  }
+}
+@media (max-width: 900px) {
+  .nc.loginLayout {
+    display: block;
+  }
+  .nc .accessArt {
+    min-height: 160px;
+    padding: 24px;
+    padding-inline-end: 36%;
+  }
+  .nc .accessArt .accessObject {
+    top: 5%;
+    inset-inline-end: 1%;
+    width: 34%;
+    height: 88%;
+  }
+  .nc .accessArt h2 {
+    font-size: 26px;
+  }
+  .nc .accessArt p {
+    display: none;
+  }
+  .nc .accessArt .accessVoice {
+    margin: 0;
+  }
+  .nc .basket[data-mode="page"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nc .bagLines .line {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+  .nc .bagLines .line strong {
+    grid-column: 2;
+  }
+  .nc .deck .intro {
+    padding: 22px;
+    padding-inline-end: 25%;
+  }
+  .nc .deck .intro h2 {
+    font-size: 23px;
+  }
+  .nc .deck .tabs {
+    display: flex;
+    overflow: auto;
+    flex-wrap: nowrap;
+    padding: 7px;
+  }
+  .nc .deck .tabs a {
+    white-space: nowrap;
+    flex: none;
+  }
+  .nc .identity {
+    display: none;
+  }
+  .nc .deck .historyLine {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+  .nc .deck .historyLine > svg:last-child {
+    display: none;
+  }
+  .nc .deck .historyLine strong {
+    grid-column: 2;
+  }
+  .nc .deck .historyLine span {
+    grid-column: 2;
+  }
+  .nc .checkoutGrid .orderVisual {
+    padding: 12px;
+    gap: 10px;
+  }
+  .orderVisual strong {
+    font-size: 19px;
+  }
+  .orderVisual img {
+    width: 54px;
+  }
+  .nc .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: 14px;
+    gap: 5px;
+  }
+  .nc .steps > * {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nc .accessObject,
+  .nc .intro img {
+    animation: floatIn 0.91s cubic-bezier(0.2, 0.78, 0.24, 1) backwards;
+  }
+  .nc .tabs a,
+  .nc .choice {
+    transition:
+      background 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .nc .deck .tile {
+    animation: tileLift 0.46s var(--ease) backwards;
+  }
+  .nc .deck .tile:nth-child(2) {
+    animation-delay: 65ms;
+  }
+  .nc .deck .tile:last-child {
+    animation-delay: 130ms;
+  }
+  @keyframes floatIn {
+    from {
+      transform: scale(1.2) rotate(-24deg);
+      clip-path: inset(0 0 88%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes tileLift {
+    from {
+      translate: 0 20px;
+      clip-path: inset(0 0 80%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+.nc .orderVisual small,
+.nc .checkoutGrid .orderVisual a {
+  color: white;
+}
+.nc .orderVisual strong {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.nc .intro p {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+.nc .deck .tile {
+  position: relative;
+}
+.nc .deck .tile svg {
+  position: absolute;
+  inset-inline-end: 15px;
+  bottom: 20px;
+}
+.nc .deck .tile:hover {
+  color: #093f3a;
+  background: #dcf6f1;
+}
+.nc .savedObject {
+  display: grid;
+  gap: 8px;
+  align-items: start;
+}
+.nc .saved .savedObject h3 {
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+.nc .bagHeading {
+  justify-content: space-between;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: #415867;
+}
+.nc .bagLines .bagImage {
+  display: block;
+  background: #f1f5f7;
+}
+.nc .bagLines .line img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+}
+.nc .deck .historyLine .status {
+  background: #eaf4f3;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #11534e;
+}
+.nc .identity small {
+  display: block;
+}
+.nc .tabs a[aria-current="page"] {
+  scroll-margin-inline: 16px;
+}
+.nc .accessArt .accessObject {
+  z-index: 0;
+  max-width: none;
+}
+.nc .accessArt .accessVoice {
+  position: relative;
+  z-index: 1;
+}
+.nc .accessArt:not([data-step="login"]) {
+  background: #0b2329;
+}
+.nc .accessArt:not([data-step="login"]) img.accessObject {
+  background: #f5f8fb;
+  rotate: 0deg;
+  inset-inline-end: 0;
+  width: 100%;
+  top: 0;
+  height: 59%;
+  padding: 7%;
+  object-fit: contain;
+}
+.nc .accessArt:not([data-step="login"]) .accessVoice {
+  margin-block-start: auto;
+  padding-block-start: 16px;
+}
+.nc .accessArt[data-step="login"] .accessObject {
+  top: 0;
+  height: 63%;
+  inset-inline-end: 1%;
+  width: 98%;
+}
+.nc .intro > img {
+  inset-inline-end: 2%;
+  max-width: 27%;
+  height: 85%;
+  top: 8%;
+}
+.nc .deck .intro p {
+  width: fit-content;
+}
+.nc .basket .bagTotals .bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.nc .basket .bagTotals .bar .action {
+  grid-row: 1;
+  width: 100%;
+  justify-content: center;
+  min-height: 52px;
+}
+.nc .basket .bagTotals .bar > button {
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .nc .accessArt .accessVoice {
+    align-self: start;
+    max-width: 100%;
+    margin: 0;
+  }
+  .nc .accessArt .accessObject,
+  .nc .accessArt[data-step="login"] .accessObject,
+  .nc .accessArt:not([data-step="login"]) img.accessObject {
+    display: block;
+    inset-inline: auto 2%;
+    width: 32%;
+    top: 6%;
+    height: 88%;
+    padding: 0;
+    background: none;
+  }
+  .nc .accessArt:not([data-step="login"]) img.accessObject {
+    background: #f1f5fa;
+    height: 120%;
+    top: -10%;
+    inset-inline-end: 0;
+    mask-image: linear-gradient(90deg, transparent, #000 25%);
+  }
+  [dir="rtl"] .nc .accessArt:not([data-step="login"]) img.accessObject {
+    mask-image: linear-gradient(270deg, transparent, #000 25%);
+  }
+  .nc .accessArt .accessVoice small {
+    color: #8bfbe9;
+    margin: 0;
+  }
+  .nc .deck .intro {
+    padding: 20px;
+    padding-inline-end: 30%;
+    min-height: 155px;
+  }
+  .nc .deck .intro p {
+    font-size: 14px;
+  }
+  .nc .deck .intro > img {
+    inset-inline-end: 0;
+    top: 0;
+    width: 26%;
+    height: 95%;
+  }
+  .nc .basket[data-mode] .line {
+    gap: 12px;
+  }
+  .nc .bagLines .line form {
+    gap: 6px;
+  }
+  .nc .deck .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .nc .deck .tile {
+    padding: 14px 8px;
+    min-height: 115px;
+    font-size: 13px;
+    gap: 9px;
+  }
+  .nc .deck .tile svg {
+    display: none;
+  }
+  .nc .deck .tile strong {
+    font-size: 27px;
+  }
+  .nc .identity {
+    display: none;
+  }
+  .nc .deck .tabs {
+    scroll-snap-type: x proximity;
+    padding: 4px;
+    border-radius: 2px;
+  }
+  .nc .deck .tabs a {
+    padding: 12px 10px;
+  }
+  .nc .orderVisual small {
+    font-size: 13px;
+  }
+  .nc .orderVisual strong {
+    font-size: 18px;
+  }
+  .nc .orderVisual div {
+    min-width: 0;
+  }
+  .nc .orderVisual a {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .nc .customerArea h1 {
+    font-size: 28px;
+  }
+}
+
+.nc .unitsControl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: fit-content;
+  margin-top: 5px;
+  background: #f1f5f6;
+  direction: ltr;
+  color: #10333a;
+}
+.nc .basket .unitsControl input[type="number"] {
+  min-width: 46px;
+  max-width: 57px;
+  width: 3.2em;
+  text-align: center;
+  appearance: textfield;
+  padding: 8px 2px;
+  border-radius: 2px;
+}
+.nc .basket .unitsControl input::-webkit-inner-spin-button,
+.nc .unitsControl input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.nc .line form .unitsControl button {
+  width: 42px;
+  min-height: 46px;
+  background: transparent;
+  color: #0a2530;
+  padding: 4px;
+  border: none;
+  font-size: 22px;
+}
+.nc .line form .unitsControl button:hover {
+  background: #c6eee7;
+}
+.nc .basket .line .quantityEdit {
+  display: block;
+  flex: 0 0 auto;
+}
+.nc .bagLines .line form {
+  align-items: end;
+  gap: 10px;
+}
+.nc .line form > button:has(svg) {
+  background: #0c1726;
+  color: white;
+  min-height: 46px;
+  min-width: 43px;
+}
+.nc .bagLines .line {
+  gap: 16px;
+}
+.nc .basket:not([data-mode="page"]) .line .bagImage {
+  align-self: start;
+}
+.nc .basket:not([data-mode="page"]) .line .quantityEdit {
+  max-width: 100%;
+}
+.nc .drawer .bagTotals .bar > .action,
+.nc .basket .bagTotals .bar > .action {
+  background: #0a1c2a;
+  color: white;
+}
+.nc .basket .bagTotals .sum {
+  padding-block: 10px;
+}
+.nc .tabs a[aria-current="page"] {
+  font-weight: 800;
+}
+.areaHeading,
+.areaHeading > div,
+.historyCount {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.nc .areaHeading {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  background: #0e2233;
+  color: white;
+  padding: 18px 24px;
+}
+.nc .areaHeading a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: #a8fdef;
+  flex: none;
+}
+.areaHeading svg {
+  color: #67efda;
+}
+.nc .areaHeading h2 {
+  font-size: clamp(22px, 2vw, 34px);
+  margin: 0;
+}
+.historyCount {
+  padding: 4px 0 15px;
+  border-block-end: 1px solid #d1dadd;
+}
+.historyCount bdi {
+  font-weight: 800;
+  border-radius: 100%;
+  width: 33px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #e6edec;
+}
+.nc .historyLine .status[data-state="CANCELED"],
+.nc .historyLine .status[data-state="RETURNED"] {
+  color: #863209;
+  background: #f9e9dd;
+}
+.nc .historyLine .status[data-state="PROCESSING"] {
+  color: #674100;
+  background: #fff0cc;
+}
+.nc .addressCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+}
+.nc .addressCards .addressRow {
+  padding: 16px;
+  background: #f3f6f7;
+  border: none;
+}
+.nc .addressRow > div {
+  flex-basis: 75%;
+  min-width: 0;
+}
+.nc .addressRow button {
+  padding: 10px;
+  min-height: 44px;
+  background: white;
+}
+.nc .addressRow button:last-child {
+  color: #903119;
+}
+.nc .panelBox:has(#address-form) form {
+  max-width: 740px;
+}
+.nc .panelBox:has(.stamp) form {
+  max-width: 680px;
+}
+.nc .deck .saved .panelBox {
+  padding: 14px;
+  background: #f4f6f7;
+}
+.nc .saved .savedObject img {
+  mix-blend-mode: multiply;
+}
+.nc .deck .line button {
+  min-height: 44px;
+}
+.nc .orderVisual :is(small, a) {
+  color: white;
+}
+.nc .orderVisual strong {
+  font-variant-numeric: tabular-nums;
+}
+.nc .checkoutGrid > section > div:has(.basket) {
+  min-width: 0;
+}
+.nc .checkoutGrid .basket {
+  gap: 10px;
+}
+.nc .checkoutGrid .basket .line {
+  padding: 12px 0;
+}
+.nc .checkoutGrid .basket .line img {
+  min-height: 60px;
+}
+@media (max-width: 800px) {
+  .nc .areaHeading {
+    padding: 14px;
+    gap: 8px;
+  }
+  .nc .areaHeading h2 {
+    font-size: 19px;
+  }
+  .areaHeading > div {
+    gap: 6px;
+  }
+  .nc .areaHeading a {
+    font-size: 13px;
+  }
+  .nc .areaHeading svg {
+    width: 18px;
+  }
+  .nc .deck .intro > img {
+    height: 58%;
+    width: 26%;
+    top: 12%;
+    inset-inline-end: 1%;
+  }
+  .nc .deck .intro p {
+    font-size: 13px;
+    direction: ltr;
+    unicode-bidi: isolate;
+    max-width: 100%;
+  }
+  .nc .deck .intro h2 {
+    font-size: 22px;
+    line-height: 1.5;
+    margin-block: 6px;
+  }
+  .nc .accessArt .accessVoice {
+    width: 100%;
+  }
+  .nc .accessArt .accessObject {
+    z-index: 1;
+    pointer-events: none;
+  }
+  .nc .accessArt .accessVoice small {
+    max-width: 100%;
+    display: block;
+    font-size: 12px;
+  }
+  .nc .accessArt {
+    min-height: 146px;
+  }
+  .nc .bagLines .line form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .nc .bagLines .line form > button:last-child {
+    grid-column: 1/-1;
+    justify-self: start;
+    padding: 0;
+  }
+  .nc .basket .line .quantityEdit {
+    grid-column: 1;
+  }
+  .nc .line form .unitsControl button {
+    width: 36px;
+  }
+  .nc .line form .unitsControl input[type="number"] {
+    max-width: 43px;
+    min-width: 38px;
+  }
+  .nc .deck .saved .panelBox {
+    padding: 10px;
+  }
+  .nc .deck .saved h3 {
+    font-size: 16px;
+    min-height: 0;
+  }
+}
+@media (max-width: 460px) {
+  .nc.drawer[open] {
+    padding: 16px;
+  }
+  .nc .basket .bagLines .line {
+    gap: 8px;
+    grid-template-columns: 62px minmax(0, 1fr);
+  }
+  .nc .bagLines .line .bagImage {
+    margin-top: 4px;
+    align-self: start;
+  }
+  .nc .bagLines .line form > button:last-child {
+    margin-inline: 0;
+  }
+  .nc .bagLines .line form > button:has(svg) {
+    min-width: 40px;
+    width: 40px;
+    padding: 6px;
+  }
+  .nc .line .unitsControl input[type="number"] {
+    width: 38px;
+    min-width: 38px;
+  }
+  .nc .deck .intro {
+    padding: 20px;
+    padding-inline-end: 27%;
+  }
+  .nc .deck .intro p {
+    direction: ltr;
+  }
+  .nc .deck .panelBox {
+    padding: 16px;
+  }
+  .nc .deck .intro h2 bdi {
+    display: block;
+  }
+}
+.nc .basket .bagLines .line input[type="number"] {
+  height: 46px;
+  margin: 0;
+  border: 1px solid #c7d4de;
+}
+.nc.drawer .bagLines .line .unitsControl {
+  max-width: 100%;
+}
+.nc .basket .line .bagImage {
+  min-width: 0;
+}
+.nc .basket .line .bagImage img {
+  border: 0;
+}
+.nc .basket .line form .quantityEdit label {
+  display: block;
+  max-width: none;
+}
+.nc .line form button[type="button"]:not(.action) {
+  color: #0c1726;
+}
+.nc .deck .historyLine div p {
+  overflow-wrap: anywhere;
+}
+.nc .deck .tabs a:focus-visible {
+  outline-offset: -4px;
+}
+.nc .accessArt[data-step="register"] .accessObject {
+  object-fit: cover !important;
+  object-position: 78% center;
+  padding: 0 !important;
+}
+.nc .accessArt[data-step="register"] .accessVoice {
+  padding-block: 0;
+}
+.nc .checkoutGrid .orderVisual small {
+  color: #fff !important;
+  opacity: 1;
+}
+.nc .checkoutGrid .orderVisual a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.nc .checkoutGrid .orderVisual strong {
+  display: grid;
+  align-items: start;
+  font-size: clamp(18px, 1.8vw, 25px);
+}
+.nc .checkoutGrid .orderVisual div {
+  min-width: 0;
+}
+.nc .checkoutGrid .orderVisual strong bdi {
+  overflow-wrap: anywhere;
+  color: #9bf4df;
+}
+.nc .checkoutGrid .orderVisual strong bdi:only-child {
+  white-space: normal;
+}
+.nc .checkoutGrid .orderVisual + section {
+  min-width: 0;
+}
+.nc .checkoutGrid .choice {
+  min-height: 52px;
+}
+.nc .checkoutGrid .choice input[type="radio"] {
+  min-height: 24px;
+  accent-color: #065f5a;
+}
+.nc .deck .intro p {
+  font-family: Manrope, Cairo, sans-serif;
+}
+.nc .deck .areaHeading h2 {
+  line-height: 1.5;
+}
+.nc .deck .addressCards .addressRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.nc .deck .addressRow > div,
+.nc .deck .addressRow svg {
+  grid-column: 1/-1;
+}
+.nc .deck .areaHeading + section,
+.nc .deck .areaHeading + .panelBox {
+  margin-block-start: 0;
+}
+.nc .deck .intro:before {
+  content: "";
+  height: 460px;
+  aspect-ratio: 1;
+  position: absolute;
+  inset-inline-end: -85px;
+  top: -108px;
+  z-index: -2;
+  border-radius: 50%;
+  border: 1px solid #00f6ce44;
+  box-shadow:
+    0 0 0 48px #13f3d00c,
+    0 0 0 95px #13f3d009;
+}
+.nc .deck .saved .savedObject h3 {
+  overflow-wrap: anywhere;
+}
+.nc .saved > .panelBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.nc .saved .purchase {
+  margin-block-start: 15px;
+}
+@media (max-width: 760px) {
+  .nc .checkoutGrid .orderVisual {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+  .nc .checkoutGrid .orderVisual a {
+    font-size: 13px;
+    text-decoration: underline;
+  }
+  .nc .checkoutGrid .orderVisual strong {
+    font-size: 16px;
+  }
+  .nc .checkoutGrid .orderVisual img {
+    width: 50px;
+  }
+  .nc .checkoutGrid .panelBox {
+    padding: 16px;
+  }
+  .nc .deck .intro p {
+    font-size: 12px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .nc .deck .intro > img {
+    max-width: 25%;
+    inset-inline-end: 0;
+  }
+  .nc .deck .intro > h2 {
+    font-size: 21px;
+  }
+  .nc .accessArt .accessVoice small {
+    width: auto;
+  }
+  .nc .accessArt:not([data-step="login"]) img.accessObject {
+    mask-image: none;
+    padding: 0;
+    width: 30%;
+    height: 100%;
+    top: 0;
+  }
+  .nc .accessArt:not([data-step="login"]) .accessVoice {
+    margin-block: auto;
+  }
+  .nc .accessArt:not([data-step="login"]) .accessVoice small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 355px) {
+  .nc .basket .line form {
+    grid-template-columns: 1fr;
+  }
+  .nc .basket .line form > button:has(svg) {
+    width: 100%;
+  }
+  .nc .bagLines .line form .unitsControl button {
+    width: 32px;
+  }
+  .nc .intro h2 {
+    font-size: 20px;
+  }
+  .nc .deck .tile {
+    font-size: 12px;
+  }
+}
+
+.nc .orderIntro {
+  background: linear-gradient(117deg, #0e2335 55%, #074f51);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px 30px;
+  margin-block-start: 16px;
+}
+.nc .orderIntro h2 {
+  grid-column: 1;
+  white-space: normal;
+  margin: 0;
+}
+.nc .orderIntro p {
+  grid-column: 1/-1;
+  max-width: 100%;
+}
+.nc .orderIntro .pair {
+  margin-block: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nc .orderIntro .pair svg {
+  color: #68f8d0;
+}
+.nc .orderTracking {
+  position: relative;
+}
+.nc .orderTracking .timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+  border: none;
+  padding: 0;
+}
+.nc .orderTracking .timeline li {
+  padding-block-start: 19px;
+  position: relative;
+  border-block-start: 3px solid #087565;
+  overflow-wrap: anywhere;
+}
+.nc .orderTracking .timeline li:before {
+  content: "";
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-start: 0;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: #087565;
+}
+.nc .orderTracking .timeline li:last-child {
+  color: #075b50;
+}
+.nc .orderTracking .timeline li:first-child {
+  font-weight: 800;
+}
+.nc .orderPayment h2,
+.nc .orderBreakdown h2,
+.nc .orderTracking h2 {
+  margin-block-start: 0;
+}
+.nc .orderBreakdown .sum {
+  gap: 22px;
+  padding-block: 18px;
+}
+.nc .orderBreakdown .sum:last-of-type {
+  font-size: 20px;
+  background: #edf6f4;
+  padding: 18px;
+  margin-bottom: 24px;
+}
+.nc .orderBreakdown .sum small {
+  font-size: 14px;
+}
+.nc .orderPayment .status {
+  min-width: 90px;
+  text-align: center;
+}
+.nc .orderTracking .bar a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nc .basket .bagTotals .bar a.action {
+  width: 100%;
+  text-align: center;
+  display: flex;
+}
+.nc .accessArt:not([data-step="login"]) img.accessObject {
+  object-fit: contain;
+}
+.nc .areaHeading a:focus-visible {
+  outline-color: white;
+}
+.nc .intro a:focus-visible {
+  outline-color: white;
+}
+.nc .deck .tabs {
+  position: relative;
+}
+.nc .deck .tabs .identity {
+  align-items: center;
+}
+.nc .addressCards .addressRow div p {
+  overflow-wrap: anywhere;
+}
+.nc .identity span {
+  min-width: 0;
+}
+.nc .customerTools .purchase {
+  background: transparent;
+}
+.nc .deck .saved .panelBox .purchase button {
+  min-height: 44px;
+}
+.nc .tiles .tile strong {
+  font-variant-numeric: tabular-nums;
+}
+.nc .checkoutGrid:has(.orderVisual) .panelBox .stamp {
+  margin-bottom: 13px;
+}
+.nc .quantityEdit {
+  font-variant-numeric: tabular-nums;
+}
+.nc .basket .line form .unitsControl input[type="number"] {
+  min-height: 46px;
+}
+.nc .basket .line form .unitsControl button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .nc .steps > * {
+    line-height: 1.45;
+    padding: 12px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .nc .steps,
+  .nc .steps [aria-current="step"] {
+    overflow-wrap: anywhere;
+  }
+  .nc .orderTracking .timeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-inline-start: 7px;
+  }
+  .nc .orderTracking .timeline li {
+    border-block-start: none;
+    border-inline-start: 2px solid #077762;
+    padding: 0 16px 20px;
+  }
+  .nc .orderTracking .timeline li:before {
+    inset-inline-start: -7px;
+    top: 6px;
+  }
+  .nc .orderTracking .timeline li:last-child {
+    border-color: transparent;
+  }
+  .nc .orderIntro {
+    display: block;
+    padding: 20px;
+  }
+  .nc .orderIntro h2 {
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+  .nc .orderIntro p {
+    font-size: 13px;
+  }
+  .nc .deck .tabs {
+    scroll-padding-inline: 10%;
+  }
+  .nc .deck .tabs a {
+    min-height: 48px;
+  }
+  .nc .deck .tabs a:last-child {
+    margin-inline-end: 18px;
+  }
+  .nc .basket .line .unitsControl button {
+    width: 37px;
+  }
+  .nc .checkoutGrid .orderVisual div small {
+    display: block;
+    white-space: normal;
+  }
+  .nc .checkoutGrid .orderVisual div strong bdi {
+    font-size: 17px;
+  }
+  .nc .historyLine .status {
+    font-size: 14px;
+    justify-self: start;
+  }
+  .nc .intro h2 bdi {
+    unicode-bidi: isolate;
+  }
+  .nc .intro p[dir="ltr"] {
+    direction: ltr;
+  }
+  .nc .deck .intro > img {
+    height: 82%;
+  }
+  .nc .drawer .bagImage img {
+    max-width: 68px;
+  }
+}
+
+.nc .basket .bagLines .line form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.nc .basket .line form button[aria-label][title] {
+  min-height: 46px;
+  min-width: 44px;
+  margin-inline: 0;
+  display: grid;
+  place-content: center;
+  padding: 0;
+}
+.nc .checkoutGrid .orderVisual :is(small, a) {
+  color: white;
+}
+@media (max-width: 760px) {
+  .nc .basket .bagLines .line form {
+    display: grid;
+    grid-template-columns: max-content 44px;
+    justify-content: start;
+    gap: 6px;
+  }
+  .nc .basket .bagLines .line form button[type="button"]:last-child {
+    justify-self: start;
+    grid-column: 1/-1;
+    text-decoration: underline;
+  }
+  .nc .basket .line:has(form) .bagImage {
+    grid-row: 1;
+  }
+  .nc .basket .line:has(form) > div {
+    width: 100%;
+  }
+  .nc .basket .bagLines .line:has(form) > strong {
+    align-self: end;
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0;
+  }
+  .nc .basket .line .unitsControl button {
+    margin: 0;
+    min-width: 32px;
+  }
+  .nc .basket .line form > button[aria-label][title] {
+    margin-inline: 0;
+  }
+  .nc .bagLines .line:has(form) .bagImage {
+    max-width: 72px;
+  }
+}
+@media (max-width: 380px) {
+  .nc .basket .bagLines .line form {
+    grid-template-columns: minmax(0, 1fr) 40px;
+    width: min(100%, 190px);
+  }
+  .nc .basket .bagLines .line form button[aria-label][title] {
+    width: 40px;
+    min-width: 38px;
+  }
+  .nc .basket .bagLines .line form .unitsControl :is(input, button) {
+    max-width: 32px;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .nc .bagLines form .unitsControl input {
+    width: 36px;
+  }
+  .nc .basket .bagLines .line form .unitsControl button {
+    width: 32px;
+  }
+  .nc.drawer[open] .bagLines .line {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+}

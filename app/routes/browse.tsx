@@ -200,18 +200,34 @@ function Hero({ store: d }: { store: Store }) {
     ) ?? (d.demo ? d.categories[slide ? 3 : 2] : undefined);
   const Arrow = d.en ? ArrowRight : ChevronLeft;
   return (
-    <section className="hero" aria-roledescription={d.en ? "carousel" : "عارض"}>
+    <section
+      className="hero cinema"
+      data-scene={slide}
+      aria-roledescription={d.en ? "carousel" : "عارض"}
+    >
       <img
         key={slide}
         alt=""
-        src={slide ? "/gaming.webp" : "/hero.webp"}
+        className="cinemaObject"
+        src={slide ? "/gaming.webp" : "/audio-cut.webp"}
         fetchPriority="high"
       />
+      <figure aria-hidden="true" className="signalRing">
+        <i />
+        <i />
+        <i />
+      </figure>
       <div key={slide + "-copy"} aria-live="polite">
         <small>
           <i /> NileCircuit {t[slide ? 11 : 12]}
         </small>
-        <h1>{t[slide ? 40 : 7]}</h1>
+        <h1>
+          {t[slide ? 40 : 7].split(" ").map((word, i) => (
+            <span key={i} style={{ animationDelay: i * 65 + "ms" }}>
+              {word}{" "}
+            </span>
+          ))}
+        </h1>
         <p>{t[slide ? 41 : 8]}</p>
         <a
           className="action"
@@ -278,6 +294,10 @@ export default function Browse() {
     showSuggestions(false);
     setTerm("");
   }, [path, d.query]);
+  const computers =
+    categories.find((group) =>
+      /laptop|computers|حاسوب|حواسيب/i.test(group.name),
+    ) ?? (d.demo ? categories[1] : undefined);
   const gaming = categories.find((group) => /gaming|ألعاب/i.test(group.name));
   const seen = new Set<number>();
   const mixed = items.filter((item) => {
@@ -351,7 +371,25 @@ export default function Browse() {
             <img width="182" src={"/" + lang + ".svg"} alt={c.brand} />
           </a>
           <form
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                showSuggestions(false);
+            }}
             onKeyDown={(event) => {
+              if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+                const links = Array.from(
+                  event.currentTarget.querySelectorAll<HTMLAnchorElement>(
+                    ".searchPanel a",
+                  ),
+                );
+                if (!links.length) return;
+                event.preventDefault();
+                const active = links.findIndex((link) => link === event.target);
+                const next = active + (event.key === "ArrowDown" ? 1 : -1);
+                if (next < 0)
+                  event.currentTarget.querySelector("input")?.focus();
+                else links[next % links.length].focus();
+              }
               if (event.key === "Escape") {
                 showSuggestions(false);
                 event.currentTarget.querySelector("input")?.focus();
@@ -362,6 +400,10 @@ export default function Browse() {
           >
             <input
               name="term"
+              autoComplete="off"
+              aria-controls={
+                suggesting && term.trim() ? "searchPanel" : undefined
+              }
               maxLength={100}
               aria-label={t[3]}
               placeholder={t[3]}
@@ -374,7 +416,10 @@ export default function Browse() {
               }}
             />
             {suggesting && term.trim() && (
-              <div className="searchPanel">
+              <div className="searchPanel" id="searchPanel">
+                <strong>
+                  {en ? "Search the collection" : "ابحث في المجموعة"}
+                </strong>
                 {items
                   .filter((item) =>
                     item.name
@@ -394,6 +439,12 @@ export default function Browse() {
                         alt=""
                       />
                       <bdi>{item.name}</bdi>
+                      <span>
+                        {new Intl.NumberFormat(lang + "-EG", {
+                          style: "currency",
+                          currency: item.currency,
+                        }).format(item.price)}
+                      </span>
                     </a>
                   ))}
                 <a
@@ -472,7 +523,21 @@ export default function Browse() {
               {categoryLinks.length ? categoryLinks : c.empty}
             </div>
             {[t[5], d.demo ? t[4] : t[48]].map((label, i) => (
-              <section key={label}>
+              <section className="shelf" key={label}>
+                {i === 1 && (
+                  <a
+                    className="soundStory"
+                    href={base + "/categories/" + gaming?.id}
+                    hidden={!gaming}
+                  >
+                    <img src="/gaming.webp" alt="" loading="lazy" />
+                    <div>
+                      <small>NILECIRCUIT / 02</small>
+                      <h2>{en ? "Into the game" : "في قلب اللعبة"}</h2>
+                      <span>{t[11]} ↗</span>
+                    </div>
+                  </a>
+                )}
                 <div className="row">
                   <h2>{label}</h2>
                   <a href={base + "/products"}>{t[10]} ↗</a>
@@ -480,18 +545,25 @@ export default function Browse() {
                 {items.length ? <Products d={d} rows={shelves[i]} /> : t[25]}
               </section>
             ))}
-            <a
-              className="soundStory"
-              href={base + "/categories/" + gaming?.id}
-              hidden={!gaming}
-            >
-              <img src="/gaming.webp" alt="" loading="lazy" />
-              <div>
-                <small>NILECIRCUIT / 02</small>
-                <h2>{en ? "Into the game" : "في قلب اللعبة"}</h2>
-                <span>{t[11]} ↗</span>
-              </div>
-            </a>
+            {computers && (
+              <a
+                href={base + "/categories/" + computers.id}
+                className="workScene"
+              >
+                <img
+                  src="/workdesk.webp"
+                  width="1560"
+                  height="600"
+                  alt=""
+                  loading="lazy"
+                />
+                <div>
+                  <small>{categoryLabel(computers.name, en)}</small>
+                  <h2>{en ? "A desk of your own" : "مكتب على ذوقك"}</h2>
+                  <span>{t[6]} ↗</span>
+                </div>
+              </a>
+            )}
             <div className="collections">{collections}</div>
             <a className="editor" href={base + "/guides"}>
               <BookOpen />
@@ -531,30 +603,65 @@ export default function Browse() {
                         currency: p.currency,
                       }).format(p.price)}
                     </strong>
-                    <p>{p.description}</p>
-                    <p>
-                      {t[37]} · {p.sku || p.id}
+                    <p className="specLead">{p.description}</p>
+                    <dl className="specGrid">
+                      <div>
+                        <dt>{t[2]}</dt>
+                        <dd>{categoryLabel(p.category.name, en)}</dd>
+                      </div>
+                      <div>
+                        <dt>{t[37]}</dt>
+                        <dd dir="ltr">{p.sku || p.id}</dd>
+                      </div>
+                    </dl>
+
+                    <p className="stockLine" data-stock={p.isAvailable}>
+                      {p.isAvailable ? t[36] + " · " + p.stock : t[21]}
                     </p>
-                    <p>{p.isAvailable ? t[36] + " · " + p.stock : t[21]}</p>
                     {p.isAvailable && p.stock > 0 && (
-                      <label>
-                        {t[22]}{" "}
-                        <input
-                          type="number"
-                          min="1"
-                          max={p.stock}
-                          required
-                          defaultValue={Math.max(
-                            1,
-                            Math.min(
-                              p.stock,
-                              Number(
-                                new URLSearchParams(d.query).get("quantity"),
-                              ) || 1,
-                            ),
-                          )}
-                        />
-                      </label>
+                      <div className="itemUnits">
+                        <label htmlFor="itemNumber">{t[22]}</label>
+                        <div dir="ltr">
+                          <button
+                            type="button"
+                            aria-label={t[22] + " −"}
+                            onClick={(event) =>
+                              event.currentTarget.parentElement
+                                ?.querySelector("input")
+                                ?.stepDown()
+                            }
+                          >
+                            −
+                          </button>
+                          <input
+                            id="itemNumber"
+                            type="number"
+                            min="1"
+                            max={p.stock}
+                            required
+                            defaultValue={Math.max(
+                              1,
+                              Math.min(
+                                p.stock,
+                                Number(
+                                  new URLSearchParams(d.query).get("quantity"),
+                                ) || 1,
+                              ),
+                            )}
+                          />
+                          <button
+                            type="button"
+                            aria-label={t[22] + " +"}
+                            onClick={(event) =>
+                              event.currentTarget.parentElement
+                                ?.querySelector("input")
+                                ?.stepUp()
+                            }
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
                     )}
                     <Buy item={p} detail />
                   </section>
@@ -568,7 +675,41 @@ export default function Browse() {
               </>
             ) : (
               <>
-                <h1>{d.title}</h1>
+                {d.info ? (
+                  <h1>{d.title}</h1>
+                ) : (
+                  <div
+                    className="collectionTitle"
+                    data-search={Boolean(d.term)}
+                  >
+                    <div>
+                      <small>
+                        {en ? "NileCircuit / Catalog" : "نايل سيركت / الكتالوج"}
+                      </small>
+                      <h1>{d.title}</h1>
+                      {d.term && <a href={base + "/products"}>{t[44]} ×</a>}
+                    </div>
+                    {d.term && items.length ? (
+                      <div className="matchArt" aria-hidden="true">
+                        {items.slice(0, 3).map((row) => (
+                          <img
+                            key={row.id}
+                            src={row.images[0]?.url || "/symbol.svg"}
+                            alt=""
+                          />
+                        ))}
+                      </div>
+                    ) : d.current ? (
+                      categoryArt(d.current.name, -1)
+                    ) : (
+                      <img
+                        className="catalogStudio"
+                        alt=""
+                        src="/workdesk.webp"
+                      />
+                    )}
+                  </div>
+                )}
                 {d.info ? (
                   <article className="prose">
                     {d.info[2 + Number(en)]}

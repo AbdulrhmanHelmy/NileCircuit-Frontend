@@ -571,3 +571,1059 @@
     min-width: 100px;
   }
 }
+
+.ncAdmin {
+  background: #f3f5f7;
+  color: #172533;
+  --teal: #075f56;
+  --line: #dbe1e6;
+}
+.ncAdmin .ncWork {
+  min-width: 0;
+}
+.ncAdmin .ncWork main {
+  padding: 24px clamp(16px, 3.5vw, 64px) 64px;
+  min-width: 0;
+}
+.ncAdmin .ncWork > header {
+  box-shadow: none;
+  height: 60px;
+  border-bottom: 1px solid #d6dee2;
+}
+.ncAdmin .ncContext {
+  display: flex;
+  gap: 10px;
+  color: #4b5f6a;
+  align-items: center;
+  font-size: 13px;
+  margin: 6px 0 12px;
+}
+.ncAdmin .ncContext svg {
+  color: #0b685f;
+}
+.ncAdmin main > .ncLine:first-of-type,
+.ncAdmin .ncContext + .ncLine {
+  margin-block: 0 22px;
+}
+.ncAdmin .ncPrimary {
+  border-radius: 6px;
+  min-height: 42px;
+}
+.ncAdmin .ncPanel {
+  box-shadow: 0 2px 2px #14213a06;
+  border-radius: 10px;
+}
+.ncAdmin .ncPanel h2 {
+  font-size: 18px;
+}
+.ncAdmin .ncAlerts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ncAdmin .ncAlerts > section,
+.ncAdmin .ncAlerts > .ncJump {
+  grid-column: 1/-1;
+}
+.ncAdmin .ncAlerts > .ncJump {
+  background: #10333a;
+  color: white;
+  padding: 24px;
+  border-radius: 9px;
+  border: none;
+}
+.ncJump > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+.ncAdmin .ncJump a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px;
+  min-height: 60px;
+  border-radius: 5px;
+  background: #1e454b;
+  color: #fff;
+  border: 1px solid #416064;
+}
+.ncAdmin .ncJump a > svg:first-child {
+  color: #56f2d7;
+}
+.ncAdmin .ncJump a > svg:last-child {
+  margin-inline-start: auto;
+}
+.ncAdmin .ncAlerts > a {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: start;
+  justify-content: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #d9e2e6;
+  padding: 22px;
+  border-radius: 8px;
+}
+.ncAdmin .ncAlerts > a strong {
+  font-size: 42px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: #152131;
+}
+.ncAdmin .ncAlerts > a::after {
+  content: "↗";
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 14px;
+  font-size: 20px;
+}
+.ncAdmin .ncAlerts > section:not(.ncJump) > div {
+  display: grid;
+  gap: 0;
+}
+.ncAdmin .ncAlerts > section:not(.ncJump) > div a {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.ncAdmin .ncFilters {
+  background: white;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  gap: 14px;
+  align-items: end;
+}
+.ncAdmin .ncFilters input[type="search"] {
+  flex: 1;
+}
+.ncAdmin .ncRecords {
+  padding: 0;
+  overflow: hidden;
+}
+.ncAdmin .ncRecords > .ncFilters {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+.ncRecordTools {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ncRecordTools b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.ncRecordTools span {
+  color: #425462;
+}
+.ncAdmin .ncRecordTools button[aria-pressed="true"] {
+  background: #0c1726;
+  color: white;
+}
+.ncAdmin .ncSearch {
+  margin: 0 20px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.ncAdmin .ncSearch input {
+  flex: 1;
+  min-width: 0;
+}
+.ncRecords > .ncLine,
+.ncRecords > p,
+.ncRecords > h2 {
+  padding: 18px 20px;
+  margin: 0;
+}
+.ncAdmin .ncTable {
+  border-radius: 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+  max-height: 65dvh;
+}
+.ncAdmin .ncTable table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.ncAdmin .ncTable .ncSort {
+  background: transparent;
+  min-height: 40px;
+  padding: 6px 0;
+  border: 0;
+  font-size: inherit;
+  font-weight: 800;
+  color: inherit;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+}
+.ncAdmin .ncSort:hover,
+.ncAdmin th[aria-sort] .ncSort {
+  color: #067768;
+  text-decoration: underline;
+}
+.ncAdmin .ncTable th {
+  padding-block: 2px;
+  font-size: 13px;
+}
+.ncAdmin .ncTable td {
+  padding: 14px;
+  vertical-align: middle;
+}
+.ncAdmin .ncRecords[data-density="small"] td {
+  padding-block: 6px;
+}
+.ncAdmin .ncTable td[data-field="name"] {
+  font-weight: 800;
+  min-width: 160px;
+}
+.ncAdmin .ncTable td[data-field="sku"],
+.ncAdmin .ncTable td[data-field="id"] {
+  color: #475d6f;
+  white-space: nowrap;
+  font:
+    600 13px ui-monospace,
+    monospace;
+}
+.ncAdmin .ncTable td:is([data-field="price"], [data-field="totalAmount"]) {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ncAdmin .ncTable td:last-child:has(a) {
+  white-space: nowrap;
+}
+.ncAdmin .ncTable td:last-child a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #c4d4d7;
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: white;
+}
+.stockCell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.stockCell span {
+  order: -1;
+  width: 7px;
+  height: 7px;
+  background: #087969;
+  border-radius: 50%;
+}
+.stockCell span[data-low="true"] {
+  background: #b84216;
+}
+.ncAdmin .fieldBanner {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 0 18px;
+  font-size: 20px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 800;
+}
+.fieldBanner strong {
+  margin-inline-start: auto;
+  font-size: 14px;
+  color: #087368;
+}
+.ncAdmin .ncEdit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+.ncEdit > label:has(textarea),
+.ncEdit > p,
+.ncEdit > fieldset,
+.ncEdit > .ncLine {
+  grid-column: 1/-1;
+}
+.ncAdmin .ncEdit > .ncLine {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-block-start: 1px solid var(--line);
+  padding: 14px 0;
+  z-index: 1;
+}
+.ncAdmin .ncEdit input {
+  width: 100%;
+  min-width: 0;
+}
+.ncAdmin .ncEdit input[type="checkbox"] {
+  width: 20px;
+}
+.ncAdmin .ncEdit label:has(input[type="checkbox"]) {
+  background: #f2f6f8;
+  padding: 14px;
+}
+.ncAdmin .ncDistribution {
+  display: grid;
+  grid-template-columns: minmax(160px, 30%) 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.ncCounter {
+  display: grid;
+  gap: 12px;
+  border-inline-end: 1px solid var(--line);
+  padding-block: 24px;
+}
+.ncCounter strong {
+  font-size: clamp(44px, 5vw, 86px);
+  color: #073f3b;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.ncCounter small {
+  font-size: 18px;
+  font-weight: 700;
+}
+.ncAdmin .rankRow {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 16px;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1100px) {
+  .ncJump > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ncAdmin .ncEdit {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .ncAdmin .ncWork main {
+    padding: 14px 12px 56px;
+  }
+  .ncAdmin .ncWork > header {
+    position: sticky;
+    top: 0;
+    height: auto;
+    padding: 10px;
+    min-height: 58px;
+  }
+  .ncAdmin .ncEdit,
+  .ncAdmin .ncDistribution {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ncCounter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ncAdmin .ncTable {
+    max-height: 66dvh;
+  }
+  .ncAdmin .ncTable table {
+    min-width: 590px;
+  }
+  .ncAdmin .ncJump a {
+    padding: 12px 9px;
+    min-height: 50px;
+  }
+  .ncJump a > svg:last-child {
+    display: none;
+  }
+  .ncAdmin .ncAlerts > .ncJump,
+  .ncAdmin .ncAlerts > a {
+    padding: 14px;
+  }
+  .ncAdmin .ncAlerts > a strong {
+    font-size: 32px;
+  }
+  .ncAdmin .ncAlerts {
+    gap: 8px;
+  }
+  .ncAdmin .ncRecordTools {
+    padding: 12px;
+  }
+  .ncAdmin .ncSearch {
+    margin: 0 12px 12px;
+    flex-wrap: wrap;
+  }
+  .ncAdmin .ncSearch input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .ncAdmin .ncFilters {
+    padding: 12px;
+    flex-wrap: wrap;
+  }
+  .ncAdmin .ncFilters input[type="search"] {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ncAdmin .ncJump a {
+    transition:
+      background 0.18s,
+      transform 0.18s;
+  }
+  .ncAdmin .ncJump a:hover {
+    background: #195e5c;
+    transform: translateY(-3px);
+  }
+  .ncAdmin .ncPanel .ncBar progress {
+    animation: measure 0.56s ease-out backwards;
+  }
+  .ncAdmin .ncBar:nth-of-type(2) progress {
+    animation-delay: 70ms;
+  }
+  .ncAdmin .ncBar:nth-of-type(3) progress {
+    animation-delay: 130ms;
+  }
+  .ncAdmin main[data-workspace] > .ncPanel {
+    animation: panelSlide 0.29s ease-out;
+  }
+  @keyframes panelSlide {
+    from {
+      clip-path: inset(0 0 26%);
+      translate: 0 7px;
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+.ncAdmin .layoutSwitch,
+.ncAdmin .mobileSort {
+  display: none;
+}
+.ncAdmin .ncCounter,
+.ncAdmin .ncAlerts {
+  min-width: 0;
+}
+.ncAdmin .ncJump > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.ncAdmin .ncAlerts .ncJump h2 {
+  color: white;
+  font-size: 22px;
+}
+.ncSectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.ncAdmin .ncPerson {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 15px;
+  align-items: center;
+}
+.ncAdmin .ncPerson > button {
+  grid-column: 2;
+  justify-self: start;
+}
+.ncAvatar {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  background: #12283b;
+  color: #7ef7de;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 30px;
+  place-items: center;
+}
+.ncAdmin .ncInvoice > div:has(> dl) {
+  background: #f5f8f8;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.ncAdmin .ncInvoice h2 {
+  border-block-start: 1px solid var(--line);
+  padding-block: 18px 4px;
+  margin-top: 26px;
+}
+.ncAdmin .ncMedia > div:has(img) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  margin: 16px;
+  gap: 12px;
+  background: #eef3f6;
+  padding: 10px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin-inline-start: 0;
+}
+.ncAdmin .ncMedia > div img {
+  mix-blend-mode: multiply;
+}
+.ncAdmin .ncTable .ncProduct {
+  gap: 12px;
+}
+.ncAdmin .ncEdit label:has(textarea) {
+  grid-column: 1/-1;
+}
+.ncAdmin .ncFilters.dateBand {
+  display: flex;
+  align-items: end;
+}
+.ncAdmin .ncFilters.dateBand label {
+  flex: 1;
+}
+.ncAdmin .ncBar {
+  margin-block: 15px;
+}
+.ncAdmin .ncDistribution > div:last-child {
+  min-width: 0;
+}
+.ncAdmin .ncStatus[data-value="true"] {
+  color: #075349;
+  background: #e0f7f2;
+}
+.ncAdmin .ncStatus[data-value="false"] {
+  color: #813713;
+  background: #f9ebdf;
+}
+.ncAdmin .ncTable .ncSort {
+  box-shadow: none;
+}
+.ncAdmin .ncTable tr:focus-within {
+  background: #d7f5ec;
+}
+.ncAdmin .ncRecords .ncTable td {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1060px) {
+  .ncAdmin .ncJump > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .ncAdmin .layoutSwitch {
+    display: inline-flex;
+  }
+  .ncAdmin .ncRecordTools > div {
+    width: 100%;
+  }
+  .ncAdmin .ncRecordTools {
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: 8px;
+  }
+  .ncAdmin .ncRecordTools button {
+    flex: 1;
+    min-height: 44px;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .densitySwitch {
+    display: none;
+  }
+  .ncAdmin .mobileSort {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ncAdmin .mobileSort select {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+  .ncAdmin .mobileSort button {
+    font-size: 20px;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable {
+    max-height: none;
+    overflow: visible;
+    background: #f3f5f7;
+    outline-offset: -3px;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] :is(table, tbody, tr) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable thead {
+    display: none;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable tr {
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    background: white;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] td {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 7px 0;
+    max-width: 100%;
+    width: auto;
+    min-width: 0;
+    border: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] td:before {
+    content: attr(data-label);
+    color: #526374;
+    font:
+      600 13px/1.6 Manrope,
+      Cairo,
+      sans-serif;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] td[data-field="id"] {
+    border-bottom: 1px solid var(--line);
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] td:last-child:has(a, button) {
+    display: flex;
+    padding: 8px 0;
+    justify-content: end;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] td:last-child:has(a, button):before,
+  .ncAdmin .ncRecords[data-layout="cards"] td:empty {
+    display: none;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] td:last-child a {
+    min-height: 44px;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] td > span {
+    justify-self: start;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .ncAdmin .ncPerson {
+    display: block;
+  }
+  .ncAdmin .ncTable td[data-field="name"] {
+    white-space: normal;
+    min-width: 0;
+  }
+}
+
+.stockPresets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ncAdmin .stockPresets a {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.ncAdmin .stockPresets a[aria-current] {
+  color: #fff;
+  background: #074c49;
+}
+.ncAdmin .editOverview,
+.ncAdmin .orderTitle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 18px;
+  background: #f1f6f7;
+  grid-column: 1/-1;
+  align-items: center;
+}
+.ncAdmin .editOverview > div,
+.ncAdmin .orderTitle > div {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+}
+.ncAdmin .editOverview small,
+.ncAdmin .orderTitle small {
+  color: #465762;
+  font-size: 13px;
+}
+.ncAdmin .editOverview a {
+  justify-self: end;
+}
+.ncAdmin .ncInvoice > .orderTitle {
+  margin-block-end: 20px;
+  background: #0b1f31;
+  color: white;
+}
+.ncAdmin .ncInvoice .orderTitle small {
+  color: #dceced;
+}
+.ncAdmin .ncInvoice dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(172px, 100%), 1fr));
+  gap: 14px;
+}
+.ncAdmin .ncInvoice dl > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ncAdmin .ncInvoice .ncSectionHeading {
+  display: flex;
+  align-items: center;
+  padding: 8px 0 18px;
+  gap: 12px;
+}
+.ncAdmin .ncInvoice .ncSectionHeading span {
+  margin-inline-start: auto;
+}
+.ncAdmin .ncInvoice h2 {
+  font-size: 21px;
+}
+.ncAdmin .ncInvoice .orderTitle .ncStatus {
+  color: #78f6de;
+}
+.ncAdmin .ncTable th button {
+  color: #284050;
+}
+.ncAdmin .ncRecordTools .layoutSwitch {
+  min-height: 44px;
+}
+.ncAdmin .ncTable tbody tr:focus-within {
+  box-shadow: inset 0 0 0 2px #087565;
+}
+.ncAdmin [data-workspace="inventory"] .ncFilters {
+  align-items: end;
+  justify-content: start;
+}
+.ncAdmin [data-workspace="inventory"] .ncFilters .stockPresets {
+  margin-inline-end: auto;
+}
+.ncAdmin .ncFieldFilters:focus-within {
+  outline: 2px solid #b3e5db;
+}
+@media (max-width: 760px) {
+  .ncAdmin .ncInvoice > .orderTitle,
+  .ncAdmin .editOverview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ncAdmin .ncInvoice > .orderTitle > div:last-child,
+  .ncAdmin .editOverview a {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+  .ncAdmin .ncWork .ncFilters.dateBand {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .ncAdmin .ncFilters.dateBand :is(label, input) {
+    min-width: 0;
+    width: 100%;
+  }
+  .ncAdmin .dateBand button {
+    grid-column: 1/-1;
+  }
+  .ncAdmin .ncEdit .fieldBanner {
+    line-height: 1.5;
+    flex-wrap: wrap;
+  }
+  .ncAdmin .ncRecords .ncTable .ncStatus {
+    white-space: normal;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable td:before {
+    content: attr(data-label);
+    font-family: Manrope, Cairo, sans-serif;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable td {
+    overflow-wrap: anywhere;
+    text-align: start;
+    line-height: 1.65;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable td .ncProduct {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .ncAdmin .ncFilters.inventoryFilters {
+    align-items: end;
+    gap: 8px;
+  }
+  .ncAdmin .stockPresets {
+    width: 100%;
+  }
+  .ncAdmin .stockPresets a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .ncAdmin .ncAlerts .ncJump > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ncAdmin .ncJump a {
+    width: auto;
+  }
+  .ncAdmin .ncAlerts .ncJump h2 {
+    margin: 0;
+  }
+  .ncAdmin main .ncTable {
+    scroll-padding-block-start: 46px;
+  }
+}
+.ncAdmin .ncJump > div,
+.ncAdmin .ncJump .ncLinks {
+  width: 100%;
+}
+.ncAdmin .ncJump div a {
+  justify-content: start;
+}
+.ncAdmin .ncJump h2 {
+  margin-bottom: 16px;
+}
+.ncAdmin .ncFilters label input[type="date"] {
+  max-width: 100%;
+}
+.ncAdmin .ncFilters.dateBand {
+  align-items: end;
+}
+.ncAdmin .ncDistribution {
+  grid-template-columns: minmax(140px, 28%) minmax(0, 1fr);
+}
+.ncAdmin .ncCounter {
+  padding-inline-end: 14px;
+}
+.ncAdmin .orderTitle,
+.ncAdmin .editOverview {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.ncAdmin .ncRecords .ncTable tr td:last-child button {
+  min-height: 42px;
+}
+.ncAdmin .ncRecords .ncTable td[data-field="email"] {
+  direction: ltr;
+  text-align: start;
+}
+.ncAdmin .ncTable th {
+  top: 0;
+  z-index: 2;
+  position: sticky;
+}
+.ncAdmin .ncRecords .ncTable:focus-visible {
+  outline: 3px solid #087a6a;
+  outline-offset: -3px;
+}
+.ncAdmin .ncPerson dl {
+  min-width: 0;
+}
+.ncAdmin .ncEdit .fieldBanner {
+  padding-bottom: 16px;
+  align-items: center;
+}
+.ncAdmin .ncEdit label:has(textarea) {
+  grid-column: 1/-1;
+}
+.ncAdmin .ncSectionHeading {
+  position: relative;
+  z-index: auto;
+  top: auto;
+  box-shadow: none;
+  height: auto;
+}
+.ncAdmin form.ncEdit:has(.editOverview) {
+  padding-block-start: 20px;
+}
+.ncAdmin .ncJump div > a {
+  flex: 1;
+}
+.ncAdmin .ncAlerts a :is(span, b) {
+  text-align: start;
+}
+@media (max-width: 760px) {
+  .ncAdmin .ncDistribution {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ncAdmin .ncWork [data-workspace] .ncRecordTools {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .ncAdmin .ncWork .ncFilters.dateBand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ncAdmin .ncWork .ncFilters.dateBand :is(label, input) {
+    min-width: 0;
+    width: 100%;
+  }
+  .ncAdmin .stockPresets a {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .ncAdmin .ncTable .ncProduct {
+    white-space: normal;
+    word-break: normal;
+  }
+  .ncAdmin .ncAlerts > section:not(.ncJump) > div a {
+    padding-inline: 6px;
+  }
+  .ncAdmin .ncTable td[data-field="email"] {
+    direction: inherit;
+    text-align: start;
+  }
+  .ncAdmin .ncTable [data-field="email"] bdi {
+    direction: ltr;
+  }
+}
+
+.ncAdmin .ncWork :is(.ncDate, .dateBand, .inventoryFilters) {
+  min-width: 0;
+}
+.ncAdmin .ncInvoice > .orderTitle :is(strong, b, small, bdi) {
+  color: inherit;
+}
+.ncAdmin .ncInvoice > .orderTitle small {
+  color: #d8f1f8;
+}
+.ncAdmin .ncInvoice .orderTitle .ncStatus {
+  color: #0b1f31;
+  background: #d9f2e9;
+}
+.ncAdmin .ncEdit .editOverview {
+  grid-column: 1/-1;
+}
+.ncAdmin .ncTable .ncSort:focus-visible {
+  outline: 3px solid #076b64;
+  outline-offset: -1px;
+}
+.ncAdmin .ncBar {
+  display: grid;
+  grid-template-columns: minmax(106px, 22%) minmax(30px, 1fr) auto 63px;
+  gap: 12px;
+}
+.ncAdmin .ncBar progress {
+  width: 100%;
+  min-width: 0;
+}
+.ncAdmin .ncBar small {
+  justify-self: end;
+  color: #465762;
+  font-variant-numeric: tabular-nums;
+}
+.ncAdmin .ncJump h2 {
+  line-height: 1.4;
+}
+.ncAdmin .ncDistribution .ncBar > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ncAdmin .ncTable td[data-field="isAvailable"] .ncStatus {
+  white-space: normal;
+}
+.ncAdmin .ncMedia img {
+  object-fit: contain;
+}
+.ncAdmin .ncRecords .ncTable tr:hover {
+  background: #eef7f5;
+}
+.ncAdmin .ncInvoice dl {
+  margin-block: 18px;
+}
+.ncAdmin .ncInvoice dl div {
+  grid-column: auto;
+}
+.ncAdmin .mobileSort select:focus-visible {
+  outline-offset: 0;
+}
+@media (max-width: 760px) {
+  .ncAdmin .ncBar {
+    grid-template-columns: minmax(80px, 37%) minmax(28px, 1fr) auto auto;
+    gap: 8px;
+  }
+  .ncAdmin .ncBar small {
+    font-size: 12px;
+  }
+  .ncAdmin .ncJump > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ncAdmin .ncAlerts a span {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .ncAdmin .ncInvoice .orderTitle > div {
+    font-size: 16px;
+  }
+  .ncAdmin .ncFilters:has(input[type="date"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ncAdmin .ncFilters:has(input[type="date"]) > label {
+    display: block;
+    min-width: 0;
+  }
+  .ncAdmin .ncFilters:has(input[type="date"]) input[type="date"] {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 6px;
+  }
+  .ncAdmin .ncFilters:has(input[type="date"]) button {
+    grid-column: 1/-1;
+  }
+  .ncAdmin .ncFilters .stockPresets {
+    flex-wrap: wrap;
+  }
+  .ncAdmin .ncFilters .stockPresets a {
+    white-space: normal;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable td:has(> a) {
+    text-align: start;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable td:before {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable td[data-field="email"] bdi {
+    direction: ltr;
+    display: inline-block;
+    text-align: start;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable td[data-field="stock"] b {
+    font-size: 18px;
+  }
+  .ncAdmin .ncRecords[data-layout="cards"] .ncTable td:not(:last-child) {
+    border-bottom: 1px solid #eaf0f4;
+  }
+  .ncAdmin main .ncRecords .ncTable td:has(a) {
+    min-width: 0;
+  }
+  .ncAdmin .ncWork main .ncRecords[data-layout="table"] .ncTable td {
+    padding: 10px 12px;
+    line-height: 1.4;
+  }
+  .ncAdmin .ncContext span {
+    color: #415464;
+  }
+}

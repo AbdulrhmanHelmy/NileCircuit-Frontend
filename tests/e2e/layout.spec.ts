@@ -43,8 +43,31 @@ test("search panel follows typed matches and dismisses with Escape", async ({
   const name = await page.locator(".itemName").first().innerText();
   await field.fill(name);
   const suggestion = page.locator(".searchPanel a").first();
-  await expect(suggestion).toHaveText(name);
+  await expect(suggestion.locator("bdi")).toHaveText(name);
   await field.press("Escape");
   await expect(page.locator(".searchPanel")).toHaveCount(0);
   await expect(field).toBeFocused();
+});
+test("detail quantity stepper and gallery respect reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en/product/nova-s9");
+  await page.waitForSelector("html[data-ready]");
+  const quantity = page.locator(".detail input[type=number]");
+  const steps = page.locator(".itemUnits button");
+  await steps.first().click();
+  await expect(quantity).toHaveValue("1");
+  await steps.last().click();
+  await expect(quantity).toHaveValue("2");
+  const hero = page.locator(".zoom img");
+  await page.locator(".zoom").focus();
+  const front = await hero.getAttribute("src");
+  await page.keyboard.press("ArrowRight");
+  await expect(hero).not.toHaveAttribute("src", front!);
+  await page.keyboard.press("ArrowLeft");
+  await expect(hero).toHaveAttribute("src", front!);
+  await expect
+    .poll(() => hero.evaluate((el) => el.getAnimations().length))
+    .toBe(0);
 });

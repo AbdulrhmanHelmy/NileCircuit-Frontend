@@ -9,9 +9,47 @@ import { copy } from "../i18n";
 export function Gallery({ item, t }: { item: Product; t: string[] }) {
   const [index, set] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
   const photos = item.images.filter((i) => i.url);
   return (
-    <section>
+    <section
+      className="imageStage"
+      onTouchStart={(event) => {
+        const finger = event.touches[0];
+        start.current =
+          event.touches.length === 1
+            ? { x: finger.clientX, y: finger.clientY }
+            : null;
+      }}
+      onTouchCancel={() => {
+        start.current = null;
+      }}
+      onTouchEnd={(event) => {
+        const from = start.current;
+        start.current = null;
+        if (!from || photos.length < 2) return;
+        const finger = event.changedTouches[0];
+        const dx = finger.clientX - from.x;
+        if (
+          Math.abs(dx) < 44 ||
+          Math.abs(dx) < Math.abs(finger.clientY - from.y) * 1.4
+        )
+          return;
+        const delta = dx < 0 !== (document.dir === "rtl") ? 1 : -1;
+        set((i) => (i + delta + photos.length) % photos.length);
+      }}
+      onKeyDown={(event) => {
+        if (
+          photos.length > 1 &&
+          ["ArrowRight", "ArrowLeft"].includes(event.key)
+        ) {
+          event.preventDefault();
+          const delta =
+            (event.key === "ArrowRight") !== (document.dir === "rtl") ? 1 : -1;
+          set((i) => (i + delta + photos.length) % photos.length);
+        }
+      }}
+    >
       <button
         className="zoom"
         aria-label={t[30]}
@@ -20,12 +58,18 @@ export function Gallery({ item, t }: { item: Product; t: string[] }) {
       >
         <img
           key={index}
+          style={{ viewTransitionName: "nc-product-" + item.id }}
           src={photos[index]?.url || "/symbol.svg"}
           alt={item.name}
         />
         <ZoomIn />
+        {photos.length > 1 && (
+          <span className="imageIndex" dir="ltr">
+            {index + 1} / {photos.length}
+          </span>
+        )}
       </button>
-      <div className="flex gap-3">
+      <div className="galleryRail">
         {photos.map((photo, i) => (
           <button
             key={photo.url}
@@ -40,7 +84,11 @@ export function Gallery({ item, t }: { item: Product; t: string[] }) {
         <button aria-label={t[49]} onClick={() => dialog.current?.close()}>
           <X />
         </button>
-        <img src={photos[index]?.url || "/symbol.svg"} alt={item.name} />
+        <img
+          key={index}
+          src={photos[index]?.url || "/symbol.svg"}
+          alt={item.name}
+        />
       </dialog>
     </section>
   );
@@ -101,9 +149,13 @@ export function Products({ rows, d }: { rows: Product[]; d: Store }) {
     <>
       <div className="products">
         {rows.map((p) => (
-          <article key={p.id}>
+          <article key={p.id} className="studioCard">
             <a href={base + "/product/" + (p.slug || p.id)}>
               <img
+                style={{
+                  viewTransitionName:
+                    quick?.id === p.id ? undefined : "nc-product-" + p.id,
+                }}
                 loading={!d.path || p.id !== rows[0]?.id ? "lazy" : "eager"}
                 src={p.images[0]?.url || "/symbol.svg"}
                 width="320"
@@ -140,7 +192,12 @@ export function Products({ rows, d }: { rows: Product[]; d: Store }) {
           </article>
         ))}
       </div>
-      <dialog ref={box} aria-label={t[20]}>
+      <dialog
+        className="quickStudio"
+        onClose={() => set(undefined)}
+        ref={box}
+        aria-label={t[20]}
+      >
         <button
           aria-label={copy[d.en ? "en" : "ar"].close}
           onClick={() => box.current?.close()}
@@ -149,20 +206,19 @@ export function Products({ rows, d }: { rows: Product[]; d: Store }) {
         </button>
         {quick && (
           <>
-            <img
-              width="240"
-              src={quick.images[0]?.url || "/symbol.svg"}
-              alt={quick.name}
-            />
-            <h2>{quick.name}</h2>
-            <p>{quick.description}</p>
-            <Buy item={quick} />
-            <a
-              className="action"
-              href={base + "/product/" + (quick.slug || quick.id)}
-            >
-              {cost(quick)} ↗
-            </a>
+            <Gallery key={quick.id} item={quick} t={t} />
+            <div className="quickCopy">
+              <small>{categoryLabel(quick.category.name, d.en)}</small>
+              <h2>{quick.name}</h2>
+              <p>{quick.description}</p>
+              <Buy item={quick} />
+              <a
+                className="action"
+                href={base + "/product/" + (quick.slug || quick.id)}
+              >
+                {cost(quick)} ↗
+              </a>
+            </div>
           </>
         )}
       </dialog>
@@ -172,8 +228,26 @@ export function Products({ rows, d }: { rows: Product[]; d: Store }) {
 export function Listing({ d }: { d: Store }) {
   const t = dictionary(d.en);
   const drawer = useRef<HTMLDialogElement>(null);
+  const baseForFilters = "/" + (d.en ? "en" : "ar") + "/" + d.path;
+  const selected = d.categories.find(
+    (row) => row.id === Number(new URLSearchParams(d.query).get("category")),
+  );
+  const filterSummary = [
+    d.term,
+    selected && d.path.split("/").length === 1
+      ? categoryLabel(selected.name, d.en)
+      : "",
+    d.available ? t[14] : "",
+    d.sort !== "id"
+      ? t[15 + ["id", "price", "price-desc", "name"].indexOf(d.sort)]
+      : "",
+  ].filter(Boolean);
   const filters = (
     <form className="filters">
+      <h2>
+        <SlidersHorizontal size={18} />
+        {t[26]}
+      </h2>
       {d.term && <input type="hidden" name="term" value={d.term} />}
       {d.path.split("/").length === 1 && (
         <label>
@@ -189,7 +263,7 @@ export function Listing({ d }: { d: Store }) {
         </label>
       )}
       <label>
-        {t[26]}
+        {d.en ? "Sort by" : "ترتيب حسب"}
         <select name="sort" defaultValue={d.sort}>
           {["id", "price", "price-desc", "name"].map((s, i) => (
             <option key={s} value={s}>
@@ -208,7 +282,7 @@ export function Listing({ d }: { d: Store }) {
         {t[14]}
       </label>
       <button className="action">{t[19]}</button>
-      <a href={"/" + (d.en ? "en" : "ar") + "/" + d.path}>{t[44]}</a>
+      <a href={baseForFilters}>{t[44]}</a>
     </form>
   );
   function url(n: number) {
@@ -222,7 +296,7 @@ export function Listing({ d }: { d: Store }) {
         <SlidersHorizontal />
         {t[26]}
       </button>
-      <dialog ref={drawer}>
+      <dialog ref={drawer} className="filterDrawer">
         <button
           aria-label={copy[d.en ? "en" : "ar"].close}
           onClick={() => drawer.current?.close()}
@@ -231,11 +305,23 @@ export function Listing({ d }: { d: Store }) {
         </button>
         {filters}
       </dialog>
+      {filterSummary.length > 0 && (
+        <div className="activeFacets">
+          <b>{d.en ? "Showing" : "النتائج"}</b>
+          {filterSummary.map((value, i) => (
+            <bdi key={i}>{value}</bdi>
+          ))}
+          <a href={baseForFilters}>{t[44]} ×</a>
+        </div>
+      )}
       <div className="listing">
         <aside>{filters}</aside>
         <section>
           {d.items.length ? <Products rows={d.items} d={d} /> : <p>{t[25]}</p>}
-          <div className="flex gap-6 py-6">
+          <nav
+            className="pageTrack"
+            aria-label={d.en ? "Pagination" : "الصفحات"}
+          >
             {d.offset > 0 && <a href={url(d.offset - 1)}>{t[46]}</a>}
             {d.totalPages > 1 && (
               <b>
@@ -245,7 +331,7 @@ export function Listing({ d }: { d: Store }) {
             {d.offset + 1 < d.totalPages && (
               <a href={url(d.offset + 1)}>{t[47]}</a>
             )}
-          </div>
+          </nav>
         </section>
       </div>
     </>

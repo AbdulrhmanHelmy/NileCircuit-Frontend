@@ -64,13 +64,30 @@ export function Checkout() {
   }
   return (
     <>
-      <div className="steps">
+      <nav aria-label={t.checkout} className="steps" data-review={review}>
         <a href={base + "/cart"}>01 · {t.cart}</a>
         <b aria-current={!review ? "step" : undefined}>02 · {t.delivery}</b>
         <b aria-current={review ? "step" : undefined}>03 · {t.review}</b>
-      </div>
-      <p>{t.checkoutDemo}</p>
+      </nav>
+      <p className="checkoutNote">{t.checkoutDemo}</p>
       <div className="checkoutGrid">
+        <aside className="orderVisual">
+          <img
+            src={
+              data.cart.cartItemList[0].product.images[0]?.url || "/symbol.svg"
+            }
+            alt=""
+          />
+          <div>
+            <small>{t.summary}</small>
+            <strong>
+              {Object.entries(data.cart.totals).map(([currency, amount]) => (
+                <bdi key={currency}>{money(amount, currency)}</bdi>
+              ))}
+            </strong>
+          </div>
+          <a href={base + "/cart"}>{t.edit} ↗</a>
+        </aside>
         <section className="panelBox">
           <div className="stamp">
             <MapPin />
@@ -272,7 +289,7 @@ export function OrderPanel({
     <ReadState query={record}>
       {order && (
         <>
-          <div className="intro">
+          <div className="intro orderIntro">
             <div className="pair">
               {confirmation ? <CheckCircle2 /> : <Package />}
               {t.orderPlaced}
@@ -282,7 +299,7 @@ export function OrderPanel({
             </h2>
             <p>{confirmation ? t.confirmed : t.lab}</p>
           </div>
-          <section className="panelBox">
+          <section className="panelBox orderPayment">
             <h2>{t.payment}</h2>
             <ReadState query={payment}>
               {bill && (
@@ -332,7 +349,7 @@ export function OrderPanel({
             </ReadState>
           </section>
           <OrderSummary order={order} />
-          <div className="panelBox">
+          <div className="panelBox orderTracking">
             <h2>{t.tracking}</h2>
             <ol className="timeline">
               <li>
@@ -372,7 +389,7 @@ export function OrderPanel({
 function OrderSummary({ order }: { order: Order }) {
   const { t, money } = useShop();
   return (
-    <section className="panelBox">
+    <section className="panelBox orderBreakdown">
       <h2>{t.summary}</h2>
       {order.orderItems.map((line, i) => (
         <div key={i} className="sum">

@@ -271,7 +271,10 @@ export function ShopScope({
         <button aria-label={t.close} onClick={() => drawer.current?.close()}>
           <X />
         </button>
-        <h2>{t.cart}</h2>
+        <h2>
+          <ShoppingBag size={23} />
+          {t.cart}
+        </h2>
         {feedback && <p role="status">{t[feedback]}</p>}
         {data ? (
           <Basket compact />
@@ -354,6 +357,8 @@ export function Buy({
   const saved = data?.products.some((p) => p.id === item.id);
   const { mutate } = useShop();
   const [returning, resume] = useState(false);
+  const parcel = useRef<Animation | null>(null);
+  useEffect(() => () => parcel.current?.cancel(), []);
   useEffect(() => {
     if (detail && data && new URLSearchParams(location.search).has("intent")) {
       resume(true);
@@ -393,10 +398,17 @@ export function Buy({
     ) {
       const start = source.getBoundingClientRect();
       const end = target.getBoundingClientRect();
-      if (end.width && end.bottom > 0 && end.top < innerHeight) {
+      if (
+        end.width &&
+        end.bottom > 0 &&
+        end.top < innerHeight &&
+        !source.closest("dialog[open]")
+      ) {
         const photo = source.cloneNode() as HTMLImageElement;
         photo.alt = "";
         photo.className = "parcel";
+        photo.removeAttribute("style");
+        photo.removeAttribute("loading");
         photo.style.left = start.left + start.width / 2 + "px";
         photo.style.top = start.top + start.height / 2 + "px";
         document.body.append(photo);
@@ -415,7 +427,12 @@ export function Buy({
           ],
           { duration: 460, easing: "cubic-bezier(.3,.05,.3,1)" },
         );
-        flight.onfinish = flight.oncancel = () => photo.remove();
+        parcel.current?.cancel();
+        parcel.current = flight;
+        flight.onfinish = flight.oncancel = () => {
+          photo.remove();
+          if (parcel.current === flight) parcel.current = null;
+        };
       }
     }
     void mutate(
@@ -476,91 +493,147 @@ export function Basket({
     ({ product: p, quantity }) => p.stock < quantity || !p.isAvailable,
   );
   return (
-    <div className="basket">
-      {lines.map(({ product: p, quantity, lineTotal }) => (
-        <div key={p.id} className="line">
-          <img
-            width="76"
-            height="76"
-            alt={p.name}
-            src={p.images[0]?.url || "/symbol.svg"}
-          />
-          <div>
-            <a href={base + "/product/" + (p.slug || p.id)}>{p.name}</a>
-            <p>
-              {money(p.price, p.currency)} × {quantity}
-            </p>
-            {(!p.isAvailable || quantity > p.stock) && (
-              <p role="alert">{t.stockError}</p>
-            )}
-            {!review && (
-              <form
-                key={quantity}
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  void mutate("update", {
-                    productId: p.id,
-                    quantity: new FormData(event.currentTarget).get("quantity"),
-                  });
-                }}
-              >
-                <label>
-                  {t.quantity}
-                  <input
-                    name="quantity"
-                    type="number"
-                    required
-                    min="1"
-                    max={p.stock}
-                    defaultValue={quantity}
-                  />
-                </label>
-                <button disabled={busy} aria-label={t.update}>
-                  <Check size={18} />
-                </button>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => mutate("remove", { productId: p.id })}
+    <div
+      className="basket"
+      data-mode={compact ? "compact" : review ? "review" : "page"}
+    >
+      <section className="bagLines">
+        <div className="bagHeading">
+          <b>{t.quantity}</b>
+          <span dir="ltr">
+            {lines.reduce((count, line) => count + line.quantity, 0)}
+          </span>
+        </div>
+        {lines.map(({ product: p, quantity, lineTotal }) => (
+          <div key={p.id} className="line">
+            <a
+              className="bagImage"
+              href={base + "/product/" + (p.slug || p.id)}
+            >
+              <img
+                width="76"
+                height="76"
+                alt={p.name}
+                src={p.images[0]?.url || "/symbol.svg"}
+              />
+            </a>
+            <div>
+              <a href={base + "/product/" + (p.slug || p.id)}>{p.name}</a>
+              <p>
+                {money(p.price, p.currency)} × {quantity}
+              </p>
+              {(!p.isAvailable || quantity > p.stock) && (
+                <p role="alert">{t.stockError}</p>
+              )}
+              {!review && (
+                <form
+                  key={quantity}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void mutate("update", {
+                      productId: p.id,
+                      quantity: new FormData(event.currentTarget).get(
+                        "quantity",
+                      ),
+                    });
+                  }}
                 >
-                  {t.remove}
+                  <div className="quantityEdit">
+                    <label
+                      htmlFor={"bag-" + (compact ? "side-" : "page-") + p.id}
+                    >
+                      {t.quantity}
+                    </label>
+                    <span className="unitsControl">
+                      <button
+                        type="button"
+                        disabled={busy}
+                        aria-label={t.quantity + " − " + p.name}
+                        onClick={(event) =>
+                          event.currentTarget.parentElement
+                            ?.querySelector("input")
+                            ?.stepDown()
+                        }
+                      >
+                        −
+                      </button>
+                      <input
+                        id={"bag-" + (compact ? "side-" : "page-") + p.id}
+                        name="quantity"
+                        type="number"
+                        required
+                        min="1"
+                        max={p.stock}
+                        defaultValue={quantity}
+                      />
+                      <button
+                        type="button"
+                        disabled={busy}
+                        aria-label={t.quantity + " + " + p.name}
+                        onClick={(event) =>
+                          event.currentTarget.parentElement
+                            ?.querySelector("input")
+                            ?.stepUp()
+                        }
+                      >
+                        +
+                      </button>
+                    </span>
+                  </div>
+                  <button
+                    disabled={busy}
+                    aria-label={t.update}
+                    title={t.update}
+                  >
+                    <Check size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => mutate("remove", { productId: p.id })}
+                  >
+                    {t.remove}
+                  </button>
+                </form>
+              )}
+            </div>
+            <strong>{money(lineTotal, p.currency)}</strong>
+          </div>
+        ))}
+      </section>
+      <section className="bagTotals">
+        <h2>{t.summary}</h2>
+        {Object.entries(cart.totals).map(([unit, total]) => (
+          <div className="sum" key={unit}>
+            <span>{t.subtotal}</span>
+            <strong>{money(total, unit)}</strong>
+          </div>
+        ))}
+        {!review && (
+          <>
+            <div className="bar">
+              {compact ? (
+                <a href={base + "/cart"}>{t.viewCart} ↗</a>
+              ) : (
+                <button
+                  disabled={busy}
+                  onClick={() => {
+                    if (confirm(t.confirmAction)) void mutate("clear");
+                  }}
+                >
+                  {t.clear}
                 </button>
-              </form>
-            )}
-          </div>
-          <strong>{money(lineTotal, p.currency)}</strong>
-        </div>
-      ))}
-      {Object.entries(cart.totals).map(([unit, total]) => (
-        <div className="sum" key={unit}>
-          <span>{t.subtotal}</span>
-          <strong>{money(total, unit)}</strong>
-        </div>
-      ))}
-      {!review && (
-        <>
-          <div className="bar">
-            {compact ? (
-              <a href={base + "/cart"}>{t.viewCart} ↗</a>
-            ) : (
-              <button
-                disabled={busy}
-                onClick={() => {
-                  if (confirm(t.confirmAction)) void mutate("clear");
-                }}
-              >
-                {t.clear}
-              </button>
-            )}
-            {!conflict && Object.keys(cart.totals).length === 1 && (
-              <a className="action" href={base + "/checkout"}>
-                {t.checkout} ←
-              </a>
-            )}
-          </div>
-          <a href={base + "/products"}>{t.continue}</a>
-        </>
-      )}
+              )}
+              {!conflict && Object.keys(cart.totals).length === 1 && (
+                <a className="action" href={base + "/checkout"}>
+                  {t.checkout} ←
+                </a>
+              )}
+            </div>
+            <a href={base + "/products"}>{t.continue}</a>
+          </>
+        )}
+      </section>
     </div>
   );
 }

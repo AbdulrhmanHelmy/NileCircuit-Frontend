@@ -275,6 +275,10 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
   const navigation = useNavigation();
   const [fold, setFold] = useState(false);
   const [filter, setFilter] = useState("");
+  const [sortKey, sortBy] = useState("");
+  const [reverse, flip] = useState(false);
+  const [dense, compact] = useState(false);
+  const [cards, toggleCards] = useState(true);
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
   const guard = useRef(false);
@@ -483,6 +487,22 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
             .includes(filter.toLowerCase()),
         ),
     ) ?? [];
+  if (sortKey) {
+    const collator = new Intl.Collator(data.locale, {
+      numeric: true,
+      sensitivity: "base",
+    });
+    visible.sort(
+      (left, right) =>
+        collator.compare(
+          String(left[sortKey] ?? ""),
+          String(right[sortKey] ?? ""),
+        ) * (reverse ? -1 : 1),
+    );
+  }
+  const formatNumber = (value: number) =>
+    value.toLocaleString(ar ? "ar-EG" : "en-EG");
+  const Icon = menu.find((row) => row[0] === section)?.[3] || LayoutDashboard;
   function pageHref(n: number) {
     const query = new URLSearchParams(location.search);
     query.set("page", String(n));
@@ -570,7 +590,12 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
             {t("Exit", "خروج")}
           </button>
         </header>
-        <main>
+        <main data-workspace={section}>
+          <div className="ncContext">
+            <Icon size={21} />
+            <span>{t("Administration", "الإدارة")}</span> / {heading}
+            {item && <bdi>#{item}</bdi>}
+          </div>
           <div className="ncLine">
             <h1>
               {create ? t("New record", "إضافة سجل") : heading}{" "}
@@ -599,6 +624,18 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
           )}
           {data.signals && (
             <div className="ncAlerts">
+              <section className="ncJump">
+                <h2>{t("Store operations", "عمليات المتجر")}</h2>
+                <div>
+                  {menu.slice(2, 6).map(([url, en, arabic, Icon]) => (
+                    <Link key={url} to={base + "/" + url}>
+                      <Icon size={22} />
+                      {t(en, arabic)}
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  ))}
+                </div>
+              </section>
               <Link to={base + "/inventory"}>
                 <span>
                   {t("Products with ≤ 5 units", "منتجات مخزونها ٥ أو أقل")}
@@ -623,7 +660,7 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
           )}
           {report && (
             <>
-              <form className="ncFilters">
+              <form className="ncFilters dateBand">
                 <label>
                   {t("From", "من")}
                   <input
@@ -650,7 +687,7 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
             </>
           )}
           {section === "products" && !item && !create && (
-            <form className="ncFilters">
+            <form className="ncFilters ncProductFilters">
               <input
                 type="search"
                 name="term"
@@ -676,7 +713,27 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
             </form>
           )}
           {section === "inventory" && !item && (
-            <form className="ncFilters">
+            <form className="ncFilters inventoryFilters">
+              <div className="stockPresets">
+                {[0, 5, 10].map((value) => (
+                  <Link
+                    key={value}
+                    to={here + "?threshold=" + value}
+                    aria-current={
+                      Number(
+                        new URLSearchParams(location.search).get("threshold") ??
+                          5,
+                      ) === value
+                        ? "page"
+                        : undefined
+                    }
+                  >
+                    {value
+                      ? t("Up to ", "حتى ") + formatNumber(value)
+                      : t("Out of stock", "نفد المخزون")}
+                  </Link>
+                ))}
+              </div>
               <label>
                 {t("Stock at or below", "المخزون أقل من أو يساوي")}
                 <input
@@ -703,6 +760,24 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
                   {t("Products assigned", "المنتجات المرتبطة")} ·{" "}
                   {data.productCount}
                 </p>
+              )}
+              <div className="fieldBanner">
+                <Icon />
+                {heading}
+                <strong>{item ? "#" + item : t("Create", "إضافة")}</strong>
+              </div>
+              {section === "products" && item && (
+                <div className="editOverview">
+                  <div>
+                    <small>{label("sku")}</small>
+                    <bdi>{String(record.sku || "—")}</bdi>
+                  </div>
+                  <div>
+                    <small>{label("stock")}</small>
+                    {display(record, "stock")}
+                  </div>
+                  <a href="#media">{t("Manage images", "إدارة الصور")} ↓</a>
+                </div>
               )}
               {fields[section].map((k) => (
                 <label key={k}>
@@ -818,7 +893,7 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
             </form>
           )}
           {item && section === "products" && (
-            <section className="ncPanel">
+            <section className="ncPanel ncMedia" id="media">
               <h2>{t("Product images", "صور المنتج")}</h2>
               <Link to={base + "/inventory/" + item}>
                 {t("Stock history", "حركة المخزون")}
@@ -907,7 +982,10 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
             </section>
           )}
           {item && section === "customers" && (
-            <section className="ncPanel">
+            <section className="ncPanel ncPerson">
+              <div className="ncAvatar" aria-hidden="true">
+                {String(record.username || "").slice(0, 1)}
+              </div>
               {details(record, columns.customers)}
               <button
                 disabled={pending}
@@ -922,7 +1000,28 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
             </section>
           )}
           {item && section === "orders" && (
-            <section className="ncPanel">
+            <section className="ncPanel ncInvoice">
+              <div className="orderTitle">
+                <div>
+                  <small>
+                    {t("Order", "طلب")} #{item}
+                  </small>
+                  <b>{display(record, "totalAmount")}</b>
+                </div>
+                <div>
+                  <small>{t("Payment", "الدفع")}</small>
+                  {display(payment, "status")}
+                </div>
+                <div>
+                  <small>{label("trackingNumber")}</small>
+                  <bdi>{String(record.trackingNumber || "—")}</bdi>
+                </div>
+              </div>
+              <div className="ncSectionHeading">
+                <Truck size={21} />
+                {label("orderStatus")}
+                {display(record, "orderStatus")}
+              </div>
               {details(record, [
                 "orderStatus",
                 "totalAmount",
@@ -932,6 +1031,10 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
                 "phone1",
                 "phone2",
               ])}
+              <h2>
+                {t("Items", "المنتجات")} ·{" "}
+                {formatNumber((record.orderItems as Row[]).length)}
+              </h2>
               {(record.orderItems as Row[]).map((line) => (
                 <div key={String(line.id)}>
                   {details(line, [
@@ -1026,7 +1129,40 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
             </section>
           )}
           {list && (
-            <section className="ncPanel">
+            <section
+              className="ncPanel ncRecords"
+              data-density={dense ? "small" : "regular"}
+              data-layout={cards ? "cards" : "table"}
+            >
+              <div className="ncRecordTools">
+                <div>
+                  <b>{formatNumber(list.totalElements)}</b>{" "}
+                  {t("records", "سجل")}{" "}
+                  <span>
+                    {" "}
+                    · {t("Page", "صفحة")} {formatNumber(page + 1)} /{" "}
+                    {formatNumber(Math.max(list.totalPages, 1))}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="densitySwitch"
+                  aria-pressed={dense}
+                  onClick={() => compact(!dense)}
+                >
+                  {t("Compact rows", "صفوف مضغوطة")}
+                </button>
+                <button
+                  type="button"
+                  className="layoutSwitch"
+                  aria-pressed={cards}
+                  onClick={() => toggleCards(!cards)}
+                >
+                  {cards
+                    ? t("Table view", "عرض الجدول")
+                    : t("Card view", "عرض البطاقات")}
+                </button>
+              </div>
               {section === "orders" && item && (
                 <h2>{t("Order audit history", "سجل تدقيق الطلب")}</h2>
               )}
@@ -1063,12 +1199,69 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
                   />
                 </label>
               )}
-              <div className="ncTable">
-                <table>
+              {cards && (
+                <label className="mobileSort">
+                  {t("Sort this page", "ترتيب هذه الصفحة")}
+                  <select
+                    value={sortKey}
+                    onChange={(event) => {
+                      sortBy(event.target.value);
+                      flip(false);
+                    }}
+                  >
+                    <option value="">—</option>
+                    {keys.map((key) => (
+                      <option key={key} value={key}>
+                        {label(key)}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    disabled={!sortKey}
+                    aria-label={t("Reverse order", "عكس الترتيب")}
+                    onClick={() => flip(!reverse)}
+                  >
+                    {reverse ? "↓" : "↑"}
+                  </button>
+                </label>
+              )}
+              <div
+                className="ncTable"
+                tabIndex={0}
+                role="region"
+                aria-label={heading}
+              >
+                <table aria-label={heading}>
                   <thead>
                     <tr>
                       {keys.map((k) => (
-                        <th key={k}>{label(k)}</th>
+                        <th
+                          key={k}
+                          scope="col"
+                          aria-sort={
+                            sortKey === k
+                              ? reverse
+                                ? "descending"
+                                : "ascending"
+                              : undefined
+                          }
+                        >
+                          <button
+                            type="button"
+                            className="ncSort"
+                            title={t("Sort this page", "ترتيب هذه الصفحة")}
+                            onClick={() => {
+                              flip(sortKey === k && !reverse);
+                              sortBy(k);
+                            }}
+                          >
+                            {label(k)}{" "}
+                            <span aria-hidden="true">
+                              {sortKey === k ? (reverse ? "↓" : "↑") : "↕"}
+                            </span>
+                          </button>
+                        </th>
                       ))}
                       {!item && section !== "audit" && (
                         <th>{t("Action", "إجراء")}</th>
@@ -1077,12 +1270,25 @@ function Workspace({ data, ar }: { data: View; ar: boolean }) {
                   </thead>
                   <tbody>
                     {visible.map((row) => (
-                      <tr key={String(row.id)}>
+                      <tr
+                        key={String(
+                          row.id ?? row.code ?? row.occurredAt ?? row.sku,
+                        )}
+                      >
                         {keys.map((k) => (
-                          <td key={k}>{display(row, k)}</td>
+                          <td key={k} data-field={k} data-label={label(k)}>
+                            {k === "stock" && typeof row[k] === "number" ? (
+                              <div className="stockCell">
+                                <b>{String(row[k])}</b>
+                                <span data-low={row[k] <= 5} />
+                              </div>
+                            ) : (
+                              display(row, k)
+                            )}
+                          </td>
                         ))}
                         {!item && section !== "audit" && (
-                          <td>
+                          <td data-label={t("Action", "إجراء")}>
                             {section === "notifications" ? (
                               row.status === "DEAD" && (
                                 <button
