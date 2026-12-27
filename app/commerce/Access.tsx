@@ -42,6 +42,14 @@ export function Access({ en, path }: { en: boolean; path: string }) {
         ? t.sent
         : t.loginIntro;
   useEffect(() => {
+    if (needCode && location.hash) {
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      history.replaceState(history.state, "", location.pathname + location.search);
+      const token = fragment.get(mode);
+      const input = form.current?.elements.namedItem("token");
+      if (input instanceof HTMLInputElement && token && /^[\w-]{43}$/.test(token))
+        input.value = token;
+    }
     const query = new URLSearchParams(location.search);
     const next = safePath(query.get("next"), base.slice(1));
     const params = new URLSearchParams({ next });
@@ -51,7 +59,7 @@ export function Access({ en, path }: { en: boolean; path: string }) {
       params.set("quantity", query.get("quantity")!);
     setSuffix("?" + params);
     if (query.has("expired")) setWarn("expired");
-  }, [base]);
+  }, [base, mode, needCode]);
   useEffect(() => {
     if (!blocked) return;
     const timer = setTimeout(() => setBlocked(blocked - 1), 1000);
