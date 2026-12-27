@@ -1,1 +1,5 @@
 CSS handles image clips, delayed copy entrances and desktop view timeline translation. Reduced motion skips these rules. Native timelines follow element lifetime. Existing Motion remains available for stateful overlays. GSAP would duplicate the current timeline needs.
+
+## Interaction implementation
+
+The hero resets its image and copy animation on slide changes. Scroll timelines drive the gaming feature and product image clipping. Card text stays visible during image reveals. Native cross-document transitions are progressive enhancements. Search offers matching links among currently loaded products and a full server search. Menu links enter at staggered intervals. Directional filter drawers and the cart use native dialogs. The add action can move a temporary image toward a visible cart, removing it on finish or cancellation. Existing network feedback handles confirmation. All new motion is conditional on the visitor's motion preference. Search suggestions are local to the current result set. No API request fires on key presses.

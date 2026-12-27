@@ -28,3 +28,7 @@ Sign in using the storefront and open Administration under Account, or visit [/e
 [Phase overview](docs/phases/PHASE_04.md) · [Gallery](docs/design/admin/README.md) · [Backend matrix](docs/integration/ADMIN_CAPABILITIES.md) · [Test report](docs/testing/TEST_REPORT.md) · [Import](docs/data/DATA_SEEDING.md) · [Hosted release gates](docs/deployment/PHASE_4_READINESS.md)
 
 See the [NileCircuit redesign review](docs/redesign/FINAL_REDESIGN_REPORT.md) for implementation scope and validation status.
+
+## Storefront verification
+
+Live catalog observations, the browser recording and current release gates are available in the [redesign report](docs/redesign/FINAL_REDESIGN_REPORT.md). The read-only production build uses the configured API. An isolated demo server is required for the fixture-specific Playwright suite.
